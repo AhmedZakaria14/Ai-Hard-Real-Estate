@@ -1,3 +1,4 @@
+import { CatalogPagination, useCatalogPagination } from '../components/ui/CatalogPagination';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg } from '../components/ui/ManagedElements';
@@ -45,6 +46,7 @@ export function ProjectsPage({
   const { projectPlaceholderImage } = usePageMedia();
   const t = translations[language];
   const [projects, setProjects] = useState<Project[]>([]);
+  const pagination = useCatalogPagination(projects);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [loadStatus, setLoadStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   React.useEffect(() => {
@@ -95,8 +97,8 @@ export function ProjectsPage({
       </div>}
 
       {/* Projects List */}
-      <div className="space-y-8">
-        {projects.map((project) => (
+      <div id="project-results" tabIndex={-1} className="scroll-mt-32 space-y-8">
+        {pagination.items.map((project, index) => (
           <div
             key={project.id}
             className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 grid grid-cols-1 lg:grid-cols-12"
@@ -104,6 +106,7 @@ export function ProjectsPage({
             {/* Image side (5 cols) */}
             <div className="lg:col-span-5 relative aspect-16/10 lg:aspect-auto bg-[#034DA2] overflow-hidden">
               <ManagedImg copyScope="realestate.ProjectsPage"
+                  loading={index === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"}
                 src={project.image || project.gallery?.[0] || projectPlaceholderImage}
                 alt={getLocalizedText(project.title, language)}
                 referrerPolicy="no-referrer"
@@ -272,6 +275,7 @@ export function ProjectsPage({
       </div>
 
       {/* Request Brochure Modal */}
+      <CatalogPagination {...pagination} language={language} resultsId="project-results" />
       <RequestBrochureModal
         isOpen={Boolean(selectedBrochureProject)}
         onClose={() => setSelectedBrochureProject(null)}

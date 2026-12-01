@@ -1,3 +1,4 @@
+import { CatalogPagination, useCatalogPagination } from '../../components/ui/CatalogPagination';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { ManagedImg } from '../../components/ui/ManagedElements';
 import { useTextOverride } from '../../context/TextOverrideContext';
@@ -18,6 +19,8 @@ export function HVACWorkGallery() {
   const categories = [{ id: 'all', nameEn: 'All Projects', nameAr: 'كافة الأعمال' }, ...categoryEntries.values()];
   const visibleFilter = categoryEntries.has(activeFilter) ? activeFilter : 'all';
   const filteredItems = visibleFilter === 'all' ? activeItems : activeItems.filter((item) => (item.categoryId || categoryKey(item)) === visibleFilter);
+
+  const pagination = useCatalogPagination(filteredItems, visibleFilter);
 
   return (
     <section id="work" className="py-16 sm:py-24 bg-[#F8FAFC]">
@@ -51,8 +54,8 @@ export function HVACWorkGallery() {
         </div>
 
         {/* Responsive Grid with Captions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
+        <div id="hvac-work-results" tabIndex={-1} className="grid scroll-mt-32 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pagination.items.map((item) => (
             <div
               key={item.id}
               className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col group"
@@ -87,6 +90,7 @@ export function HVACWorkGallery() {
             </div>
           ))}
         </div>
+        <div className="mt-6"><CatalogPagination {...pagination} language={language} resultsId="hvac-work-results" /></div>
       </div>
     </section>
   );

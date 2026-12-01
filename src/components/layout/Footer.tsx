@@ -114,7 +114,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
   return (
     <footer className="bg-[#034DA2] text-blue-50 border-t border-blue-700/70 mt-20">
       {/* 4-Column Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Column 1: Brand / Bio */}
           <div className="space-y-4">
@@ -296,7 +296,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-white/20 pt-6 text-center text-xs text-blue-100"><LocalizedValue value={t.footer.copyright} /></p>
+        <p className="mt-8 border-t border-white/20 pt-6 text-center text-xs text-blue-100"><LocalizedValue value={t.footer.copyright} /></p>
       </div>
     </footer>
   );

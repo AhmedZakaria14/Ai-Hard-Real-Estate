@@ -1,3 +1,4 @@
+import { CatalogPagination, useCatalogPagination } from '../../components/ui/CatalogPagination';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { formatConstructionDigits } from '../utils/constructionFormatters';
 import { useTextOverride } from '../../context/TextOverrideContext';
@@ -40,6 +41,8 @@ export function ServicesSection() {
     }
   };
 
+  const pagination = useCatalogPagination(services);
+
   return (
     <section id="services" className="py-16 sm:py-24 bg-[#f8fafc] text-slate-900 border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -58,8 +61,8 @@ export function ServicesSection() {
         </div>
 
         {/* Services Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {services.map((srv) => {
+        <div id="construction-service-results" tabIndex={-1} className="grid scroll-mt-32 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {pagination.items.map((srv) => {
             const IconComponent = getIcon(srv.iconName);
             const deliverables = isAr ? srv.deliverablesAr : srv.deliverablesEn;
             const badge = isAr ? srv.badgeAr : srv.badgeEn;
@@ -128,6 +131,7 @@ export function ServicesSection() {
             );
           })}
         </div>
+        <div className="mt-6"><CatalogPagination {...pagination} language={language} resultsId="construction-service-results" /></div>
       </div>
     </section>
   );

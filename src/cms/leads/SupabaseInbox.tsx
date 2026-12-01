@@ -36,6 +36,14 @@ type Submission = {
   payload: Record<string, unknown>;
 };
 
+function contactDetails(payload: Submission['payload']) {
+  const details = payload.details as { subject?: unknown; inquiryTypeLabel?: { ar?: unknown } } | undefined;
+  return {
+    subject: typeof details?.subject === 'string' ? details.subject : '',
+    inquiryType: typeof details?.inquiryTypeLabel?.ar === 'string' ? details.inquiryTypeLabel.ar : '',
+  };
+}
+
 const sections = {
   requests: 'الطلبات',
   appointments: 'المواعيد والمعاينات',
@@ -131,11 +139,11 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         setError('لا توجد طلبات في هذا القسم للتصدير.');
         return;
       }
-      const headers = ['Tracking Code', 'Sector', 'Form', 'Received At (Asia/Riyadh)', 'Status', 'Name', 'Email', 'Phone', 'Message'];
+      const headers = ['Tracking Code', 'Sector', 'Form', 'Received At (Asia/Riyadh)', 'Status', 'Name', 'Email', 'Phone', 'Subject', 'Inquiry Type', 'Message'];
       const filename = isAppointments ? 'HARD_Appointments_' : 'HARD_Requests_';
       downloadCsv(filename + new Date().toISOString().slice(0, 10) + '.csv', [headers,
         ...entries.map((row) => [row.tracking_code, row.sector, row.form_type, formatExportTimestamp(row.received_at), row.status,
-          row.payload.name ?? '', row.payload.email ?? '', row.payload.phone ?? '', row.payload.message ?? ''])]);
+          row.payload.name ?? '', row.payload.email ?? '', row.payload.phone ?? '', contactDetails(row.payload).subject, contactDetails(row.payload).inquiryType, row.payload.message ?? ''])]);
     } catch {
       setError('تعذّر تصدير الطلبات. حاول مرة أخرى.');
     } finally {
@@ -249,6 +257,8 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         <h2 className="text-base font-extrabold text-slate-900">{String(row.payload.name || row.tracking_code)}</h2>
         <p><bdi>{row.tracking_code} · {row.sector} · {row.form_type}</bdi></p>
         <p><bdi>{new Date(row.received_at).toLocaleString('ar-SA-u-nu-latn')} · {String(row.payload.email || '')} · {String(row.payload.phone || '')}</bdi></p>
+        {contactDetails(row.payload).subject && <p>الموضوع · {contactDetails(row.payload).subject}</p>}
+        {contactDetails(row.payload).inquiryType && <p>نوع الاستفسار · {contactDetails(row.payload).inquiryType}</p>}
         {typeof row.payload.message === 'string' && <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">{row.payload.message}</p>}
         {attachmentsFor(row.payload).map((attachment) => (
           <button key={attachment.id} type="button" className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-40"

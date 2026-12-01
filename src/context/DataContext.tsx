@@ -265,7 +265,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const updateProperty = async (id: string, updates: Partial<Property>): Promise<Property> => {
     const updated = withPropertyContact(await updatePublishedCatalog<PublicProperty>('properties', id, updates), propertyContact);
-    setProperties((previous) => previous.map((property) => property.id === id ? updated : property));
+    setProperties((previous) => [updated, ...previous.filter((property) => property.id !== id)]);
     void refreshProperties();
     return updated;
   };

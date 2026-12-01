@@ -47,6 +47,9 @@ export function PropertyDetailPage({
   onOpenBookViewingModal,
 }: PropertyDetailPageProps) {
   const propertyTypes = usePropertyTypes();
+  const coordinates = property.location?.coordinates;
+  const hasMapPin = coordinates && Number.isFinite(coordinates.lat) && Number.isFinite(coordinates.lng) &&
+    Math.abs(coordinates.lat) <= 90 && Math.abs(coordinates.lng) <= 180 && (coordinates.lat !== 0 || coordinates.lng !== 0);
   const { propertyPlaceholderImage } = usePageMedia();
   const { translations } = useTextOverride();
   const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
@@ -259,6 +262,24 @@ export function PropertyDetailPage({
               <LocalizedValue value={getLocalizedText(property.description, language)} />
             </p>
           </div>
+
+          {hasMapPin && coordinates && (
+            <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                <MapPin className="size-5 text-blue-600" aria-hidden="true" />
+                {language === 'ar' ? 'موقع العقار على الخريطة' : 'Property location'}
+              </h2>
+              <p className="text-sm text-slate-700">
+                {language === 'ar' ? 'إحداثيات GPS' : 'GPS coordinates'}{' '}
+                <bdi dir="ltr" className="font-mono">{coordinates.lat.toFixed(6)}, {coordinates.lng.toFixed(6)}</bdi>
+              </p>
+              <a className="inline-flex font-semibold text-blue-700 hover:underline"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordinates.lat + ',' + coordinates.lng)}`}
+                target="_blank" rel="noopener noreferrer">
+                {language === 'ar' ? 'فتح الموقع في خرائط Google' : 'Open in Google Maps'}
+              </a>
+            </section>
+          )}
 
           {/* Detailed Specifications Matrix */}
           <div className="space-y-4 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">

@@ -1,9 +1,10 @@
+import { CatalogPagination, useCatalogPagination } from '../components/ui/CatalogPagination';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg, ManagedA } from '../components/ui/ManagedElements';
 import { usePageMedia } from '../lib/pageMedia';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Link, Share2 } from 'lucide-react';
 import type { Language, BlogPost } from '../types';
 import { useTextOverride } from '../context/TextOverrideContext';
 import { blogCategories, blogCategoryKey, useCatalogBlogCategories } from '../lib/blogCategories';
@@ -11,6 +12,7 @@ import { loadPublishedArticles } from '../lib/db/hardCatalog';
 import { Badge } from '../components/ui/Badge';
 import { SafeRichContent } from '../components/blog/SafeRichContent';
 import { getPageTitle, updateDocumentTitle } from '../lib/pageTitles';
+import { renderRichContentToHtml } from '../lib/blogUtils';
 import { getLocalizedText } from '../lib/utils';
 import { formatPublicationDate } from '../lib/publicDate';
 
@@ -24,6 +26,7 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
   const { categories: configured } = useCatalogBlogCategories();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [copiedArticle, setCopiedArticle] = useState<string>();
   const [activeCategory, setActiveCategory] = useState('all');
 
   useEffect(() => {
@@ -45,9 +48,20 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
 
   const categories = [{ key: 'all', label: { ar: 'الكل', en: 'All' } }, ...blogCategories(posts, configured)];
   const visible = posts.filter((post) => activeCategory === 'all' || blogCategoryKey(post) === activeCategory);
+  const pagination = useCatalogPagination(visible, activeCategory);
   const href = (post: BlogPost) => '/realestate/blog/' + encodeURIComponent(post.id);
   const label = (post: BlogPost) => categories.find((item) => item.key === blogCategoryKey(post))?.label[language] || getLocalizedText(post.category, language);
+  function articlePreview(post: BlogPost) {
+    const content = getLocalizedText(post.content, language).trim().slice(0, 1800);
+    if (!content) return getLocalizedText(post.excerpt, language);
+    const html = renderRichContentToHtml(content);
+    const document = new DOMParser().parseFromString(html.replace(/<\/(p|div|h[1-6]|li)>|<br\s*\/?>/gi, '$& '), 'text/html');
+    return document.body.textContent?.trim() || getLocalizedText(post.excerpt, language);
+  }
   const date = (post: BlogPost) => formatPublicationDate(post.date || post.publishedAt, language);
+
+  const shareUrl = article ? new URL(href(article), window.location.origin).href : '';
+  const shareLabel = (post: BlogPost) => getLocalizedText(post.title, language) + ' ' + shareUrl;
 
   return <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
     {articleId && <a href="/realestate/blog" className="inline-block font-semibold text-blue-700 hover:underline">{ar ? <InterfaceText id="realestate.BlogPage.kf9mpyv" source="العودة إلى المدونة" /> : <InterfaceText id="realestate.BlogPage.k11o4pv0" source="Back to the blog" />}</a>}
@@ -58,8 +72,28 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
       <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl"><LocalizedValue value={getLocalizedText(article.title, language)} /></h1>
       <p className="text-sm text-slate-600"><LocalizedValue value={date(article)} /></p>
       <ManagedImg copyScope="realestate.BlogPage" src={article.image || propertyPlaceholderImage} alt={getLocalizedText(article.title, language)} className="aspect-video w-full rounded-2xl object-cover" />
-      <p className="text-lg text-slate-700"><LocalizedValue value={getLocalizedText(article.excerpt, language)} /></p>
-      <SafeRichContent content={getLocalizedText(article.content, language)} dir={ar ? 'rtl' : 'ltr'} />
+      <p className="text-lg text-black"><LocalizedValue value={getLocalizedText(article.excerpt, language)} /></p>
+      <div className="flex flex-wrap items-center gap-2" aria-label={ar ? 'مشاركة المقال' : 'Share article'}>
+        <a className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm font-semibold text-blue-700"
+          href={`https://wa.me/?text=${encodeURIComponent(shareLabel(article))}`} target="_blank" rel="noopener noreferrer">
+          <Share2 className="size-4" aria-hidden="true" /> {ar ? 'واتساب' : 'WhatsApp'}
+        </a>
+        <a className="rounded-lg border px-3 py-2 text-sm font-semibold text-blue-700"
+          href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(getLocalizedText(article.title, language))}`}
+          target="_blank" rel="noopener noreferrer" aria-label={ar ? 'مشاركة عبر إكس' : 'Share on X'}>X</a>
+        <button type="button" className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm font-semibold text-blue-700"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(shareUrl);
+              setCopiedArticle(article.id);
+            } catch { setCopiedArticle(undefined); }
+          }}>
+          <Link className="size-4" aria-hidden="true" />
+          {ar ? 'نسخ الرابط' : 'Copy link'}
+        </button>
+        {copiedArticle === article.id && <span role="status" className="text-sm text-slate-600">{ar ? 'تم النسخ' : 'Copied'}</span>}
+      </div>
+      <SafeRichContent className="text-black! prose-headings:text-black! prose-strong:text-black!" content={getLocalizedText(article.content, language)} dir={ar ? 'rtl' : 'ltr'} />
     </article> : status === 'ready' && <h1>{ar ? <InterfaceText id="realestate.BlogPage.kyewd5c" source="المقال غير متاح" /> : <InterfaceText id="realestate.BlogPage.k14so4sv" source="Article unavailable" />}</h1> : <>
       <div className="max-w-3xl space-y-3">
         <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl"><LocalizedValue value={copy.pageTitle} /></h1>
@@ -73,8 +107,8 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
         </button>)}
       </div>
       {status === 'ready' && !visible.length && <p role="status">{ar ? <InterfaceText id="realestate.BlogPage.k1jpf9qh" source="لا توجد مقالات منشورة في هذا التصنيف." /> : <InterfaceText id="realestate.BlogPage.k50ge4g" source="No published articles in this category." />}</p>}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((post) => <article key={post.id} className="flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm">
+      <div id="article-results" tabIndex={-1} className="grid scroll-mt-32 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {pagination.items.map((post) => <article key={post.id} className="flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm">
           <ManagedA copyScope="realestate.BlogPage" href={href(post)} aria-label={getLocalizedText(post.title, language)} className="relative block">
             <ManagedImg copyScope="realestate.BlogPage" src={post.image || propertyPlaceholderImage} alt="" className="aspect-16/10 w-full object-cover" loading="lazy" />
             <div className="absolute start-3 top-3"><Badge variant="gradient"><LocalizedValue value={label(post)} /></Badge></div>
@@ -82,13 +116,14 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
           <div className="flex grow flex-col gap-3 p-6">
             <p className="text-xs text-slate-600"><LocalizedValue value={date(post)} /></p>
             <h2 className="text-lg font-bold"><a href={href(post)} className="hover:text-blue-700"><LocalizedValue value={getLocalizedText(post.title, language)} /></a></h2>
-            <p className="grow text-sm text-slate-600"><LocalizedValue value={getLocalizedText(post.excerpt, language)} /></p>
-            <a href={href(post)} className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
+            <p className="line-clamp-5 text-sm text-slate-600"><LocalizedValue value={articlePreview(post)} /></p>
+            <a href={href(post)} className="mt-auto inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
               <LocalizedValue value={copy.readArticle} /><ArrowIcon className="size-4" aria-hidden="true" />
             </a>
           </div>
         </article>)}
       </div>
+      <CatalogPagination {...pagination} language={language} resultsId="article-results" />
     </>}
   </div>;
 }

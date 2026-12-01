@@ -58,8 +58,9 @@ export function loadPublishedProjects(signal?: AbortSignal) {
 
 export type PublicProperty = Omit<Property, 'agent'>;
 
-export function loadPublishedProperties(signal?: AbortSignal) {
-  return loadCatalog<PublicProperty>('properties', signal);
+export async function loadPublishedProperties(signal?: AbortSignal) {
+  const rows = await loadCatalog<PublicProperty>('properties', signal);
+  return rows.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at) || a.id.localeCompare(b.id));
 }
 
 export function loadPublishedHvacServices(signal?: AbortSignal) {

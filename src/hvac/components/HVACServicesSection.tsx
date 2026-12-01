@@ -1,3 +1,4 @@
+import { CatalogPagination, useCatalogPagination } from '../../components/ui/CatalogPagination';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { ManagedImg } from '../../components/ui/ManagedElements';
 import { useTextOverride } from '../../context/TextOverrideContext';
@@ -10,6 +11,8 @@ export function HVACServicesSection() {
   const { language, isAr, services } = useHVAC();
 
   const activeServices = services.filter((s) => s.active);
+
+  const pagination = useCatalogPagination(activeServices);
 
   return (
     <section id="services" className="py-16 sm:py-24 bg-[#F8FAFC]">
@@ -25,8 +28,8 @@ export function HVACServicesSection() {
         </div>
 
         {/* Service cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {activeServices.map((service) => {
+        <div id="hvac-service-results" tabIndex={-1} className="grid scroll-mt-32 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {pagination.items.map((service) => {
             const serviceTitle = isAr ? service.titleAr : service.titleEn;
             return (
               <div
@@ -64,6 +67,7 @@ export function HVACServicesSection() {
             );
           })}
         </div>
+        <div className="mt-6"><CatalogPagination {...pagination} language={language} resultsId="hvac-service-results" /></div>
       </div>
     </section>
   );

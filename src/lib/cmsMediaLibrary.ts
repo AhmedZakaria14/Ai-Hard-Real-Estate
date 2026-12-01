@@ -100,18 +100,31 @@ export async function prepareMediaFile(file: File): Promise<File> {
   if (!file.size || file.size > 15 * 1024 * 1024) throw new Error('حجم الملف يجب أن يكون بين 1 بايت و15 ميجابايت.');
   const extensions: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', svg: 'image/svg+xml', pdf: 'application/pdf' };
   if (!file.type) file = new File([file], file.name, { type: extensions[file.name.split('.').pop()?.toLowerCase() || ''] || '' });
-  if (file.type !== 'image/svg+xml') return file;
-  // Rasterize vector logos before public upload; active SVG content is never hosted.
-  const image = await loadImageFile(file);
+  const isSvg = file.type === 'image/svg+xml';
+  const jpeg = file.type === 'image/jpeg';
+  if (!isSvg && !jpeg) return file;
+  // Rasterize SVGs and reduce the size of newly uploaded photos when possible.
+  const image = await loadImageFile(file).catch((error) => {
+    if (isSvg) throw error;
+    return null;
+  });
+  if (!image) return file;
   const canvas = document.createElement('canvas');
-  const ratio = Math.min(1, 2048 / Math.max(image.naturalWidth, image.naturalHeight));
+  const ratio = Math.min(1, (isSvg ? 2048 : 1920) / Math.max(image.naturalWidth, image.naturalHeight));
   canvas.width = Math.max(1, Math.round(image.naturalWidth * ratio));
   canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('تعذرت معالجة الشعار.');
+  if (!ctx) {
+    if (!isSvg) return file;
+    throw new Error('تعذرت معالجة الشعار.');
+  }
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((result) => result ? resolve(result) : reject(new Error('تعذرت معالجة الشعار.')), 'image/png'));
-  return new File([blob], file.name.replace(/\.svg$/i, '') + '.png', { type: 'image/png' });
+  const mime = isSvg ? 'image/png' : 'image/webp';
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, 0.84));
+  if (!blob && isSvg) throw new Error('تعذرت معالجة الشعار.');
+  if (!blob || (jpeg && (blob.type !== mime || blob.size >= file.size))) return file;
+  const name = file.name.replace(/\.[^.]+$/, '') + (isSvg ? '.png' : '.webp');
+  return new File([blob], name, { type: mime });
 }
 
 function uploadStorageFile(file: File, bucket: string, path: string, token: string, progress?: (value: number) => void): Promise<void> {

@@ -72,6 +72,8 @@ export interface ConstructionOfficeLocation {
   lat: number;
   lng: number;
   googleMapsUrl: string;
+  hoursAr?: string;
+  hoursEn?: string;
   isHQ?: boolean;
 }
 
@@ -89,10 +91,10 @@ export const DEFAULT_HERO_CONTENT: ConstructionHeroContent = {
     'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
   stats: {
     yearsCount: '15+',
-    projectsCount: '٤٥+',
-    buaM2Total: '١٨٠,٠٠٠+ م²',
+    projectsCount: '150+',
+    buaM2Total: '350,000+ m²',
     safetyHours: '١.٥ مليون+ ساعة',
-    satisfactionRate: '٩٩.٤٪',
+    satisfactionRate: '98%',
   },
   ctaPrimaryAr: 'استعراض المشاريع الإنشائية',
   ctaPrimaryEn: 'Explore Construction Projects',
@@ -197,6 +199,8 @@ export const DEFAULT_CONSTRUCTION_HQ: ConstructionOfficeLocation = {
   lat: 26.373703,
   lng: 50.102998,
   googleMapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=26.373703,50.102998',
+  hoursAr: 'الأحد إلى الخميس، 8 صباحًا إلى 5 مساءً',
+  hoursEn: 'Sunday to Thursday, 8:00 AM to 5:00 PM',
   isHQ: true,
 };
 

@@ -1,3 +1,4 @@
+import { CatalogPagination, useCatalogPagination } from '../../components/ui/CatalogPagination';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { InterfaceText } from '../../components/ui/InterfaceText';
 import { ManagedInput, ManagedA, ManagedImg, ManagedButton } from '../../components/ui/ManagedElements';
@@ -58,6 +59,8 @@ export function ProjectsSection() {
       location.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  const pagination = useCatalogPagination(filteredProjects, JSON.stringify([activeCategory, searchQuery]));
 
   const getStatusBadge = (status?: ConstructionProject['status']) => {
     switch (status) {
@@ -148,8 +151,8 @@ export function ProjectsSection() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProjects.map((proj) => {
+          <div id="construction-project-results" tabIndex={-1} className="grid scroll-mt-32 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {pagination.items.map((proj) => {
               const statusInfo = getStatusBadge(proj.status) || {
                 label: isAr ? 'قيد التنفيذ' : 'In Progress',
                 classes: 'bg-amber-50 text-amber-700 border-amber-200',
@@ -285,6 +288,7 @@ export function ProjectsSection() {
             })}
           </div>
         )}
+        <CatalogPagination {...pagination} language={language} resultsId="construction-project-results" />
       </div>
     </section>
   );

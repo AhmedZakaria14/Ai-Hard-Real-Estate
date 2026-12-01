@@ -1,3 +1,4 @@
+import { CatalogPagination, useCatalogPagination } from '../components/ui/CatalogPagination';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { SearchableSelect } from '../components/ui/SearchableSelect';
 import { InterfaceText } from '../components/ui/InterfaceText';
@@ -287,6 +288,9 @@ export function PropertiesPage({
       });
   }, [nonTypeFilteredProperties, typeFilter, sortBy, statusFilter, rentalPeriod]);
 
+  const pagination = useCatalogPagination(filteredProperties,
+    JSON.stringify([searchQuery, typeFilter, statusFilter, locationFilter, bedroomFilter, rentalPeriod, minPrice, maxPrice, sortBy, viewMode]));
+
   const currentMaxCap = statusFilter === 'for-rent'
     ? (rentalPeriod === 'month' ? DEFAULT_RENTAL_MONTH_MAX : DEFAULT_RENTAL_YEAR_MAX)
     : DEFAULT_PURCHASE_MAX;
@@ -544,7 +548,7 @@ export function PropertiesPage({
               }}
               className="w-full ps-10 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none transition-all cursor-pointer font-medium"
             >
-              <option value="featured">{t.properties.filters.featuredFirst}</option>
+              <option value="featured">{language === 'ar' ? 'المميزة أولًا، ثم الأحدث تعديلًا' : 'Featured first, then recently updated'}</option>
               <option value="price-asc">{t.properties.filters.priceLowToHigh}</option>
               <option value="price-desc">{t.properties.filters.priceHighToLow}</option>
               <option value="area-desc">{language === 'en' ? 'Area: Largest First' : 'المساحة: الأكبر أولاً'}</option>
@@ -842,14 +846,15 @@ export function PropertiesPage({
           </div>
         </div>
       ) : (
-        <div
-          className={
+        <>
+        <div id="property-results" tabIndex={-1}
+          className={'scroll-mt-32 ' + (
             viewMode === 'grid'
               ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'
               : 'space-y-6'
-          }
+          )}
         >
-          {filteredProperties.map((property) => (
+          {pagination.items.map((property) => (
             <PropertyCard
               key={property.id}
               property={property}
@@ -861,6 +866,8 @@ export function PropertiesPage({
             />
           ))}
         </div>
+        <CatalogPagination {...pagination} language={language} resultsId="property-results" />
+        </>
       )}
         </section>
       </div>

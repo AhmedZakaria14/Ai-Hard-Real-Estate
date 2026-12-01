@@ -331,7 +331,7 @@ export function PropertyCard({
 
           {/* Property Title */}
           <h3
-            className="text-base sm:text-lg font-bold text-slate-900 font-display-serif line-clamp-1"
+            className="min-h-[2.5em] [overflow-wrap:anywhere] text-base sm:text-lg font-bold text-slate-900 font-display-serif"
             title={property?.title?.[language] || ''}
           >
             <a
