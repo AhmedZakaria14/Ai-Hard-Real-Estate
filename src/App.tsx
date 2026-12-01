@@ -94,7 +94,7 @@ function detectRouteFromLocation(): {
     if (sub === 'cms') {
       window.location.replace('/admin');
       detectedPage = 'admin';
-    } else if (sub === '' || sub === 'projects' || sub === 'project') {
+    } else if (sub === '' || /^projects?(?:\/[^/]+)?$/.test(sub)) {
       detectedPage = 'construction';
     } else {
       detectedPage = 'not-found';
