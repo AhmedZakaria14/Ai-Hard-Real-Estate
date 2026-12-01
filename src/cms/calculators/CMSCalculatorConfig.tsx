@@ -441,7 +441,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                   <Building2 className="w-4 h-4 text-blue-400" />
                   <span>{isAr ? 'معاملات وأسعار البناء (ر.س / م²)' : 'Approved Construction Coefficients'}</span>
                 </div>
-                <span className="text-[10px] text-blue-400 font-mono bg-blue-500/10 px-2 py-0.5 rounded">
+                <span className="text-[10px] text-white font-mono bg-blue-500/10 px-2 py-0.5 rounded">
                   SAR Benchmarks
                 </span>
               </h2>
@@ -608,7 +608,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                   <Zap className="w-4 h-4 text-sky-400" />
                   <span>{isAr ? 'معاملات وكفاءة التكييف (SASO/SEEC)' : 'HVAC Efficiency Parameters'}</span>
                 </div>
-                <span className="text-[10px] text-sky-400 font-mono bg-sky-500/10 px-2 py-0.5 rounded">
+                <span className="text-[10px] text-white font-mono bg-sky-500/10 px-2 py-0.5 rounded">
                   SEEC Standards
                 </span>
               </h2>
@@ -661,9 +661,9 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                   {(Object.keys(hvacDraft.coefficients.tiers) as (keyof typeof hvacDraft.coefficients.tiers)[]).map(
                     (tierKey) => (
                       <div key={tierKey} className="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
-                        <span className="text-xs font-bold text-sky-400 capitalize">{tierKey}</span>
+                        <span className="text-xs font-bold text-white capitalize">{tierKey}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] text-slate-400">SEER:</span>
+                          <span className="text-[10px] text-white">SEER:</span>
                           <input
                             type="number"
                             step="0.5"
@@ -785,7 +785,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
             <div className="space-y-4">
               {/* Draft Preview Result */}
               <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-blue-400">
+                <div className="flex items-center justify-between text-xs font-bold text-white">
                   <span>{isAr ? 'نتيجة المسودة الحالية (Draft Config)' : 'Current Draft Output'}</span>
                   <span className="font-mono text-[10px]">v{draftConfig.version + 1} (Draft)</span>
                 </div>
@@ -798,7 +798,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Price / m²:</span>
-                      <span className="font-mono text-blue-300">{Number(draftConstResult.pricePerM2SAR || 0).toLocaleString()} SAR/m²</span>
+                      <span className="font-mono text-white">{Number(draftConstResult.pricePerM2SAR || 0).toLocaleString()} SAR/m²</span>
                     </div>
                   </div>
                 )}
@@ -813,7 +813,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Total KWh Saved:</span>
-                      <span className="font-mono text-sky-300">{Math.round(draftHvacResult.totalKWhSaved || 0).toLocaleString()} kWh</span>
+                      <span className="font-mono text-white">{Math.round(draftHvacResult.totalKWhSaved || 0).toLocaleString()} kWh</span>
                     </div>
                   </div>
                 )}

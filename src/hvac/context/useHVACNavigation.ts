@@ -22,12 +22,21 @@ export function useHVACNavigation() {
     { href: '#contact', label: pick(T.nav.contact, language), icon: Mail },
   ];
   const fallbackLinks = fallbackNav.map((link) => ({ ...link, id: link.href, newTab: false }));
-  const links = publishedMenu
-    ? publishedMenu.items.filter((item) => item.isVisible).sort((a, b) => a.order - b.order).map((item) => {
+  const publishedLinks = publishedMenu?.items
+    .filter((item) => item.isVisible)
+    .sort((a, b) => a.order - b.order)
+    .map((item) => {
       const href = item.targetPath.startsWith('/hvac#') ? item.targetPath.slice('/hvac'.length) : item.targetPath;
-      return { id: item.id, href, label: item.label[language], icon: fallbackNav.find((link) => link.href === href)?.icon,
-        newTab: item.openInNewTab };
-    })
+      return {
+        id: item.id,
+        href,
+        label: item.label[language],
+        icon: fallbackNav.find((link) => link.href === href)?.icon,
+        newTab: item.openInNewTab,
+      };
+    });
+  const links = publishedLinks?.some((link) => fallbackNav.some((section) => section.href === link.href))
+    ? publishedLinks
     : fallbackLinks;
 
   const menuLinks = links.filter((link) => !['#calculator', '/hvac/calculator'].includes(link.href));
