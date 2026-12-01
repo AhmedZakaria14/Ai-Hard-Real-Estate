@@ -1,3 +1,4 @@
+import { isOtherHvacCity } from '../services/sectionDefaults';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { useCustomerFormConfig, ConfiguredFormFields } from '../../components/forms/ConfiguredFormFields';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -148,7 +149,8 @@ export function HVACBookingModal() {
   if (!isBookingModalOpen) return null;
 
   const area = serviceAreas.find((item) => item.id === city);
-  const cityName = city === 'other'
+  const customCitySelected = isOtherHvacCity(area);
+  const cityName = customCitySelected
     ? customCity || (isAr ? 'المنطقة الشرقية' : 'Eastern Province')
     : (isAr ? area?.cityNameAr : area?.cityNameEn) || city;
 
@@ -156,7 +158,7 @@ export function HVACBookingModal() {
     e.preventDefault();
     setBookingError('');
     const requestedDate = String(new FormData(e.currentTarget).get('preferredDate') || date);
-    if (!name.trim() || !phone.trim() || !requestedDate || !service || !city) return;
+    if (!name.trim() || !phone.trim() || !requestedDate || !service || !city || (customCitySelected && !customCity.trim())) return;
 
     setIsSubmitting(true);
     try {
@@ -174,7 +176,7 @@ export function HVACBookingModal() {
           date: requestedDate,
           slot,
           city: cityName,
-          customCity: city === 'other' ? customCity : undefined,
+          customCity: customCitySelected ? customCity.trim() : undefined,
           isUrgent: slot === 'emergency',
           notes: notes.trim() || undefined,
         },
@@ -400,7 +402,7 @@ City: ${cityName}`;
                 </div>
               </div>
 
-              {city === 'other' && (
+              {customCitySelected && (
                 <div className="animate-in fade-in duration-200">
                   <label className="block text-xs font-bold text-slate-800 mb-1.5">
                     <LocalizedValue value={pick(T.quoteForm.otherCityLabel, language)} /> <span className="text-red-600">*</span>

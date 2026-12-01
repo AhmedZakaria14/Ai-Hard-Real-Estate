@@ -44,9 +44,9 @@ export function HVACServicesSection() {
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                     loading="lazy"
                   />
-                  {(service.badgeAr || service.badgeEn) && (
+                  {(isAr ? service.badgeAr || service.badgeEn : service.badgeEn || service.badgeAr) && (
                     <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-[#034DA2] backdrop-blur-sm text-white text-[11px] font-semibold">
-                      <LocalizedValue value={isAr ? service.badgeAr : service.badgeEn} />
+                      <LocalizedValue value={isAr ? service.badgeAr || service.badgeEn : service.badgeEn || service.badgeAr} />
                     </div>
                   )}
                 </div>

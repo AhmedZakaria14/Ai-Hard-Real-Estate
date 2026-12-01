@@ -33,7 +33,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
           <div className="lg:col-span-4 space-y-4">
             <HVACBrandLockup size="md" />
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2">
+            <p className="text-sm text-slate-600 leading-relaxed text-pretty pt-2">
               <LocalizedValue value={pick(T.footer.aboutText, language)} />
             </p>
 

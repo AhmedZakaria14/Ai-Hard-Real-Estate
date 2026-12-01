@@ -22,6 +22,11 @@ import { pick } from '../translations';
 import { submitCustomerForm } from '../../lib/forms/formSubmissionService';
 
 export function HVACQuoteDialog() {
+  const { isQuoteDialogOpen } = useHVAC();
+  return isQuoteDialogOpen ? <HVACQuoteDialogContent /> : null;
+}
+
+function HVACQuoteDialogContent() {
   const formConfig = useCustomerFormConfig('hvac_service');
 
   const { hvac: T } = useTextOverride();
@@ -120,21 +125,10 @@ export function HVACQuoteDialog() {
     }
   };
 
-  // Reset form when dialog opens
-  useEffect(() => {
-    if (isQuoteDialogOpen) {
-      setSubmittedLead(null);
-      setQuoteError('');
-      setIsSubmitting(false);
-    }
-  }, [isQuoteDialogOpen]);
-
-  if (!isQuoteDialogOpen) return null;
-
   const area = serviceAreas.find((item) => item.id === quoteInitialData?.city);
-  const cityName = quoteInitialData?.city === 'other'
-    ? quoteInitialData.customCity || (isAr ? 'المنطقة الشرقية' : 'Eastern Province')
-    : (isAr ? area?.cityNameAr : area?.cityNameEn) || quoteInitialData?.city || (isAr ? 'المنطقة الشرقية' : 'Eastern Province');
+  const cityName = quoteInitialData?.customCity?.trim() ||
+    (isAr ? area?.cityNameAr : area?.cityNameEn) ||
+    quoteInitialData?.city || (isAr ? 'المنطقة الشرقية' : 'Eastern Province');
 
   const serviceName = quoteInitialData?.service || 'AC Inspection & Maintenance';
 

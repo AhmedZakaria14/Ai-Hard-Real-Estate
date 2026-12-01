@@ -115,6 +115,11 @@ export default function SupabaseArticleEditor({ client, collection = 'blog_posts
       content.excerpt = { ar: field('excerptAr'), en: field('excerptEn') };
       content.content = { ar: field('contentAr'), en: field('contentEn') };
     }
+    if (hvac) {
+      const service = content as HVACService;
+      service.badgeAr = field('badgeAr');
+      service.badgeEn = field('badgeEn');
+    }
     if (construction) {
       const category = field('projectCategory');
       if (!isConstructionProjectCategory(category)) {
@@ -234,6 +239,11 @@ export default function SupabaseArticleEditor({ client, collection = 'blog_posts
         <label>السعر الابتدائي<input name="price" className={inputClass} defaultValue={selected.content.startingPriceSAR} /></label>
         <label>نسبة الإنجاز<input name="progress" type="number" min="0" max="100" required className={inputClass} defaultValue={selected.content.progressPercentage ?? 0} /></label>
       </>}
+      {hvac && <fieldset className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2">
+        <legend className="px-1 text-sm font-semibold">الشارة على صورة الخدمة</legend>
+        <label>نص الشارة بالعربية<input name="badgeAr" maxLength={80} className={inputClass} defaultValue={(selected.content as HVACService).badgeAr ?? ''} /></label>
+        <label>نص الشارة بالإنجليزية<input name="badgeEn" maxLength={80} className={inputClass} defaultValue={(selected.content as HVACService).badgeEn ?? ''} /></label>
+      </fieldset>}
       {('images' in selected.content ? selected.content.images[0] : selected.content.image) && <img src={'images' in selected.content ? selected.content.images[0] : selected.content.image} alt="الصورة الحالية" className="max-h-40 w-fit rounded" />}
       <label>{creating ? 'الصورة الرئيسية' : 'استبدال الصورة المنشورة'}<input className={inputClass} type="file" name="image" accept={Object.keys(imageTypes).join(',')} /></label>
       <button type="submit" disabled={saving} className="w-fit rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors disabled:opacity-40">{saving ? 'جارٍ الحفظ…' : 'حفظ ونشر'}</button>

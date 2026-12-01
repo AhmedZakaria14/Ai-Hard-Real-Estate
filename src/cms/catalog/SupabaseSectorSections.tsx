@@ -59,7 +59,7 @@ const labels: Record<string, string> = {
   regionAr: 'المنطقة بالعربية', regionEn: 'المنطقة بالإنجليزية',
   lat: 'خط العرض', lng: 'خط الطول', nameAr: 'اسم المقر بالعربية', nameEn: 'اسم المقر بالإنجليزية',
   addressAr: 'العنوان بالعربية', addressEn: 'العنوان بالإنجليزية',
-  responseTimeMin: 'مدة الاستجابة بالدقائق', isPrimaryArea: 'منطقة رئيسية',
+  responseTimeMin: 'مدة الاستجابة بالدقائق', isPrimaryArea: 'منطقة رئيسية', usesCustomCity: 'إظهار حقل اسم المدينة عند الاختيار',
   whatsappNumber: 'رقم واتساب', active: 'مفعّل',
 };
 const inputStyle = 'block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none';
@@ -105,6 +105,11 @@ export default function SupabaseSectorSections() {
         )) as unknown as Json);
         return;
       }
+      if (editingCities && Array.isArray(body)) {
+        setForm(body.map((item) => item && typeof item === 'object' && !Array.isArray(item)
+          ? { usesCustomCity: item.id === 'other', ...item } : item));
+        return;
+      }
       setForm(body ?? JSON.parse(JSON.stringify(section.fallback)));
     }).catch(() => {
       if (!controller.signal.aborted) setMessage('تعذر تحميل القسم. أعد فتحه للمحاولة مرة أخرى.');
@@ -112,7 +117,7 @@ export default function SupabaseSectorSections() {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [section, editingRealEstateServices]);
+  }, [section, editingRealEstateServices, editingCities]);
 
   function edit(path: FieldPath, value: Json) {
     setForm((current) => {
@@ -167,7 +172,8 @@ export default function SupabaseSectorSections() {
     const localizedName = key === 'nameAr' ? 'بالعربية' : key === 'nameEn' ? 'بالإنجليزية' : null;
     const nameLabel = localizedName && editingTypes ? 'اسم النوع ' + localizedName
       : localizedName && editingPortal ? 'اسم القطاع ' + localizedName : undefined;
-    const label = nameLabel ?? labels[key] ?? (/^\d+$/.test(key) ? 'البند ' + (Number(key) + 1) : key);
+    const reviewerName = section.target.key === 'reviews' && localizedName ? 'اسم المقيِّم ' + localizedName : undefined;
+    const label = reviewerName ?? nameLabel ?? labels[key] ?? (/^\d+$/.test(key) ? 'البند ' + (Number(key) + 1) : key);
     return <div key={path.join('.')} className="space-y-1">
       <label className="block text-sm font-medium">
         {label}{' '}

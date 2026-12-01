@@ -93,7 +93,6 @@ export function ProjectsSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-3xl text-start">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e8f4fc] border border-[#d0e9fa] text-[#0072b8] text-xs font-bold shadow-2xs">
-              <Building2 className="w-3.5 h-3.5 text-[#0072b8]" />
               <span><LocalizedValue value={t.projects.badge} /></span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black font-display-serif text-[#0f243e] tracking-tight">
@@ -124,9 +123,10 @@ export function ProjectsSection() {
               key={tab.id}
               type="button"
               onClick={() => setActiveCategory(tab.id)}
+              aria-pressed={activeCategory === tab.id}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeCategory === tab.id
-                  ? 'bg-[#0076bb] text-white shadow-md shadow-[#0076bb]/20'
+                  ? 'bg-hard-gradient text-white shadow-sm hover:brightness-105'
                   : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-200'
               }`}
             >

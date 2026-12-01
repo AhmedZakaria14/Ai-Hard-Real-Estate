@@ -1,11 +1,13 @@
+import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { InterfaceText } from '../../components/ui/InterfaceText';
 import { ManagedImg } from '../../components/ui/ManagedElements';
 import { useTextOverride } from '../../context/TextOverrideContext';
-import { BrandLogo, usePublishedBrandEmblem } from '../../components/ui/BrandLogo';
+import { BrandLogo } from '../../components/ui/BrandLogo';
 import React from 'react';
 import {
   ShieldCheck,
+  Instagram,
   Award,
   Phone,
   Mail,
@@ -22,8 +24,9 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
-  const emblem = usePublishedBrandEmblem('construction', 'light');
-  const { language, openCostEstimator, openQuoteModal } = useConstruction();
+  const { language, openCostEstimator } = useConstruction();
+  const { getEffectiveSettings } = useSiteSettings();
+  const { socialLinks } = getEffectiveSettings('construction');
   const { construction: constructionTranslations } = useTextOverride();
   const t = constructionTranslations[language];
   const isAr = language === 'ar';
@@ -36,9 +39,32 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="space-y-4 lg:col-span-1">
           <BrandLogo sector="construction" size="md" language={language} variant="light" standardWordmark />
 
-          <p className="text-xs text-blue-50/85 leading-relaxed">
-            <LocalizedValue value={t.brand.tagline.replace('في المملكة', 'في المنطقة الشرقية')} />. <LocalizedValue value={t.brand.slogan.replace('في المملكة', 'في المنطقة الشرقية')} />.
+          <p className="text-sm leading-relaxed text-blue-50">
+            {isAr ? <>
+              <span className="block">ريادة الهندسة الإنشائية وتسليم المفتاح</span>
+              <span className="block">في المنطقة الشرقية. نبني معالم الحاضر</span>
+              <span className="block">والمستقبل برؤية هندسية راسخة.</span>
+            </> : <>
+              <span className="block">Leading structural engineering and turnkey delivery</span>
+              <span className="block">in the Eastern Province. We build landmarks</span>
+              <span className="block">for today and tomorrow with a clear engineering vision.</span>
+            </>}
           </p>
+          <div className="space-y-2">
+            <p className="font-semibold text-blue-50">{isAr ? 'تابعنا على' : 'Follow us on'}</p>
+            <div className="flex gap-2.5">
+              <a href={socialLinks.instagram || 'https://www.instagram.com/hardgrp'} target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram" className="grid size-9 place-items-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20">
+                <Instagram className="size-4" aria-hidden="true" />
+              </a>
+              <a href={socialLinks.twitter || 'https://x.com/HARDGRP'} target="_blank" rel="noopener noreferrer"
+                aria-label="X" className="grid size-9 place-items-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20">
+                <svg className="size-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </div>
+          </div>
 
         </div>
 
@@ -80,13 +106,9 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => openQuoteModal()}
-                  className="text-[#009ee2] hover:text-sky-300 font-bold cursor-pointer"
-                >
-                  <LocalizedValue value={t.nav.requestQuote} />
-                </button>
+                <a href="#contact" className="font-bold text-white transition-colors hover:text-sky-200">
+                  {isAr ? 'اتصل بنا' : 'Contact us'}
+                </a>
               </li>
             </ul>
           </div>

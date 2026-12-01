@@ -1,3 +1,5 @@
+import { FileUploadZone } from '../../components/forms/FileUploadZone';
+import type { FormAttachmentMeta } from '../../types/backend-schema';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { useCustomerFormConfig, ConfiguredFormFields } from '../../components/forms/ConfiguredFormFields';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -12,7 +14,6 @@ import {
   Mail,
   User,
   MapPin,
-  UploadCloud,
   CheckCircle2,
   MessageCircle,
   Copy,
@@ -21,12 +22,11 @@ import {
   Layers,
   ArrowRight,
   ArrowLeft,
-  File,
 } from 'lucide-react';
 import { useConstruction } from '../context/ConstructionContext';
 import { ConstructionProjectType, ConstructionQuoteLead } from '../types';
 import { SECTOR_CONTACT_DETAILS } from '../../lib/sectors';
-import { submitCustomerForm, FormValidationError } from '../../lib/forms/formSubmissionService';
+import { FormValidationError } from '../../lib/forms/formSubmissionService';
 
 export function QuoteModal() {
   const { isQuoteModalOpen } = useConstruction();
@@ -56,7 +56,8 @@ function QuoteModalContent() {
   const [budgetRangeSAR, setBudgetRangeSAR] = useState('');
   const [timeline, setTimeline] = useState('');
   const [notes, setNotes] = useState('');
-  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+  const [attachments, setAttachments] = useState<FormAttachmentMeta[]>([]);
+  const uploadedFileName = attachments.map((attachment) => attachment.fileName).join(', ');
 
   const [submittedLead, setSubmittedLead] = useState<Pick<ConstructionQuoteLead, 'referenceNumber' | 'clientName'> | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,7 +77,7 @@ function QuoteModalContent() {
     setBudgetRangeSAR('');
     setTimeline('');
     setNotes('');
-    setUploadedFileName(null);
+    setAttachments([]);
     setSubmittedLead(null);
     setCopiedRef(false);
     setValidationError('');
@@ -100,15 +101,13 @@ function QuoteModalContent() {
     }
   }, [quoteModalInitialData]);
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setUploadedFileName(file.name);
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    if (e.currentTarget.querySelector('[data-upload-pending="true"]')) {
+      setValidationError(isAr ? 'انتظر حتى يكتمل رفع المرفقات.' : 'Wait for the attachments to finish uploading.');
+      return;
+    }
     setValidationError('');
 
     setIsSubmitting(true);
@@ -120,6 +119,7 @@ function QuoteModalContent() {
         email: email.trim(),
         phone: phoneNumber.trim(),
         language,
+        attachments,
         message: `Project Type: ${projectType}\nLocation: ${city} ${district}\nBuilt-Up Area: ${builtUpArea} sqm\nBudget: ${budgetRangeSAR}\nTimeline: ${timeline}\nFile: ${uploadedFileName || 'None'}\nNotes: ${notes}`,
         details: {
           city,
@@ -406,25 +406,7 @@ function QuoteModalContent() {
                 <label className="text-xs font-bold text-slate-700 block">
                   <LocalizedValue value={t.quoteModal.plansUpload} />
                 </label>
-                <label className="border-2 border-dashed border-slate-300 hover:border-[#009ee2] rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer transition-colors bg-slate-50">
-                  <input
-                    type="file"
-                    className="hidden"
-                    onChange={handleFileUpload}
-                    accept=".pdf,.dwg,.dxf,.zip,.rar,.png,.jpg"
-                  />
-                  {uploadedFileName ? (
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#009ee2]">
-                      <File className="w-4 h-4" />
-                      <span><LocalizedValue value={uploadedFileName} /></span>
-                    </div>
-                  ) : (
-                    <div className="space-y-1 text-center">
-                      <UploadCloud className="w-6 h-6 text-slate-400 mx-auto" />
-                      <div className="text-[11px] text-slate-500"><LocalizedValue value={t.quoteModal.dropPlans} /></div>
-                    </div>
-                  )}
-                </label>
+                <FileUploadZone language={language} attachments={attachments} onChange={setAttachments} disabled={isSubmitting} />
               </div>
 
               {/* Notes */}

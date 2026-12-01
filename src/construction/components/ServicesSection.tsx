@@ -49,7 +49,6 @@ export function ServicesSection() {
         {/* Section Header */}
         <div className="space-y-3 max-w-3xl text-start">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e8f4fc] border border-[#d0e9fa] text-[#009ee2] text-xs font-bold shadow-2xs">
-            <Wrench className="w-3.5 h-3.5 text-[#009ee2]" />
             <span><LocalizedValue value={t.services.badge} /></span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black font-display-serif text-[#0f243e] tracking-tight">

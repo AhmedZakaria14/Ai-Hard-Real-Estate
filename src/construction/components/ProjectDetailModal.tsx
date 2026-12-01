@@ -28,17 +28,21 @@ export function ProjectDetailModal() {
     language,
     selectedProjectForModal,
     unknownProjectId,
+    projectCatalogStatus,
     closeProjectModal,
     openQuoteModal,
   } = useConstruction();
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
+  const [manualShareUrl, setManualShareUrl] = useState('');
+  const { construction: constructionTranslations } = useTextOverride();
 
   // Reset active image index when project changes
   useEffect(() => {
     setActiveImageIndex(0);
     setIsCopied(false);
+    setManualShareUrl('');
   }, [selectedProjectForModal?.id, unknownProjectId]);
 
   // Handle keyboard Escape to close modal
@@ -55,12 +59,22 @@ export function ProjectDetailModal() {
   }, [selectedProjectForModal, unknownProjectId, closeProjectModal]);
 
   if (!selectedProjectForModal && !unknownProjectId) return null;
-
-  const { construction: constructionTranslations } = useTextOverride();
   const t = constructionTranslations[language];
   const isAr = language === 'ar';
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
   const ReturnIcon = isAr ? ArrowRight : ArrowLeft;
+
+  if (unknownProjectId && !selectedProjectForModal && projectCatalogStatus !== 'ready') {
+    return <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/70 p-4" role="dialog" aria-modal="true"
+      aria-label={isAr ? 'تفاصيل المشروع' : 'Project details'}>
+      <div className="space-y-4 rounded-2xl bg-white p-6 text-slate-900">
+        <p role="status">{projectCatalogStatus === 'loading'
+          ? (isAr ? 'جارٍ تحميل المشروع…' : 'Loading project…')
+          : (isAr ? 'تعذّر تحميل المشاريع. أعد تحميل الصفحة للمحاولة مرة أخرى.' : 'Could not load projects. Reload this page to retry.')}</p>
+        <button type="button" className="rounded-lg border px-3 py-2 text-sm" onClick={closeProjectModal}>{isAr ? 'إغلاق' : 'Close'}</button>
+      </div>
+    </div>;
+  }
 
   // Unknown project fallback state
   if (unknownProjectId && !selectedProjectForModal) {
@@ -125,17 +139,15 @@ export function ProjectDetailModal() {
 
   const handleCopyStableUrl = async () => {
     if (typeof window === 'undefined') return;
-    const stableUrl = window.location.origin + buildConstructionProjectUrl(proj.id);
+    const stableUrl = new URL(buildConstructionProjectUrl(proj.id), window.location.origin).href;
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(stableUrl);
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 3000);
-      }
-    } catch {
-      // Fallback if clipboard API is blocked
+      await navigator.clipboard.writeText(stableUrl);
+      setManualShareUrl('');
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 3000);
+    } catch {
+      setIsCopied(false);
+      setManualShareUrl(stableUrl);
     }
   };
 
@@ -208,6 +220,9 @@ export function ProjectDetailModal() {
               )}
             </ManagedButton>
 
+            {manualShareUrl && <input readOnly dir="ltr" value={manualShareUrl}
+                onFocus={(event) => event.currentTarget.select()} aria-label={isAr ? 'رابط مشاركة المشروع' : 'Project share link'}
+                className="min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-800" />}
             <ManagedButton copyScope="construction.ProjectDetailModal"
               type="button"
               onClick={closeProjectModal}
@@ -385,6 +400,7 @@ export function ProjectDetailModal() {
                 <ReturnIcon className="w-4 h-4" />
                 <span><LocalizedValue value={t.projects.backToList} /></span>
               </button>
+
 
               <button
                 type="button"

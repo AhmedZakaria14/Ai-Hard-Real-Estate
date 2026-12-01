@@ -1,3 +1,4 @@
+import { isOtherHvacCity } from '../services/sectionDefaults';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { InterfaceText } from '../../components/ui/InterfaceText';
@@ -28,14 +29,16 @@ export function HVACHero() {
   const activeCities = serviceAreas.filter((city) => city.active);
   const cityId = activeCities.some((city) => city.id === selectedCity) ? selectedCity : activeCities[0]?.id ?? '';
 
+  const customCitySelected = isOtherHvacCity(activeCities.find((city) => city.id === cityId));
+
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
   const handleGetQuote = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cityId) return;
+    if (!cityId || (customCitySelected && !customCity.trim())) return;
     openQuoteDialog({
       city: cityId,
-      customCity: cityId === 'other' ? customCity : undefined,
+      customCity: customCitySelected ? customCity.trim() : undefined,
       service: selectedService,
     });
   };
@@ -118,7 +121,7 @@ export function HVACHero() {
                 </div>
 
                 {/* If Other City is selected, reveal free-text city field */}
-                {cityId === 'other' && (
+                {customCitySelected && (
                   <div className="animate-in fade-in slide-in-from-top-2 duration-200">
                     <label className="block text-xs font-bold text-slate-800 mb-1.5">
                       <LocalizedValue value={pick(T.quoteForm.otherCityLabel, language)} /> <span className="text-red-600">*</span>

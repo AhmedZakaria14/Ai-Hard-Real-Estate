@@ -127,7 +127,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
               <BrandLogo size="md" language={language} variant="light" />
             </ManagedA>
 
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-blue-50 leading-relaxed text-pretty">
               {isAr
                 ? <InterfaceText id="realestate.Footer.ko6mw4a" source="نحن في مؤسسة هارد للعقارات نرسم ملامح جديدة للتميز العقاري؛ لنكون منصتكم الأولى للوساطة والتسويق العقاري الفاخر. نلبي تطلعات كافة شرائح العملاء بأعلى معايير الاحترافية." />
                 : <InterfaceText id="realestate.Footer.kvvujnq" source="At HARD Real Estate, we are shaping a new standard of excellence as your first choice for luxury real estate brokerage and marketing. We serve clients of every kind with the highest standards of professionalism." />}

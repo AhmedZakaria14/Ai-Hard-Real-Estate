@@ -10,7 +10,7 @@ import {
   CostEstimateParams,
   CostEstimateResult,
 } from '../types';
-import { INITIAL_PROJECTS, INITIAL_SERVICES } from '../data/seedData';
+import { INITIAL_SERVICES } from '../data/seedData';
 import { calculateConstructionCost } from '../utils/costCalculator';
 import { subscribeToPublishedCalculatorConfig } from '../../lib/calculators/calculatorConfigService';
 import { calculateConstructionCostWithConfig } from '../../lib/calculators/calculatorEngine';
@@ -57,6 +57,7 @@ interface ConstructionContextType {
   quoteModalInitialData: Partial<ConstructionQuoteLead> | null;
   selectedProjectForModal: ConstructionProject | null;
   unknownProjectId: string | null;
+  projectCatalogStatus: 'loading' | 'ready' | 'error';
   openProjectModal: (project: ConstructionProject, options?: { replace?: boolean }) => void;
   openProjectById: (id: string, options?: { replace?: boolean }) => void;
   closeProjectModal: () => void;
@@ -75,7 +76,6 @@ interface ConstructionContextType {
 
 const ConstructionContext = createContext<ConstructionContextType | undefined>(undefined);
 
-const PROJECTS_STORAGE_KEY = 'hard_construction_projects_v2';
 const LEADS_STORAGE_KEY = 'hard_construction_leads_v2';
 
 export const ConstructionProvider: React.FC<{
@@ -102,19 +102,25 @@ export const ConstructionProvider: React.FC<{
   };
 
   const [projects, setProjects] = useState<ConstructionProject[]>([]);
+  const [projectCatalogStatus, setProjectCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     const controller = new AbortController();
     loadPublishedConstructionProjects(controller.signal).then((entries) => {
       if (controller.signal.aborted) return;
-      setProjects(entries.map(({ content }) => ({
+      setProjects(entries.map(({ id, content }) => ({
         year: '', durationMonths: 0, valueSAR: '', clientAr: '', clientEn: '',
         scopeAr: [], scopeEn: [], structuralSystemAr: '', structuralSystemEn: '',
         finishingLevelAr: '', finishingLevelEn: '', highlightsAr: [], highlightsEn: [],
         ...content,
+        id,
         category: isConstructionProjectCategory(content.category) ? content.category : 'residential',
       })));
+      setProjectCatalogStatus('ready');
     }).catch((error) => {
-      if (!controller.signal.aborted) console.error('Unable to load construction projects', error);
+      if (!controller.signal.aborted) {
+        setProjectCatalogStatus('error');
+        console.error('Unable to load construction projects', error);
+      }
     });
     return () => controller.abort();
   }, []);
@@ -221,45 +227,8 @@ export const ConstructionProvider: React.FC<{
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteModalInitialData, setQuoteModalInitialData] = useState<Partial<ConstructionQuoteLead> | null>(null);
 
-  // Selected project for modal (initialized synchronously from URL)
-  const [selectedProjectForModal, setSelectedProjectForModal] = useState<ConstructionProject | null>(() => {
-    if (typeof window !== 'undefined') {
-      const parsed = parseConstructionUrl();
-      if (parsed.projectId) {
-        const stored = (() => {
-          try {
-            const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
-            return raw ? JSON.parse(raw) : INITIAL_PROJECTS;
-          } catch {
-            return INITIAL_PROJECTS;
-          }
-        })();
-        const match = stored.find((p: ConstructionProject) => p.id === parsed.projectId);
-        return match || null;
-      }
-    }
-    return null;
-  });
-
-  // Unknown project ID state (when user accesses an unknown project URL)
-  const [unknownProjectId, setUnknownProjectId] = useState<string | null>(() => {
-    if (typeof window !== 'undefined') {
-      const parsed = parseConstructionUrl();
-      if (parsed.projectId) {
-        const stored = (() => {
-          try {
-            const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
-            return raw ? JSON.parse(raw) : INITIAL_PROJECTS;
-          } catch {
-            return INITIAL_PROJECTS;
-          }
-        })();
-        const match = stored.find((p: ConstructionProject) => p.id === parsed.projectId);
-        return match ? null : parsed.projectId;
-      }
-    }
-    return null;
-  });
+  const [selectedProjectForModal, setSelectedProjectForModal] = useState<ConstructionProject | null>(null);
+  const [unknownProjectId, setUnknownProjectId] = useState<string | null>(() => parseConstructionUrl().projectId);
 
   // Synchronize URL and state on popstate (browser back/forward)
   useEffect(() => {
@@ -500,8 +469,9 @@ export const ConstructionProvider: React.FC<{
         openQuoteModal,
         closeQuoteModal,
         quoteModalInitialData,
-        selectedProjectForModal,
+        selectedProjectForModal: selectedProjectForModal ?? projects.find((project) => project.id === unknownProjectId) ?? null,
         unknownProjectId,
+        projectCatalogStatus,
         openProjectModal,
         openProjectById,
         closeProjectModal,

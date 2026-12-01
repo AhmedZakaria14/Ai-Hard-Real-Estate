@@ -7,7 +7,6 @@ import { useTextOverride } from '../../context/TextOverrideContext';
 import React from 'react';
 import {
   HardHat,
-  Layers,
   Award,
   CheckCircle2,
   Target,
@@ -16,7 +15,6 @@ import {
   ArrowLeft,
   Eye,
   Building2,
-  Bookmark,
 } from 'lucide-react';
 import { useConstruction } from '../context/ConstructionContext';
 
@@ -40,7 +38,6 @@ export function AboutSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e8f4fc] border border-[#d0e9fa] text-[#009ee2] text-xs font-bold shadow-2xs">
-            <Bookmark className="w-3.5 h-3.5 text-[#009ee2]" />
             <span>{isAr ? <InterfaceText id="construction.AboutSection.kjj589k" source="نبذة عن شركة هارد" /> : <InterfaceText id="construction.AboutSection.k1xxmtpt" source="About HARD Contracting" />}</span>
           </div>
 
@@ -140,7 +137,6 @@ export function AboutSection() {
         <div className="space-y-8 pt-4">
           <div className="text-start space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#009ee2] uppercase tracking-wider">
-              <Layers className="w-3.5 h-3.5" />
               <span>{isAr ? <InterfaceText id="construction.AboutSection.k2asqgv" source="منهجية العمل" /> : <InterfaceText id="construction.AboutSection.k1c91x0x" source="Execution Lifecycle" />}</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black font-display-serif text-[#0f243e]">

@@ -7,7 +7,17 @@ export interface HVACCityArea {
   regionAr: string;
   responseTimeMin: number;
   isPrimaryArea: boolean;
+  usesCustomCity?: boolean;
   active: boolean;
+}
+
+export function isOtherHvacCity(city: HVACCityArea | undefined): boolean {
+  if (!city) return false;
+  const normalize = (value: string) => value.normalize('NFKC').toLowerCase()
+    .replace(/[أإآ]/g, 'ا').replace(/[ى]/g, 'ي').replace(/[\s.،…-]/g, '');
+  return city.id === 'other' || city.usesCustomCity === true ||
+    /^(?:مدينةاخري|اخري|othercity|anothercity|other)$/.test(normalize(city.cityNameAr)) ||
+    /^(?:othercity|anothercity|other)$/.test(normalize(city.cityNameEn));
 }
 
 export interface HVACHeroContent {
@@ -70,7 +80,7 @@ export const DEFAULT_HVAC_CITIES: HVACCityArea[] = [
 ].map(([id, cityNameEn, cityNameAr], index) => ({
   id, cityNameEn, cityNameAr, regionEn: index < 10 ? 'Eastern Province' : '',
   regionAr: index < 10 ? 'المنطقة الشرقية' : '', responseTimeMin: 0,
-  isPrimaryArea: index < 3, active: true,
+  isPrimaryArea: index < 3, usesCustomCity: id === 'other', active: true,
 }));
 
 export const DEFAULT_HVAC_HERO: HVACHeroContent = {
