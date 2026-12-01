@@ -100,7 +100,7 @@ export function BrandLogo({
             </span>
           </div>
           <span
-            className={`tracking-wider uppercase font-semibold font-ui-sans ${wordmark ? 'text-[9px] normal-case tracking-normal sm:text-[10px]' : compactTagline && !isAr ? 'max-w-36 text-[8px] tracking-normal sm:text-[9px]' : currentSize.subTextClass} ${
+            className={`font-semibold font-ui-sans ${wordmark ? 'text-[9px] normal-case tracking-normal sm:text-[10px]' : compactTagline && !isAr ? 'uppercase max-w-36 text-[8px] tracking-normal sm:text-[9px]' : 'tracking-wider uppercase ' + currentSize.subTextClass} ${
               variant === 'light' ? 'text-sky-300/80' : wordmark ? 'text-slate-600' : 'text-slate-500'
             }`}
           >

@@ -35,9 +35,7 @@ export function useHVACNavigation() {
         newTab: item.openInNewTab,
       };
     });
-  const links = publishedLinks?.some((link) => fallbackNav.some((section) => section.href === link.href))
-    ? publishedLinks
-    : fallbackLinks;
+  const links = publishedLinks ?? fallbackLinks;
 
   const menuLinks = links.filter((link) => !['#calculator', '/hvac/calculator'].includes(link.href));
   return {

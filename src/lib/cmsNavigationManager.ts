@@ -60,13 +60,13 @@ export const KNOWN_INTERNAL_DESTINATIONS: { path: string; labelAr: string; label
 ];
 
 export const hvacHeaderItems: NavItem[] = [
-  ['services', 'الخدمات', 'Services'],
-  ['why-us', 'لماذا هارد', 'Why HARD'],
-  ['work', 'أعمالنا', 'Our Work'],
-  ['checklist', 'دليل الصيانة', 'Maintenance Checklist'],
+  ['services', 'خدماتنا', 'Services'],
+  ['why-us', 'لماذا هارد؟', 'Why Choose Us'],
+  ['work', 'معرض الأعمال', 'Our Work'],
+  ['checklist', 'دليل الصيانة', 'Maintenance Guide'],
   ['reviews', 'آراء العملاء', 'Reviews'],
   ['faq', 'الأسئلة الشائعة', 'FAQ'],
-  ['contact', 'اتصل بنا', 'Contact'],
+  ['contact', 'اتصل بنا', 'Contact Us'],
 ].map(([section, ar, en], index) => ({
   id: `hvac-${section}`, label: { ar, en }, type: 'internal',
   targetPath: `/hvac#${section}`, isVisible: true, order: index + 1,
