@@ -51,9 +51,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   const [descEn, setDescEn] = useState('');
   const [descAr, setDescAr] = useState('');
   const [type, setType] = useState<PropertyType>('');
-  const [status, setStatus] = useState<ListingStatus>('for-sale');
-  const [availabilityStatus, setAvailabilityStatus] = useState<'available' | 'reserved' | 'sold' | 'rented'>('available');
-  const [publicationStatus, setPublicationStatus] = useState<'draft' | 'published' | 'archived'>('published');
+  const [status, setStatus] = useState<ListingStatus | ''>('');
   const [featured, setFeatured] = useState(false);
 
   // Licensing & REGA Compliance
@@ -62,33 +60,30 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   const [wafiPermitNumber, setWafiPermitNumber] = useState('');
 
   // Location
-  const [cityEn, setCityEn] = useState('Al Khobar');
-  const [cityAr, setCityAr] = useState('الخبر');
-  const [areaEn, setAreaEn] = useState('Corniche Waterfront');
-  const [areaAr, setAreaAr] = useState('كورنيش الخبر');
-  const [addressEn, setAddressEn] = useState('Prince Turki Street, Al Khobar');
-  const [addressAr, setAddressAr] = useState('طريق الأمير تركي، الخبر');
-  const [lat, setLat] = useState<number>(26.2886);
-  const [lng, setLng] = useState<number>(50.2185);
+  const [cityEn, setCityEn] = useState('');
+  const [cityAr, setCityAr] = useState('');
+  const [areaEn, setAreaEn] = useState('');
+  const [areaAr, setAreaAr] = useState('');
+  const [addressEn, setAddressEn] = useState('');
+  const [addressAr, setAddressAr] = useState('');
+  const [lat, setLat] = useState<number | ''>('');
+  const [lng, setLng] = useState<number | ''>('');
 
   // Pricing & Specs
-  const [priceSAR, setPriceSAR] = useState<number>(15000000);
+  const [priceSAR, setPriceSAR] = useState<number | ''>('');
   const [period, setPeriod] = useState<'year' | 'month' | undefined>(undefined);
-  const [bedrooms, setBedrooms] = useState<number>(5);
-  const [bathrooms, setBathrooms] = useState<number>(6);
-  const [areaSqM, setAreaSqM] = useState<number>(650);
+  const [bedrooms, setBedrooms] = useState<number | ''>('');
+  const [bathrooms, setBathrooms] = useState<number | ''>('');
+  const [areaSqM, setAreaSqM] = useState<number | ''>('');
   const [yearBuilt, setYearBuilt] = useState<number | ''>('');
-  const [parkingSpaces, setParkingSpaces] = useState<number>(3);
-  const [furnishingEn, setFurnishingEn] = useState('Fully Furnished');
-  const [furnishingAr, setFurnishingAr] = useState('مفروش بالكامل');
-  const [viewEn, setViewEn] = useState('Arabian Gulf Sea View');
-  const [viewAr, setViewAr] = useState('إطلالة بانورامية على البحر');
+  const [parkingSpaces, setParkingSpaces] = useState<number | ''>('');
+  const [furnishingEn, setFurnishingEn] = useState('');
+  const [furnishingAr, setFurnishingAr] = useState('');
+  const [viewEn, setViewEn] = useState('');
+  const [viewAr, setViewAr] = useState('');
 
   // Media
-  const [images, setImages] = useState<string[]>([
-    'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-  ]);
+  const [images, setImages] = useState<string[]>([]);
   const [newImageUrl, setNewImageUrl] = useState('');
 
   // Amenities
@@ -96,79 +91,64 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   const [additionalSpecs, setAdditionalSpecs] = useState<PropertySpecification[]>([]);
 
   // Agent
-  const [agentNameEn, setAgentNameEn] = useState('Faisal Al-Otaibi');
-  const [agentNameAr, setAgentNameAr] = useState('فيصل العتيبي');
-  const [agentTitleEn, setAgentTitleEn] = useState('Senior Luxury Property Advisor');
-  const [agentTitleAr, setAgentTitleAr] = useState('مستشار أول للعقارات الفاخرة');
-  const [agentPhone, setAgentPhone] = useState('+966 13 800 4273');
-  const [agentWhatsapp, setAgentWhatsapp] = useState('966556125711');
-  const [agentEmail, setAgentEmail] = useState('faisal@hardrealestate.sa');
-  const [agentAvatar, setAgentAvatar] = useState('https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80');
+  const [agentNameEn, setAgentNameEn] = useState('');
+  const [agentNameAr, setAgentNameAr] = useState('');
+  const [agentTitleEn, setAgentTitleEn] = useState('');
+  const [agentTitleAr, setAgentTitleAr] = useState('');
+  const [agentPhone, setAgentPhone] = useState('');
+  const [agentWhatsapp, setAgentWhatsapp] = useState('');
+  const [agentEmail, setAgentEmail] = useState('');
+  const [agentAvatar, setAgentAvatar] = useState('');
 
-  // Initialize data if editing
   useEffect(() => {
-    if (initialData) {
-      setTitleEn(initialData.title?.en || '');
-      setTitleAr(initialData.title?.ar || '');
-      setDescEn(initialData.description?.en || '');
-      setDescAr(initialData.description?.ar || '');
-      setType(initialData.type || '');
-      setStatus(initialData.status || 'for-sale');
-      setRegaLicenseNumber(initialData.regaLicenseNumber ?? '');
-      setAdLicenseNumber(initialData.adLicenseNumber ?? '');
-      setWafiPermitNumber(initialData.wafiPermitNumber ?? '');
-      setFeatured(!!initialData.featured);
-
-      setCityEn(initialData.location?.city?.en || 'Al Khobar');
-      setCityAr(initialData.location?.city?.ar || 'الخبر');
-      setAreaEn(initialData.location?.area?.en || 'Corniche');
-      setAreaAr(initialData.location?.area?.ar || 'الكورنيش');
-      setAddressEn(initialData.location?.address?.en || '');
-      setAddressAr(initialData.location?.address?.ar || '');
-      if (initialData.location?.coordinates) {
-        setLat(initialData.location.coordinates.lat);
-        setLng(initialData.location.coordinates.lng);
-      }
-
-      setPriceSAR(initialData.price?.sar ?? 10000000);
-      setPeriod(initialData.price?.period);
-      setBedrooms(initialData.bedrooms ?? 4);
-      setBathrooms(initialData.bathrooms ?? 5);
-      setAreaSqM(initialData.areaSqM || 500);
-      setYearBuilt(initialData.features?.yearBuilt || '');
-      setAdditionalSpecs(initialData.features?.additionalSpecs ?? []);
-      setParkingSpaces(initialData.features?.parkingSpaces ?? 2);
-      setFurnishingEn(initialData.features?.furnishing?.en ?? '');
-      setFurnishingAr(initialData.features?.furnishing?.ar ?? '');
-      setViewEn(initialData.features?.view?.en || 'Sea View');
-      setViewAr(initialData.features?.view?.ar || 'إطلالة بحرية');
-
-      setImages(initialData.images?.length ? initialData.images : ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85']);
-      const { ar = [], en = [] } = initialData.amenities ?? {};
-      setAmenities(Array.from({ length: Math.max(ar.length, en.length) }, (_, index) => ({
-        ar: ar[index] ?? '',
-        en: en[index] ?? '',
-      })));
-
-      if (initialData.agent) {
-        setAgentNameEn(initialData.agent.name?.en || 'Faisal Al-Otaibi');
-        setAgentNameAr(initialData.agent.name?.ar || 'فيصل العتيبي');
-        setAgentTitleEn(initialData.agent.title?.en || 'Senior Luxury Advisor');
-        setAgentTitleAr(initialData.agent.title?.ar || 'مستشار عقاري أول');
-        setAgentPhone(initialData.agent.phone || '+966 13 800 4273');
-        setAgentWhatsapp(initialData.agent.whatsapp || '966556125711');
-        setAgentEmail(initialData.agent.email || 'faisal@hardrealestate.sa');
-        setAgentAvatar(initialData.agent.avatar || 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80');
-      }
-    } else {
-      setYearBuilt('');
-      setAmenities([]);
-      setAdditionalSpecs([]);
-      setTitleEn('');
-      setTitleAr('');
-      setDescEn('');
-      setDescAr('');
-    }
+    if (!isOpen) return;
+    setActiveTab('basic');
+    setSaveError('');
+    setNewImageUrl('');
+    setTitleEn(initialData?.title?.en ?? '');
+    setTitleAr(initialData?.title?.ar ?? '');
+    setDescEn(initialData?.description?.en ?? '');
+    setDescAr(initialData?.description?.ar ?? '');
+    setType(initialData?.type ?? '');
+    setStatus(initialData?.status ?? '');
+    setRegaLicenseNumber(initialData?.regaLicenseNumber ?? '');
+    setAdLicenseNumber(initialData?.adLicenseNumber ?? '');
+    setWafiPermitNumber(initialData?.wafiPermitNumber ?? '');
+    setFeatured(Boolean(initialData?.featured));
+    setCityEn(initialData?.location?.city?.en ?? '');
+    setCityAr(initialData?.location?.city?.ar ?? '');
+    setAreaEn(initialData?.location?.area?.en ?? '');
+    setAreaAr(initialData?.location?.area?.ar ?? '');
+    setAddressEn(initialData?.location?.address?.en ?? '');
+    setAddressAr(initialData?.location?.address?.ar ?? '');
+    setLat(initialData?.location?.coordinates?.lat ?? '');
+    setLng(initialData?.location?.coordinates?.lng ?? '');
+    setPriceSAR(initialData?.price?.sar ?? '');
+    setPeriod(initialData?.price?.period);
+    setBedrooms(initialData?.bedrooms ?? '');
+    setBathrooms(initialData?.bathrooms ?? '');
+    setAreaSqM(initialData?.areaSqM ?? (initialData?.areaSqFt ? Math.round(initialData.areaSqFt / 10.7639) : ''));
+    setYearBuilt(initialData?.features?.yearBuilt ?? '');
+    setAdditionalSpecs(initialData?.features?.additionalSpecs ?? []);
+    setParkingSpaces(initialData?.features?.parkingSpaces ?? '');
+    setFurnishingEn(initialData?.features?.furnishing?.en ?? '');
+    setFurnishingAr(initialData?.features?.furnishing?.ar ?? '');
+    setViewEn(initialData?.features?.view?.en ?? '');
+    setViewAr(initialData?.features?.view?.ar ?? '');
+    setImages(initialData?.images ?? []);
+    const { ar = [], en = [] } = initialData?.amenities ?? {};
+    setAmenities(Array.from({ length: Math.max(ar.length, en.length) }, (_, index) => ({
+      ar: ar[index] ?? '',
+      en: en[index] ?? '',
+    })));
+    setAgentNameEn(initialData?.agent?.name?.en ?? '');
+    setAgentNameAr(initialData?.agent?.name?.ar ?? '');
+    setAgentTitleEn(initialData?.agent?.title?.en ?? '');
+    setAgentTitleAr(initialData?.agent?.title?.ar ?? '');
+    setAgentPhone(initialData?.agent?.phone ?? '');
+    setAgentWhatsapp(initialData?.agent?.whatsapp ?? '');
+    setAgentEmail(initialData?.agent?.email ?? '');
+    setAgentAvatar(initialData?.agent?.avatar ?? '');
   }, [initialData, isOpen]);
 
   if (!isOpen) return null;
@@ -189,6 +169,21 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
     if (!propertyTypes.some((item) => item.id === type && item.active) && type !== initialData?.type) {
       setSaveError(isAr ? 'اختر نوع عقار مفعّلًا.' : 'Select an active property type.');
       setActiveTab('basic');
+      return;
+    }
+    if (!status || (!titleAr.trim() && !titleEn.trim())) {
+      setSaveError(isAr ? 'أدخل عنوان العقار واختر حالة العرض.' : 'Enter a property title and select a listing status.');
+      setActiveTab('basic');
+      return;
+    }
+    if (priceSAR === '' || !Number.isFinite(priceSAR) || priceSAR < 0) {
+      setSaveError(isAr ? 'أدخل سعرًا صحيحًا للعقار.' : 'Enter a valid property price.');
+      setActiveTab('pricing');
+      return;
+    }
+    if ((lat !== '' || lng !== '') && (lat === '' || lng === '' || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180)) {
+      setSaveError(isAr ? 'أدخل إحداثيات صحيحة أو اترك الحقلين فارغين.' : 'Enter valid coordinates or leave both fields blank.');
+      setActiveTab('location');
       return;
     }
     setSaveError('');
@@ -216,12 +211,12 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
       }
 
       const formattedPrice = `${Number(priceSAR || 0).toLocaleString()} SAR${sanitizedPeriod ? ` / ${sanitizedPeriod}` : ''}`;
-      const areaSqFt = Math.round(areaSqM * 10.7639);
+      const areaSqFt = Math.round(Number(areaSqM) * 10.7639);
 
       const propertyPayload: Partial<Property> = {
         title: {
-          en: titleEn || 'Luxury Estate',
-          ar: titleAr || 'عقار فاخر',
+          en: titleEn.trim() || titleAr.trim(),
+          ar: titleAr.trim() || titleEn.trim(),
         },
         slug: initialData?.slug || titleEn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
         description: {
@@ -248,9 +243,9 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
           area: { en: areaEn, ar: areaAr },
           country: { en: 'Saudi Arabia', ar: 'المملكة العربية السعودية' },
           address: { en: addressEn, ar: addressAr },
-          coordinates: { lat: Number(lat), lng: Number(lng) },
+          coordinates: lat !== '' && lng !== '' ? { lat, lng } : undefined,
         },
-        images: images.length > 0 ? images : ['https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=85'],
+        images,
         amenities: {
           ar: amenities.map((item) => item.ar.trim() || item.en.trim()).filter(Boolean),
           en: amenities.map((item) => item.en.trim() || item.ar.trim()).filter(Boolean),
@@ -478,6 +473,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                     onChange={(e) => setStatus(e.target.value as ListingStatus)}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                   >
+                    <option value="">{isAr ? 'اختر حالة العرض' : 'Select a listing status'}</option>
                     <option value="for-sale">{isAr ? 'للبيع (For Sale)' : 'For Sale'}</option>
                     <option value="for-rent">{isAr ? 'للإيجار (For Rent)' : 'For Rent'}</option>
                     <option value="off-plan">{isAr ? 'على الخارطة (Off-Plan)' : 'Off-Plan'}</option>
@@ -649,7 +645,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                       type="number"
                       step="0.0001"
                       value={lat}
-                      onChange={(e) => setLat(parseFloat(e.target.value))}
+                      onChange={(e) => setLat(e.target.value === '' ? '' : e.target.valueAsNumber)}
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs"
                     />
                   </div>
@@ -659,7 +655,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                       type="number"
                       step="0.0001"
                       value={lng}
-                      onChange={(e) => setLng(parseFloat(e.target.value))}
+                      onChange={(e) => setLng(e.target.value === '' ? '' : e.target.valueAsNumber)}
                       className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs"
                     />
                   </div>
@@ -682,7 +678,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                       required
                       min={0}
                       value={priceSAR}
-                      onChange={(e) => setPriceSAR(Number(e.target.value))}
+                      onChange={(e) => setPriceSAR(e.target.value === '' ? '' : e.target.valueAsNumber)}
                       className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                     <span className="absolute top-2.5 end-3 text-xs font-bold text-slate-400">SAR</span>
@@ -715,7 +711,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                     type="number"
                     min={0}
                     value={bedrooms}
-                    onChange={(e) => setBedrooms(Number(e.target.value))}
+                    onChange={(e) => setBedrooms(e.target.value === '' ? '' : e.target.valueAsNumber)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold"
                   />
                 </div>
@@ -727,7 +723,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                     type="number"
                     min={0}
                     value={bathrooms}
-                    onChange={(e) => setBathrooms(Number(e.target.value))}
+                    onChange={(e) => setBathrooms(e.target.value === '' ? '' : e.target.valueAsNumber)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold"
                   />
                 </div>
@@ -739,7 +735,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                     type="number"
                     min={1}
                     value={areaSqM}
-                    onChange={(e) => setAreaSqM(Number(e.target.value))}
+                    onChange={(e) => setAreaSqM(e.target.value === '' ? '' : e.target.valueAsNumber)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold"
                   />
                 </div>
@@ -751,7 +747,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                     type="number"
                     min={0}
                     value={parkingSpaces}
-                    onChange={(e) => setParkingSpaces(Number(e.target.value))}
+                    onChange={(e) => setParkingSpaces(e.target.value === '' ? '' : e.target.valueAsNumber)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold"
                   />
                 </div>
@@ -785,7 +781,8 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                       />
                     ))}
                     <label className="text-xs">
-                      {isAr ? 'الأيقونة' : 'Icon'}
+                      {isAr ? 'أيقونة المواصفة' : 'Specification icon'}
+                      <span className="mt-1 block text-slate-500">{isAr ? 'اختر رمزًا جاهزًا من المكتبة.' : 'Choose a preset icon from the library.'}</span>
                       <SearchableSelect
                         className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2"
                         value={spec.icon}
@@ -1045,7 +1042,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <div className="max-w-sm mx-auto bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg">
                 <div className="h-48 relative overflow-hidden bg-slate-100">
-                  <img src={images[0] || 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80'} alt="Preview" className="w-full h-full object-cover" />
+                  {images[0] && <img src={images[0]} alt={isAr ? 'معاينة صورة العقار' : 'Property image preview'} className="w-full h-full object-cover" />}
                   <span className="absolute top-3 left-3 bg-slate-900/80 text-white text-[10px] font-mono px-2 py-1 rounded-lg">
                     {Number(priceSAR || 0).toLocaleString()} SAR
                   </span>

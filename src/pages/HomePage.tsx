@@ -78,6 +78,12 @@ export function HomePage({
     : properties.slice(0, 3);
   const [projects, setProjects] = useState<Project[]>([]);
   const [projectIndex, setProjectIndex] = useState(0);
+  const projectSpotlight = React.useRef<HTMLDivElement>(null);
+  function selectProject(index: number) {
+    setProjectIndex((index + projects.length) % projects.length);
+    projectSpotlight.current?.scrollIntoView({ block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
   const spotlightProject = projects[projectIndex];
   const PreviousProjectIcon = language === 'ar' ? ChevronRight : ChevronLeft;
   const NextProjectIcon = language === 'ar' ? ChevronLeft : ChevronRight;
@@ -358,7 +364,7 @@ export function HomePage({
       {/* MASTER PROJECT SPOTLIGHT */}
       {spotlightProject && (
         <section id="project-spotlight" className="max-w-7xl mx-auto space-y-4 px-4 sm:px-6 lg:px-8">
-          <div id="project-spotlight-slide" aria-live="polite" className="bg-[#034DA2] text-white rounded-3xl overflow-hidden border border-blue-800/60 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+          <div ref={projectSpotlight} id="project-spotlight-slide" aria-live="polite" className="scroll-mt-36 bg-[#034DA2] text-white rounded-3xl overflow-hidden border border-blue-800/60 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-6 relative aspect-16/10 lg:aspect-auto overflow-hidden bg-[#034DA2]">
               <ManagedImg copyScope="realestate.HomePage"
                 key={spotlightProject.id}
@@ -434,7 +440,7 @@ export function HomePage({
                 <a
                   href={getPageHref('projects')}
                   onClick={(e) => handleSemanticClick(e, () => onNavigate('projects'))}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold justify-center shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="inline-flex min-h-11 flex-1 items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold justify-center shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 >
                   <span><LocalizedValue value={t.cta.exploreProjects} /></span>
                   <ArrowIcon className="w-4 h-4" />
@@ -446,10 +452,10 @@ export function HomePage({
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="whatsapp"
-                  className="justify-center"
+                  className="h-auto min-h-11 flex-1 justify-center py-2.5"
                 >
                   <WhatsAppIcon className="size-4" aria-hidden="true" />
-                  <span>{language === 'ar' ? <InterfaceText id="realestate.HomePage.k1bmgmig" source="واتساب" /> : <InterfaceText id="realestate.HomePage.k1d5zzif" source="WhatsApp" />}</span>
+                  <span>{language === 'ar' ? <InterfaceText id="realestate.HomePage.kprojectWhatsappChatAr" source="محادثة عبر واتساب" /> : <InterfaceText id="realestate.HomePage.kprojectWhatsappChatEn" source="Chat on WhatsApp" />}</span>
                 </Button>
               </div>
             </div>
@@ -457,13 +463,22 @@ export function HomePage({
           {projects.length > 1 && <nav className="flex items-center justify-center gap-3" aria-label={language === 'ar' ? 'تصفح المشاريع' : 'Browse projects'}>
             <Button type="button" size="icon" variant="outline" aria-controls="project-spotlight-slide"
               aria-label={language === 'ar' ? 'المشروع السابق' : 'Previous project'}
-              onClick={() => setProjectIndex((index) => (index + projects.length - 1) % projects.length)}>
+              onClick={() => selectProject(projectIndex - 1)}>
               <PreviousProjectIcon className="size-5" aria-hidden="true" />
             </Button>
-            <bdi dir="ltr" className="text-sm text-slate-600"><LocalizedValue value={projectIndex + 1} /> / <LocalizedValue value={projects.length} /></bdi>
+            <div className="flex flex-wrap justify-center gap-1">
+              {projects.map((project, index) => (
+                <Button key={project.id} type="button" size="icon" variant={index === projectIndex ? 'primary' : 'ghost'}
+                  aria-current={index === projectIndex ? 'true' : undefined} aria-controls="project-spotlight-slide"
+                  aria-label={language === 'ar' ? `المشروع ${index + 1}` : `Project ${index + 1}`}
+                  onClick={() => selectProject(index)}>
+                  <LocalizedValue value={index + 1} />
+                </Button>
+              ))}
+            </div>
             <Button type="button" size="icon" variant="outline" aria-controls="project-spotlight-slide"
               aria-label={language === 'ar' ? 'المشروع التالي' : 'Next project'}
-              onClick={() => setProjectIndex((index) => (index + 1) % projects.length)}>
+              onClick={() => selectProject(projectIndex + 1)}>
               <NextProjectIcon className="size-5" aria-hidden="true" />
             </Button>
           </nav>}

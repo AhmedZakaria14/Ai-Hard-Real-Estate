@@ -9,10 +9,9 @@ import {
 import { Language, PageId } from '../../types';
 import { translations as defaultTranslations } from '../../lib/translations';
 import { useTextOverride } from '../../context/TextOverrideContext';
-import { mockServices } from '../../data/mockData';
 import { Button } from '../ui/Button';
 import { subscribeSectorSection } from '../../lib/db/hardSectorSections';
-import { defaultRealEstateServiceMedia, publicRealEstateImage, realEstateServiceMediaSection } from '../../lib/realEstateHomeContent';
+import { defaultRealEstateServiceMedia, publicRealEstateImage, realEstateServiceMediaSection, resolveRealEstateServices } from '../../lib/realEstateHomeContent';
 import { getPageHref, handleSemanticClick } from '../../lib/navigation';
 
 interface ServicesSectionProps {
@@ -61,10 +60,9 @@ export function ServicesSection({
 
       {/* Alternating Rows */}
       <div className="space-y-16 sm:space-y-24">
-        {mockServices.map((original, index) => {
-          const isEven = index % 2 === 1; // Alternating layout
-          const serviceMedia = media?.[original.id];
-          const service = { ...original, ...serviceMedia, stats: original.stats.map((stat, index) => ({ ...stat, ...serviceMedia?.stats?.[index] })) };
+        {resolveRealEstateServices(media).map((service, index) => {
+          const isEven = index % 2 === 1;
+          const stats = service.stats.filter((stat) => stat.value.trim());
 
           return (
             <div
@@ -81,7 +79,7 @@ export function ServicesSection({
               >
                 <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-16/11 bg-[#034DA2] group">
                   <ManagedImg copyScope="realestate.ServicesSection"
-                    src={publicRealEstateImage(serviceMedia?.bgImageUrl, service.image)}
+                    src={publicRealEstateImage(service.bgImageUrl, service.image)}
                     alt={service.title[language]}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -89,12 +87,12 @@ export function ServicesSection({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#034DA2]/70 via-transparent to-transparent opacity-60" />
 
                   {/* Bottom Stats Card floating over image */}
-                  <div className="absolute bottom-4 start-4 end-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-white/40 text-slate-900">
-                    <div className="grid grid-cols-3 gap-3 divide-x divide-slate-200 rtl:divide-x-reverse text-center">
-                      {service.stats.map((stat, sIdx) => (
+                  {stats.length > 0 && <div className="absolute bottom-4 start-4 end-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-white/40 text-slate-900">
+                    <div className="grid auto-cols-fr grid-flow-col gap-3 divide-x divide-slate-200 rtl:divide-x-reverse text-center">
+                      {stats.map((stat, sIdx) => (
                         <div key={sIdx} className="px-1">
                           <div dir="ltr" className="text-base sm:text-xl font-extrabold text-blue-600 font-display-serif inline-block">
-                            <LocalizedValue value={typeof serviceMedia?.stats?.[sIdx]?.value === 'string' ? serviceMedia.stats[sIdx].value : stat.value} />
+                            <LocalizedValue value={stat.value} />
                           </div>
                           <div className="text-[10px] sm:text-xs text-slate-500 font-medium leading-tight mt-0.5">
                             <LocalizedValue value={stat.label[language]} />
@@ -102,7 +100,7 @@ export function ServicesSection({
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </div>}
                 </div>
               </div>
 

@@ -1,5 +1,8 @@
 import { PageId, Language } from '../types';
 
+export const REAL_ESTATE_FAL_LICENSE = '1200048912';
+export const REAL_ESTATE_COMMERCIAL_REGISTRATION = '7054093583';
+
 export type SectorId = 'portal' | 'realestate' | 'construction' | 'hvac';
 
 export interface SectorDefinition {

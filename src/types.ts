@@ -23,7 +23,7 @@ export type ListingStatus = 'for-sale' | 'for-rent' | 'off-plan' | 'exclusive' |
 export interface PropertySpecification {
   label: { en: string; ar: string };
   value: { en: string; ar: string };
-  icon: 'check' | 'pool' | 'gym' | 'bed' | 'bath' | 'area' | 'parking';
+  icon: keyof typeof import('./components/properties/propertySpecificationIcons').propertySpecificationIcons;
 }
 
 export interface Property {

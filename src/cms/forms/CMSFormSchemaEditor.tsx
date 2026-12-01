@@ -183,7 +183,7 @@ export const CMSFormSchemaEditor: React.FC<CMSFormSchemaEditorProps> = ({
 
   const handleRemoveField = (index: number) => {
     const target = schemaConfig.fields[index];
-    if (target?.isSystemCritical) {
+    if (!target?.id.startsWith('field_') || target.isSystemCritical) {
       alert(
         isAr
           ? 'لا يمكن حذف حقل النظام الأساسي لحماية هيكل البيانات المطلوب.'
@@ -415,8 +415,8 @@ export const CMSFormSchemaEditor: React.FC<CMSFormSchemaEditorProps> = ({
                 </h4>
                 <p className="text-xs text-slate-500">
                   {isAr
-                    ? 'الحقول المعلمة بعلامة القفل هي حقول أساسية بالنظام ولا يمكن إزالة إلزاميتها.'
-                    : 'System critical fields marked with a lock icon cannot have required validation disabled.'}
+                    ? 'يمكن تغيير نوع وإلزامية الحقول المضافة من هنا ثم حفظ التعديل ونشره. الحقول الأساسية تتبع قواعد النموذج المنشور، ويشير القفل إلى حقل يحميه النظام.'
+                    : 'Change type and required settings for added fields, then save and publish. Built-in fields follow the public form rules. A lock indicates a system-protected field.'}
                 </p>
               </div>
 
@@ -466,7 +466,7 @@ export const CMSFormSchemaEditor: React.FC<CMSFormSchemaEditorProps> = ({
                           onChange={(e) =>
                             handleUpdateField(idx, { type: e.target.value as AllowedFieldType })
                           }
-                          disabled={field.isSystemCritical}
+                          disabled={field.isSystemCritical || !field.id.startsWith('field_')}
                           className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-mono text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           {ALLOWED_FIELD_TYPES.map((t) => (
@@ -482,15 +482,15 @@ export const CMSFormSchemaEditor: React.FC<CMSFormSchemaEditorProps> = ({
                         <input
                           type="checkbox"
                           checked={field.required}
-                          disabled={field.isSystemCritical}
+                          disabled={field.isSystemCritical || !field.id.startsWith('field_')}
                           onChange={(e) => handleUpdateField(idx, { required: e.target.checked })}
                           className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                         />
-                        <span>{isAr ? 'مطلوب (إجباري)' : 'Required'}</span>
+                        <span>{!field.id.startsWith('field_') ? (isAr ? 'إلزامية يحددها النموذج' : 'Required setting defined by form') : (isAr ? 'مطلوب (إجباري)' : 'Required')}</span>
                       </label>
 
                       {/* Remove Button */}
-                      {!field.isSystemCritical && (
+                      {!field.isSystemCritical && field.id.startsWith('field_') && (
                         <button
                           onClick={() => handleRemoveField(idx)}
                           className="p-1 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"

@@ -1,3 +1,4 @@
+import { usePageMedia } from '../lib/pageMedia';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg, ManagedButton } from '../components/ui/ManagedElements';
@@ -46,6 +47,7 @@ export function PropertyDetailPage({
   onOpenBookViewingModal,
 }: PropertyDetailPageProps) {
   const propertyTypes = usePropertyTypes();
+  const { propertyPlaceholderImage } = usePageMedia();
   const { translations } = useTextOverride();
   const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
   const t = translations[language];
@@ -136,9 +138,9 @@ export function PropertyDetailPage({
         {/* Main large image */}
         <div className="relative aspect-16/9 sm:aspect-21/9 rounded-3xl overflow-hidden bg-[#034DA2] shadow-lg">
           <ManagedImg copyScope="realestate.PropertyDetailPage"
-            src={property.images[activeImageIndex] || property.images[0]}
+            src={property.images[activeImageIndex] || property.images[0] || propertyPlaceholderImage}
             alt={
-              language === 'ar'
+              !property.images.length ? property.title[language] : language === 'ar'
                 ? `${property.title[language]} - صورة ${activeImageIndex + 1} من ${property.images.length}`
                 : `${property.title[language]} - Photo ${activeImageIndex + 1} of ${property.images.length}`
             }
@@ -356,7 +358,7 @@ export function PropertyDetailPage({
             >
               <div className="relative sm:w-48 aspect-16/10 sm:aspect-auto overflow-hidden bg-slate-100">
                 <ManagedImg copyScope="realestate.PropertyDetailPage"
-                  src={sim.images[0]}
+                  src={sim.images[0] || propertyPlaceholderImage}
                   alt={getLocalizedText(sim.title, language)}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

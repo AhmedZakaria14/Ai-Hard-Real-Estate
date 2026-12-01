@@ -2,7 +2,7 @@ import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { defaultPageMedia, pageMediaSection } from '../../lib/pageMedia';
 import { defaultGroupPortal, groupPortalSection } from '../../lib/groupPortalContent';
 import { defaultPropertyTypes, propertyTypesSection, validPropertyTypes } from '../../lib/propertyTaxonomy';
-import { defaultRealEstateHero, defaultRealEstateServiceMedia, realEstateHeroSection, realEstateServiceMediaSection } from '../../lib/realEstateHomeContent';
+import { defaultRealEstateHero, defaultRealEstateServiceMedia, realEstateHeroSection, realEstateServiceMediaSection, newRealEstateService, resolveRealEstateServices, type ServiceMedia } from '../../lib/realEstateHomeContent';
 import { useEffect, useState, type FormEvent } from 'react';
 import { DEFAULT_HERO_CONTENT, DEFAULT_COMPANY_CONTENT, DEFAULT_WORK_STAGES, DEFAULT_OFFICES } from '../../construction/services/sectionDefaults';
 import { DEFAULT_HVAC_HERO, DEFAULT_HVAC_HOURS_CONTACT, DEFAULT_HVAC_BOOKING_COPY, DEFAULT_HVAC_CITIES } from '../../hvac/services/sectionDefaults';
@@ -85,6 +85,7 @@ export default function SupabaseSectorSections() {
   const [categories, setCategories] = useState(initialGalleryCategories);
   useEffect(() => { const c = new AbortController(); readSectorSection<typeof initialGalleryCategories>({sector: 'hvac', key: 'gallery_categories'}, c.signal).then((data) => { if (data) setCategories(data); }).catch(() => {}); return () => c.abort(); }, [active]);
   const section = sections[active];
+  const editingRealEstateServices = section.target === realEstateServiceMediaSection;
   const editingTypes = section.target.key === 'property_types';
   const editingPortal = section.target.sector === 'portal';
   const editingList = Array.isArray(section.fallback);
@@ -97,14 +98,21 @@ export default function SupabaseSectorSections() {
     setMessage('');
     setLoading(true);
     readSectorSection<Json>(section.target, controller.signal).then((body) => {
-      if (!controller.signal.aborted) setForm(body ?? JSON.parse(JSON.stringify(section.fallback)));
+      if (controller.signal.aborted) return;
+      if (editingRealEstateServices && body && typeof body === 'object' && !Array.isArray(body)) {
+        setForm(Object.fromEntries(resolveRealEstateServices(body as unknown as ServiceMedia).map((service) =>
+          [service.id, { ...service, bgImageUrl: service.bgImageUrl ?? service.image }]
+        )) as unknown as Json);
+        return;
+      }
+      setForm(body ?? JSON.parse(JSON.stringify(section.fallback)));
     }).catch(() => {
       if (!controller.signal.aborted) setMessage('تعذر تحميل القسم. أعد فتحه للمحاولة مرة أخرى.');
     }).finally(() => {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [section]);
+  }, [section, editingRealEstateServices]);
 
   function edit(path: FieldPath, value: Json) {
     setForm((current) => {
@@ -145,8 +153,15 @@ export default function SupabaseSectorSections() {
     if (typeof value === 'object') {
       const fields = Object.entries(value).map(([child, item]) => renderField(item, [...path, child]));
       return path.length ? <fieldset key={path.join('.')} className="space-y-3 rounded border p-3">
-        <legend className="px-2 text-sm font-semibold">{Array.isArray(value) ? labels[key] ?? key : /^\d+$/.test(key) ? 'العنصر ' + (Number(key) + 1) : labels[key] ?? key}</legend>
+        <legend className="px-2 text-sm font-semibold">{Array.isArray(value) ? labels[key] ?? key : /^\d+$/.test(key) ? 'العنصر ' + (Number(key) + 1) : labels[key] ?? (editingRealEstateServices && path.length === 1 ? 'خدمة عقارية إضافية' : key)}</legend>
         {fields}
+        {editingRealEstateServices && path.length === 1 && !Object.hasOwn(defaultRealEstateServiceMedia, key) &&
+          <button type="button" className="rounded-xl border px-3 py-2 text-xs font-semibold text-rose-700" onClick={() => setForm((current) => {
+            if (!current || typeof current !== 'object' || Array.isArray(current)) return current;
+            const next = { ...current };
+            delete next[key];
+            return next;
+          })}>إزالة الخدمة الإضافية</button>}
       </fieldset> : fields;
     }
     const localizedName = key === 'nameAr' ? 'بالعربية' : key === 'nameEn' ? 'بالإنجليزية' : null;
@@ -182,6 +197,16 @@ export default function SupabaseSectorSections() {
       setMessage('أدخل اسم كل نوع بالعربية والإنجليزية وأبقِ نوعًا واحدًا على الأقل مفعّلًا.');
       return;
     }
+    if (editingRealEstateServices && Object.values(form).some((value) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return true;
+      const title = value.title;
+      return !title || typeof title !== 'object' || Array.isArray(title) ||
+        typeof title.ar !== 'string' || !title.ar.trim() || typeof title.en !== 'string' || !title.en.trim() ||
+        typeof value.bgImageUrl !== 'string' || !value.bgImageUrl.trim();
+    })) {
+      setMessage('أدخل عنوان كل خدمة بالعربية والإنجليزية وارفع صورة الغلاف أو أدخل رابطها.');
+      return;
+    }
     if (invalidLink(form)) {
       setMessage('استخدم روابط عامة ثابتة عبر HTTPS أو روابط نسبية من الموقع.');
       return;
@@ -207,6 +232,7 @@ export default function SupabaseSectorSections() {
       <p className="text-sm text-slate-600">لتثبيت الدبوس، أدخل خط العرض والطول للمقر ثم اضغط «حفظ ونشر». إذا تركت القيمتين صفرًا، تبحث الخريطة باستخدام عنوان المقر.</p>
     )}
     {editingTypes && <p className="text-sm text-slate-600">لإزالة نوع من القوائم، ألغِ تفعيله. يظل الاسم محفوظًا للعقارات والطلبات السابقة.</p>}
+    {editingRealEstateServices && <p className="text-sm text-slate-600">أضف خدمة أو عدّل العناوين والصور والأرقام الظاهرة في «خدماتنا العقارية المتخصصة» ثم اضغط حفظ ونشر.</p>}
     {message && <p role="status">{message}</p>}
     {loading && <p role="status">جارٍ تحميل القسم…</p>}
     {form !== undefined && <form key={active} onSubmit={save}>
@@ -235,6 +261,11 @@ export default function SupabaseSectorSections() {
             setForm((current) => Array.isArray(current) ? [...current, item] : current);
           }}>إضافة {itemLabel}</button>
         </> : renderField(form)}
+        {editingRealEstateServices && <button type="button" className="w-fit rounded-xl border px-4 py-2 text-sm font-semibold" onClick={() => {
+          const id = `service-${crypto.randomUUID()}`;
+          const service = newRealEstateService(id) as unknown as Json;
+          setForm((current) => current && typeof current === 'object' && !Array.isArray(current) ? { ...current, [id]: service } : current);
+        }}>إضافة خدمة عقارية</button>}
         <button type="submit" className="w-fit rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors disabled:opacity-40">حفظ ونشر</button>
       </fieldset>
     </form>}

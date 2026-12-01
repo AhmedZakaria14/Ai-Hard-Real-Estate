@@ -236,7 +236,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
     {
       id: "settings",
       labelEn: "System Settings",
-      labelAr: "إعدادات النظام والصلحيات",
+      labelAr: "إعدادات النظام والصلاحيات",
       icon: Settings,
       roleGuard: canManageSettings,
     },

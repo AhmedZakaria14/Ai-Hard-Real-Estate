@@ -1,3 +1,4 @@
+import { REAL_ESTATE_FAL_LICENSE } from '../../lib/sectors';
 import { LocalizedValue } from '../ui/LocalizedValue';
 import { InterfaceText } from '../ui/InterfaceText';
 import { ManagedA, ManagedInput } from '../ui/ManagedElements';
@@ -135,7 +136,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
             <p className="flex items-start gap-2 pt-2 text-sm font-normal text-slate-300">
               <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
               <span>{isAr ? <InterfaceText id="realestate.Footer.knc34ga" source="مؤسسة وساطة وتسويق عقاري مرخصة رسمياً" /> : <InterfaceText id="realestate.Footer.k1nswnpv" source="Officially licensed real estate brokerage and marketing firm" />}
-                <br />{isAr ? <InterfaceText id="realestate.Footer.k6pw5k1" source="(رخصة فال)" /> : <InterfaceText id="realestate.Footer.k1fl355w" source="(FAL License)" />}
+                <br />{isAr ? <InterfaceText id="realestate.Footer.k6pw5k1" source="(رخصة فال)" /> : <InterfaceText id="realestate.Footer.k1fl355w" source="(FAL License)" />} <bdi dir="ltr">{REAL_ESTATE_FAL_LICENSE}</bdi>
               </span>
             </p>
             {brand.footerContent.crNumber && (

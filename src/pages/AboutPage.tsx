@@ -1,3 +1,5 @@
+import { REAL_ESTATE_COMMERCIAL_REGISTRATION, REAL_ESTATE_FAL_LICENSE } from '../lib/sectors';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg } from '../components/ui/ManagedElements';
@@ -26,6 +28,8 @@ interface AboutPageProps {
 
 export function AboutPage({ onNavigate, language }: AboutPageProps) {
   const { translations } = useTextOverride();
+  const { getEffectiveSettings } = useSiteSettings();
+  const registration = getEffectiveSettings('realestate').footerContent.crNumber || REAL_ESTATE_COMMERCIAL_REGISTRATION;
   const { aboutImage } = usePageMedia();
   const { team: teamMembers, offices, statistics, partners: partnerBrands } = usePublishedCompanyContent();
   const t = translations[language];
@@ -65,7 +69,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
           <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
             <span className="flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-blue-900">
               <ShieldCheck className="size-4 text-blue-600" aria-hidden="true" />
-              {language === 'en' ? <InterfaceText id="realestate.AboutPage.kpqvebp" source="Officially licensed real estate marketing and brokerage" /> : <InterfaceText id="realestate.AboutPage.k16sgmwr" source="تسويق وساطة مرخصة رسمياً" />}
+              {language === 'en' ? <InterfaceText id="realestate.AboutPage.kpqvebp" source="Officially licensed real estate marketing and brokerage" /> : <InterfaceText id="realestate.AboutPage.k16sgmwr" source="تسويق ووساطة مرخصة رسميًا" />}
             </span>
             <span className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
               <Award className="w-4 h-4 text-blue-600" />
@@ -93,12 +97,12 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
           <div className="space-y-1 p-4 bg-white/10 rounded-2xl border border-white/15">
             <span className="text-xs text-blue-100/80 block">{language === 'en' ? <InterfaceText id="realestate.AboutPage.k1kp5qmi" source="FAL License | Real Estate General Authority" /> : <InterfaceText id="realestate.AboutPage.kfxs5ub" source="رخصة فال | الهيئة العامة للعقار" />}</span>
-            <bdi dir="ltr" className="font-mono font-bold text-white"><LocalizedValue value="1200048912" /></bdi>
+            <bdi dir="ltr" className="font-mono font-bold text-white"><LocalizedValue value={REAL_ESTATE_FAL_LICENSE} /></bdi>
           </div>
 
           <div className="space-y-1 p-4 bg-white/10 rounded-2xl border border-white/15">
             <span className="text-xs text-blue-100/80 block">{language === 'en' ? 'Commercial Registration' : 'السجل التجاري'}</span>
-            <bdi dir="ltr" className="font-mono font-bold text-white"><LocalizedValue value="1111111111" /></bdi>
+            <bdi dir="ltr" className="font-mono font-bold text-white"><LocalizedValue value={registration} /></bdi>
             <span className="text-[11px] text-blue-100/80 block">{language === 'en' ? 'Dammam, Eastern Province' : 'الدمام، المنطقة الشرقية'}</span>
           </div>
 
@@ -111,7 +115,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
           <div className="space-y-1 p-4 bg-white/10 rounded-2xl border border-white/15">
             <span className="text-xs text-blue-100/80 block">{language === 'en' ? <InterfaceText id="realestate.AboutPage.kufr8gf" source="Core Jurisdiction" /> : <InterfaceText id="realestate.AboutPage.k1ivtchn" source="نطاق العمل الرئيسي" />}</span>
             <span className="font-bold text-white">{language === 'en' ? <InterfaceText id="realestate.AboutPage.kpl1125" source="Eastern Province" /> : <InterfaceText id="realestate.AboutPage.k1cw9xe4" source="المنطقة الشرقية" />}</span>
-            <span className="text-[11px] text-blue-100/80 block">{language === 'en' ? <InterfaceText id="realestate.AboutPage.kldi7o" source="Residential, commercial, industrial and development" /> : <InterfaceText id="realestate.AboutPage.k1kakw04" source="سكني وتجاري وصناعي وتطوير" />}</span>
+            <span className="text-[11px] text-blue-100/80 block">{language === 'en' ? <InterfaceText id="realestate.AboutPage.kldi7o" source="Residential, commercial, industrial and development" /> : <InterfaceText id="realestate.AboutPage.k1kakw04" source="سكني وتجاري وصناعي وتطويري" />}</span>
           </div>
         </div>
       </div>
