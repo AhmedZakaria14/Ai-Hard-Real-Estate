@@ -23,6 +23,7 @@ import { BrandLogo } from '../../components/ui/BrandLogo';
 import { pick } from '../translations';
 import { PageId } from '../../types';
 import { handleSemanticClick } from '../../lib/navigation';
+import { subscribeNavigationDoc, type NavigationDoc } from '../../lib/cmsNavigationManager';
 
 interface HVACNavbarProps {
   onNavigatePage?: (page: PageId) => void;
@@ -53,7 +54,10 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
+  const [publishedMenu, setPublishedMenu] = useState<NavigationDoc | null>(null);
+  useEffect(() => subscribeNavigationDoc('header_hvac', setPublishedMenu), []);
+
+  const fallbackNav = [
     { href: '#services', label: pick(T.nav.services, language), icon: Wrench },
     { href: '#why-us', label: pick(T.nav.whyUs, language), icon: ShieldCheck },
     { href: '#work', label: pick(T.nav.work, language), icon: Layers },
@@ -62,6 +66,14 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
     { href: '#faq', label: pick(T.nav.faq, language), icon: HelpCircle },
     { href: '#contact', label: pick(T.nav.contact, language), icon: Mail },
   ];
+  const navLinks = publishedMenu
+    ? publishedMenu.items.filter((item) => item.isVisible).sort((a, b) => a.order - b.order).map((item) => {
+      const href = item.targetPath.startsWith('/hvac#') ? item.targetPath.slice('/hvac'.length) : item.targetPath;
+      return { id: item.id, href, label: item.label[language], icon: fallbackNav.find((link) => link.href === href)?.icon,
+        newTab: item.openInNewTab };
+    })
+    : fallbackNav.map((link) => ({ ...link, id: link.href, newTab: false }));
+
 
   return (
     <header
@@ -92,10 +104,12 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
-          {navLinks.filter((link) => link.href !== '#faq').map((link) => (
+          {navLinks.filter((link) => publishedMenu || link.href !== '#faq').map((link) => (
             <a
-              key={link.href}
+              key={link.id}
               href={link.href}
+              target={link.newTab ? "_blank" : undefined}
+              rel={link.newTab ? "noopener noreferrer" : undefined}
               aria-current={activeSection === link.href ? 'location' : undefined}
               className={`border-b-2 transition-colors py-1 hover:text-[#034DA2] ${
                 activeSection === link.href ? 'border-[#034DA2] text-[#034DA2] font-semibold' : 'border-transparent'
@@ -107,7 +121,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
         </nav>
 
         {/* Right CTA Actions */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Language toggle: globe icon showing the other language */}
           <ManagedButton copyScope="hvac.HVACNavbar"
             type="button"
@@ -131,7 +145,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
         </div>
 
         {/* Mobile Hamburger Button */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={toggleLanguage}
@@ -154,14 +168,16 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-white border-b border-slate-200 p-4 space-y-4 shadow-lg animate-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden bg-white border-b border-slate-200 p-4 space-y-4 shadow-lg animate-in slide-in-from-top-4 duration-200">
           <nav className="flex flex-col space-y-2 text-start">
             {navLinks.map((link) => {
               const Icon = link.icon || ThermometerSnowflake;
               return (
                 <a
-                  key={link.href}
+                  key={link.id}
                   href={link.href}
+              target={link.newTab ? "_blank" : undefined}
+              rel={link.newTab ? "noopener noreferrer" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={activeSection === link.href ? 'location' : undefined}
                   className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium ${

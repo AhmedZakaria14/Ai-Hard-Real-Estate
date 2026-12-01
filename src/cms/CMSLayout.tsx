@@ -32,6 +32,10 @@ import {
   Calendar,
   Sliders,
   Trash2,
+  Moon,
+  Sun,
+  HardHat,
+  ThermometerSnowflake,
 } from "lucide-react";
 import { Language } from "../types";
 
@@ -53,6 +57,8 @@ export type CMSTab =
   | "subscribers"
   | "leads"
   | "appointments"
+  | "construction_projects"
+  | "hvac_services"
   | "operations"
   | "settings";
 
@@ -218,6 +224,8 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       icon: Calendar,
       roleGuard: canManageLeads,
     },
+    { id: "construction_projects", labelAr: "مشاريع المقاولات", labelEn: "Construction Projects", icon: HardHat, roleGuard: canEditContent },
+    { id: "hvac_services", labelAr: "خدمات صيانة التكييف", labelEn: "HVAC Services", icon: ThermometerSnowflake, roleGuard: canEditContent },
     {
       id: "operations",
       labelAr: "إدارة العمليات",
@@ -234,12 +242,35 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
     },
   ];
 
+  const [darkMode, setDarkMode] = useState(() => {
+    try { return localStorage.getItem('hard-cms-theme') === 'dark'; }
+    catch { return false; }
+  });
+  const themeLabel = darkMode
+    ? (isAr ? 'الوضع الفاتح' : 'Light mode')
+    : (isAr ? 'الوضع الليلي' : 'Dark mode');
+  const toggleTheme = () => {
+    const next = !darkMode;
+    setDarkMode(next);
+    try { localStorage.setItem('hard-cms-theme', next ? 'dark' : 'light'); }
+    catch { /* The current page still uses the selected theme. */ }
+  };
+  const ThemeIcon = darkMode ? Sun : Moon;
+
+  const navGroups: { ar: string; en: string; tabs: CMSTab[] }[] = [
+    { ar: 'العقارات', en: 'Real Estate', tabs: ['properties', 'projects', 'blog', 'subscribers', 'appointments'] },
+    { ar: 'المقاولات', en: 'Construction', tabs: ['construction_projects'] },
+    { ar: 'صيانة التكييف', en: 'HVAC Maintenance', tabs: ['hvac_services'] },
+    { ar: 'إدارة المجموعة', en: 'Group Administration', tabs: ['dashboard', 'content', 'forms', 'calculators', 'team',
+      'testimonials', 'faqs', 'offices', 'certifications', 'statistics', 'partners', 'leads', 'operations', 'settings'] },
+  ];
   const navItems = allNavItems.filter(
     (item) => !item.roleGuard || item.roleGuard(userRole),
   );
 
   return (
     <div
+      data-cms-theme={darkMode ? "dark" : "light"}
       dir={isAr ? "rtl" : "ltr"}
       onKeyDown={(event) => {
         if (event.key === "Escape") setMobileSidebarOpen(false);
@@ -362,7 +393,12 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
 
           {/* Nav Items List */}
           <nav className="p-4 space-y-1.5">
-            {navItems.map((item) => {
+            {navGroups.map((group) => {
+              const items = navItems.filter((item) => group.tabs.includes(item.id));
+              if (!items.length) return null;
+              return <div role="group" aria-label={isAr ? group.ar : group.en} key={group.en} className="space-y-1 border-b border-slate-800/80 pb-2">
+                {!sidebarCollapsed && <p className="px-3 pt-3 text-xs font-semibold text-slate-300">{isAr ? group.ar : group.en}</p>}
+                {items.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
@@ -389,12 +425,19 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
                   )}
                 </button>
               );
+                })}
+              </div>;
             })}
           </nav>
         </div>
 
         {/* Sidebar Bottom: Admin Profile + Return to Site & Logout */}
         <div className="p-4 border-t border-slate-800/80 space-y-3">
+          <button type="button" onClick={toggleTheme} aria-label={themeLabel} aria-pressed={darkMode} title={themeLabel}
+            className="flex w-full items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 text-xs font-semibold text-slate-200">
+            <ThemeIcon className="size-4 shrink-0" />
+            {!sidebarCollapsed && themeLabel}
+          </button>
           {/* View Live Site Quick Action */}
           <button
             onClick={onViewLiveSite}

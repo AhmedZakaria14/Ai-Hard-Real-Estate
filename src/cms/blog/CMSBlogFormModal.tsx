@@ -54,15 +54,15 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
   const [contentEn, setContentEn] = useState('');
   const [contentAr, setContentAr] = useState('');
   const [date, setDate] = useState('');
-  const [readTimeEn, setReadTimeEn] = useState('5 min read');
-  const [readTimeAr, setReadTimeAr] = useState('قراءة 5 دقائق');
-  const [authorEn, setAuthorEn] = useState('Faisal Al-Otaibi');
-  const [authorAr, setAuthorAr] = useState('فيصل العتيبي');
-  const [authorRoleEn, setAuthorRoleEn] = useState('Senior Real Estate Strategist');
-  const [authorRoleAr, setAuthorRoleAr] = useState('كبير المستشارين الاستراتيجيين');
-  const [authorAvatar, setAuthorAvatar] = useState('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80');
+  const [readTimeEn, setReadTimeEn] = useState('');
+  const [readTimeAr, setReadTimeAr] = useState('');
+  const [authorEn, setAuthorEn] = useState('');
+  const [authorAr, setAuthorAr] = useState('');
+  const [authorRoleEn, setAuthorRoleEn] = useState('');
+  const [authorRoleAr, setAuthorRoleAr] = useState('');
+  const [authorAvatar, setAuthorAvatar] = useState('');
   const [image, setImage] = useState('');
-  const [status, setStatus] = useState<BlogStatus>('published');
+  const [status, setStatus] = useState<BlogStatus>('draft');
   const [featured, setFeatured] = useState(false);
   const [tags, setTags] = useState<string[]>([]);
   const [newTag, setNewTag] = useState('');
@@ -80,58 +80,41 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
       setContentEn(initialData.content?.en || '');
       setContentAr(initialData.content?.ar || '');
       setDate(initialData.date || '');
-      setReadTimeEn(initialData.readTime?.en || '5 min read');
-      setReadTimeAr(initialData.readTime?.ar || 'قراءة 5 دقائق');
+      setReadTimeEn(initialData.readTime?.en || '');
+      setReadTimeAr(initialData.readTime?.ar || '');
       const rawAuthorEn = typeof initialData.author === 'string' ? initialData.author : initialData.author?.en;
       const rawAuthorAr = typeof initialData.author === 'string' ? initialData.author : initialData.author?.ar;
-      setAuthorEn(rawAuthorEn || 'Faisal Al-Otaibi');
-      setAuthorAr(rawAuthorAr || 'فيصل العتيبي');
-      setAuthorRoleEn(initialData.authorRole?.en || 'Senior Real Estate Strategist');
-      setAuthorRoleAr(initialData.authorRole?.ar || 'كبير المستشارين الاستراتيجيين');
-      setAuthorAvatar(initialData.authorAvatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80');
+      setAuthorEn(rawAuthorEn || '');
+      setAuthorAr(rawAuthorAr || '');
+      setAuthorRoleEn(initialData.authorRole?.en || '');
+      setAuthorRoleAr(initialData.authorRole?.ar || '');
+      setAuthorAvatar(initialData.authorAvatar || '');
       setImage(initialData.image || '');
       setStatus(initialData.status || 'published');
       setFeatured(initialData.featured ?? false);
-      setTags(initialData.tags || ['Vision 2030', 'Luxury Real Estate', 'Eastern Province']);
+      setTags(initialData.tags || []);
     } else {
-      // Defaults
-      const todayFormatted = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      setTitleEn('Eastern Province Real Estate Outlook 2026: Capital Inflows & Waterfront Demand');
-      setTitleAr('آفاق السوق العقاري بالمنطقة الشرقية 2026: تدفقات رؤوس الأموال والطلب على الواجهات البحرية');
-      setSlug(`article-${Date.now()}`);
-      setExcerptEn('An in-depth review of institutional demand, legislative maturity under REGA & FAL, and luxury yield trajectories across Khobar and Dammam.');
-      setExcerptAr('قراءة معمقة في حركة الاستثمار المؤسسي وتنامي عوائد الأصول الفاخرة بالمنطقة الشرقية وفق مستهدفات رؤية 2030.');
-      setCategoryId(initialData?.categoryId ?? '');
-      setContentEn(`The Saudi Eastern Province continues to emerge as a powerhouse for ultra-luxury residential developments and institutional real estate capital. 
-
-Driven by strategic infrastructure expansions and the Saudi Vision 2030 quality-of-life program, cities such as Al Khobar and Dammam are capturing unprecedented interest from regional high-net-worth investors.
-
-### Key Catalysts Driving 2026 Growth:
-1. **Accelerated Infrastructure Connectivity:** Major waterfront masterplans and expressway expansions.
-2. **Regulatory Assurance:** Enhanced escrow security and transparent contracts via certified REGA platforms.
-3. **Sustained Rental Yields:** Prime residential portfolios demonstrating 8.5% to 10.2% net yield stability.
-
-Investors allocating capital towards premium coastal assets are experiencing strong capital appreciation alongside robust long-term tenant retention.`);
-      setContentAr(`تواصل المنطقة الشرقية ترسيخ مكانتها كمركز ثقل اقتصادي واستثماري بارز في القطاع العقاري بالمملكة، مدفوعة بطلب متنامٍ على المشاريع السكنية الفاخرة والمجمعات الذكية متعددة الاستخدامات.
-
-وتعكس المؤشرات نمواً متسارعاً في وتيرة المشاريع التطويرية الكبرى بالخبر والدمام بفضل مبادرات جودة الحياة والبيئة التشريعية المحفزة الصادرة من الهيئة العامة للعقار.
-
-### أبرز محركات السوق في عام 2026:
-1. **تطوير الواجهات البحرية:** إطلاق مشروعات نوعية توفر جودة حياة راقية ونمط عيش ساحلي فريد.
-2. **الضمانات الاستثمارية:** تطبيق أعلى معايير الشفافية وحماية حقوق المستثمرين عبر حسابات الضمان.
-3. **عوائد الإيجار المرتفعة:** استقرار العوائد الاستثمارية الصافية في النطاقات المميزة بين 8.5% و 10.5%.`);
-      setDate(todayFormatted);
-      setReadTimeEn('6 min read');
-      setReadTimeAr('قراءة 6 دقائق');
-      setAuthorEn('Faisal Al-Otaibi');
-      setAuthorAr('فيصل العتيبي');
-      setAuthorRoleEn('Chief Investment Officer');
-      setAuthorRoleAr('رئيس الاستثمار العقاري');
-      setAuthorAvatar('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80');
-      setImage('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80');
-      setStatus('published');
-      setFeatured(true);
-      setTags(['Vision 2030', 'Al Khobar', 'Market Trends', 'Investment']);
+      setTitleEn('');
+      setTitleAr('');
+      setSlug('');
+      setExcerptEn('');
+      setExcerptAr('');
+      setCategoryId('');
+      setContentEn('');
+      setContentAr('');
+      setDate('');
+      setReadTimeEn('');
+      setReadTimeAr('');
+      setAuthorEn('');
+      setAuthorAr('');
+      setAuthorRoleEn('');
+      setAuthorRoleAr('');
+      setAuthorAvatar('');
+      setImage('');
+      setNewTag('');
+      setStatus('draft');
+      setFeatured(false);
+      setTags([]);
     }
   }, [initialData, isOpen]);
 

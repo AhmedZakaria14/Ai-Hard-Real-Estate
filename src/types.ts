@@ -260,6 +260,7 @@ export interface Testimonial {
 
 export interface JoinListSubscriber {
   id: string;
+  exportNumber?: number;
   email: string;
   createdAt: string;
   status: 'active' | 'unsubscribed';

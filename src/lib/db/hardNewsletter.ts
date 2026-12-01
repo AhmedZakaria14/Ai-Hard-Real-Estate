@@ -1,18 +1,19 @@
 import { hardAdminClient } from './hardAdminClient';
 import type { JoinListSubscriber } from '../../types';
 
-const fields = 'id,received_at,status,payload,newsletter_notes';
+const fields = 'id,received_at,status,payload,newsletter_notes,newsletter_export_number';
 type NewsletterRow = {
   id: string;
   received_at: string;
   status: string;
   payload: { email: string; details?: { source?: string } };
   newsletter_notes: string | null;
+  newsletter_export_number: number;
 };
 
 function subscriber(row: NewsletterRow): JoinListSubscriber {
   return {
-    id: row.id, email: row.payload.email, createdAt: row.received_at,
+    id: row.id, exportNumber: row.newsletter_export_number, email: row.payload.email, createdAt: row.received_at,
     status: row.status === 'closed' ? 'unsubscribed' : 'active',
     source: row.payload.details?.source || 'Website Footer',
     notes: row.newsletter_notes ?? '',

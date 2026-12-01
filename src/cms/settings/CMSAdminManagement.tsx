@@ -55,6 +55,9 @@ export function CMSAdminManagement({ language }: { language: Language }) {
 
   return <section className="space-y-4 rounded-xl border bg-white p-5">
     <h2 className="text-lg font-bold">{ar ? 'حسابات إدارة هارد' : 'HARD administrator accounts'}</h2>
+    <p className="text-sm text-slate-600">{ar
+      ? 'يمكن دعوة أكثر من مدير. أدخل الاسم والبريد لإرسال دعوة، ويعيّن المدير كلمة مروره من رابط الدعوة. يُرسل رابط الاستعادة إلى البريد الظاهر بجانب الحساب المختار.'
+      : 'You can invite multiple administrators. Enter a name and email to send an invitation. Each administrator sets their password via the invitation, and recovery goes to the email shown for the selected account.'}</p>
     {notice && <p role="status">{notice}</p>}
     <ul className="space-y-3">
       {users.map((user) => <li key={user.id} className="flex flex-wrap items-center gap-3 border-b pb-3">

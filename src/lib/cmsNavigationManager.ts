@@ -59,6 +59,19 @@ export const KNOWN_INTERNAL_DESTINATIONS: { path: string; labelAr: string; label
   { path: '/hvac', labelAr: 'الرئيسية - أنظمة التكييف HVAC', labelEn: 'HVAC Engineering Home', sector: 'hvac' },
 ];
 
+export const hvacHeaderItems: NavItem[] = [
+  ['services', 'الخدمات', 'Services'],
+  ['why-us', 'لماذا هارد', 'Why HARD'],
+  ['work', 'أعمالنا', 'Our Work'],
+  ['checklist', 'دليل الصيانة', 'Maintenance Checklist'],
+  ['reviews', 'آراء العملاء', 'Reviews'],
+  ['faq', 'الأسئلة الشائعة', 'FAQ'],
+  ['contact', 'اتصل بنا', 'Contact'],
+].map(([section, ar, en], index) => ({
+  id: `hvac-${section}`, label: { ar, en }, type: 'internal',
+  targetPath: `/hvac#${section}`, isVisible: true, order: index + 1,
+}));
+
 /**
  * Validates external redirect URLs to prevent open redirect vulnerabilities.
  */
@@ -96,10 +109,11 @@ function validItem(item: NavItem) {
   if (item.type !== 'internal') return false;
   const target = item.targetPath.trim();
   if (!target.startsWith('/') || target.startsWith('//') || /[\\\u0000-\u001f]/.test(target)) return false;
-  if (target === '/') return true;
-  return !isProtectedInfrastructureRoute(target)
-    && !/^\/(?:realestate|construction|hvac|maintenance)\/(?:admin|cms)(?:\/|$)/i.test(target)
-    && !/^\/cms(?:\/|$)/i.test(target);
+  const pathname = target.split(/[?#]/, 1)[0];
+  if (pathname === '/') return true;
+  return !isProtectedInfrastructureRoute(pathname)
+    && !/^\/(?:realestate|construction|hvac|maintenance)\/(?:admin|cms)(?:\/|$)/i.test(pathname)
+    && !/^\/cms(?:\/|$)/i.test(pathname);
 }
 
 export async function getNavigationDoc(id: string): Promise<NavigationDoc | null> {
@@ -129,11 +143,14 @@ export function subscribeNavigationDoc(id: string, callback: (nav: NavigationDoc
       if (!controller.signal.aborted) console.warn('Could not read the database navigation', error);
     }
   }
+  const onStorage = (event: StorageEvent) => { if (event.key === menuChange) void refresh(); };
+  window.addEventListener('storage', onStorage);
   window.addEventListener(menuChange, refresh);
   window.addEventListener('focus', refresh);
   void refresh();
   return () => {
     controller.abort();
+    window.removeEventListener('storage', onStorage);
     window.removeEventListener(menuChange, refresh);
     window.removeEventListener('focus', refresh);
   };
@@ -156,6 +173,7 @@ export async function saveNavigationDoc(navDoc: NavigationDoc): Promise<void> {
   ], { onConflict: 'id,visibility' });
   if (error) throw error;
   window.dispatchEvent(new Event(menuChange));
+  try { localStorage.setItem(menuChange, String(Date.now())); } catch { /* Focus also refreshes the menu. */ }
 }
 
 function redirectPath(path: string): string {

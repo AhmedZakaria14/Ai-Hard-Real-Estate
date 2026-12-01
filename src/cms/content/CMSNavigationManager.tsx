@@ -37,6 +37,7 @@ import {
   isValidSlug,
   getNavigationDoc,
   saveNavigationDoc,
+  hvacHeaderItems,
   createUrlRedirect,
   getAllRedirects,
   deleteRedirect,
@@ -71,6 +72,7 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
   const [items, setItems] = useState<NavItem[]>(DEFAULT_HEADER_ITEMS);
   const [redirects, setRedirects] = useState<RedirectDoc[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [loadedMenuId, setLoadedMenuId] = useState<string>();
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // New Item State
@@ -88,19 +90,25 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
 
   // Load menu document
   useEffect(() => {
+    let active = true;
     async function loadMenu() {
       setIsLoading(true);
+      setLoadedMenuId(undefined);
+      setStatusMessage(null);
       try {
         const navDoc = await getNavigationDoc(docId);
-        setItems(navDoc?.items ? [...navDoc.items].sort((a, b) => a.order - b.order) : DEFAULT_HEADER_ITEMS);
+        if (!active) return;
+        setItems(navDoc?.items ? [...navDoc.items].sort((a, b) => a.order - b.order) : docId === 'header_hvac' ? hvacHeaderItems : DEFAULT_HEADER_ITEMS);
+        setLoadedMenuId(docId);
       } catch {
-        setStatusMessage({ type: 'error', text: isAr ? 'تعذر تحميل القائمة.' : 'Could not load the menu.' });
+        if (active) setStatusMessage({ type: 'error', text: isAr ? 'تعذر تحميل القائمة.' : 'Could not load the menu.' });
       } finally {
-        setIsLoading(false);
+        if (active) setIsLoading(false);
       }
     }
     loadMenu();
-  }, [docId]);
+    return () => { active = false; };
+  }, [docId, isAr]);
 
   // Load redirects
   useEffect(() => {
@@ -138,7 +146,7 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
     setNewItemLabelAr('');
     setNewItemLabelEn('');
     setNewItemPath('/');
-    setStatusMessage({ type: 'success', text: isAr ? 'تمت إضافة العنصر للقائمة' : 'Item added to menu' });
+    setStatusMessage({ type: 'success', text: isAr ? 'تمت إضافة العنصر. اضغط حفظ ونشر لإظهاره في الموقع.' : 'Item added. Save and publish to show it on the site.' });
   };
 
   const handleRemoveItem = (id: string) => {
@@ -167,6 +175,7 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
   };
 
   const handleSaveMenu = async () => {
+    if (loadedMenuId !== docId) return;
     setStatusMessage(null);
     try {
       const navDoc: NavigationDoc = {
@@ -177,7 +186,7 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
         updatedAt: new Date().toISOString(),
       };
       await saveNavigationDoc(navDoc);
-      setStatusMessage({ type: 'success', text: isAr ? 'تم حفظ الترتيب والقوائم بنجاح!' : 'Navigation menu saved!' });
+      setStatusMessage({ type: 'success', text: isAr ? 'تم حفظ القائمة ونشر العناصر الظاهرة.' : 'Navigation saved and visible items published.' });
     } catch (e: any) {
       setStatusMessage({ type: 'error', text: e?.message || (isAr ? 'فشل حفظ القائمة' : 'Failed to save menu') });
     }
@@ -218,7 +227,7 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
   // Diagnostic check for broken references
   const brokenLinks = items.filter((item) => {
     if (item.type === 'external') return !isValidExternalUrl(item.targetPath);
-    return !KNOWN_INTERNAL_DESTINATIONS.some((d) => d.path === item.targetPath) && !item.targetPath.startsWith('/realestate/') && !item.targetPath.startsWith('/construction/') && !item.targetPath.startsWith('/hvac/');
+    return !KNOWN_INTERNAL_DESTINATIONS.some((d) => d.path === item.targetPath) && !item.targetPath.startsWith('/realestate/') && !item.targetPath.startsWith('/construction/') && !item.targetPath.startsWith('/hvac/') && !hvacHeaderItems.some((entry) => entry.targetPath === item.targetPath);
   });
 
   return (
@@ -481,10 +490,11 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
 
               <button
                 onClick={handleSaveMenu}
+                disabled={loadedMenuId !== docId}
                 className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs ml-auto"
               >
                 <Save className="w-4 h-4" />
-                <span>{isAr ? 'حفظ التغييرات' : 'Save Navigation'}</span>
+                <span>{isAr ? 'حفظ ونشر القائمة' : 'Save and Publish Navigation'}</span>
               </button>
             </div>
           </div>

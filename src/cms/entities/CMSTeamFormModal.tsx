@@ -170,10 +170,10 @@ export const CMSTeamFormModal: React.FC<CMSTeamFormModalProps> = ({
               onChange={(e) => setSector(e.target.value as SectorScope)}
               className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-blue-500"
             >
-              <option value="realestate">{isAr ? 'العقارات والوساطة' : 'Real Estate'}</option>
-              <option value="construction">{isAr ? 'المقاولات والهندسة' : 'Construction'}</option>
-              <option value="hvac">{isAr ? 'أنظمة التكييف' : 'HVAC Division'}</option>
-              <option value="group">{isAr ? 'إدارة المجموعة' : 'Group Holding'}</option>
+              <option value="group">{isAr ? 'إدارة المجموعة' : 'Group Administration'}</option>
+              <option value="realestate">{isAr ? 'العقارات' : 'Real Estate'}</option>
+              <option value="construction">{isAr ? 'المقاولات' : 'Construction'}</option>
+              <option value="hvac">{isAr ? 'صيانة التكييف' : 'HVAC Maintenance'}</option>
               <option value="all">{isAr ? 'كافة القطاعات' : 'All Sectors'}</option>
             </SearchableSelect>
           </div>

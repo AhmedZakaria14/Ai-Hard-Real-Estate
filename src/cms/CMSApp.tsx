@@ -716,8 +716,8 @@ export const CMSApp: React.FC<CMSAppProps> = ({
         />
       )}
 
-      {(activeTab === 'operations' || activeTab === 'leads' || activeTab === 'appointments') && (() => {
-        const section = activeTab === 'leads' ? 'requests' : activeTab === 'appointments' ? 'appointments' : operationsSection;
+      {(activeTab === 'operations' || activeTab === 'leads' || activeTab === 'appointments' || activeTab === 'construction_projects' || activeTab === 'hvac_services') && (() => {
+        const section = activeTab === 'leads' ? 'requests' : activeTab === 'operations' ? operationsSection : activeTab;
         return <OperationsWorkspace key={activeTab + section} initialSection={section} language={language} adminEmail={adminUser.email} />;
       })()}
 

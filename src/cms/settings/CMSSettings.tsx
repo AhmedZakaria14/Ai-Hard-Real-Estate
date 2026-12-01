@@ -71,6 +71,21 @@ export function CMSSettings({ language, onExportData, onResetToDefaults, current
           : 'Note: legacy properties / projects / leads / subscribers / testimonials / blog_posts tables are not the source of truth for the current interfaces; do not use them to edit live data.'}
       </p>
     </details>
+    <details className="rounded-xl border bg-white p-5 text-sm">
+      <summary className="cursor-pointer font-bold">{ar ? 'أمان الموقع وصلاحيات البيانات' : 'Site and data security'}</summary>
+      <p className="mt-3 text-slate-600">{ar
+        ? 'يعمل الموقع عبر HTTPS، وتستخدم لوحة التحكم Supabase Auth. تتحقق سياسات الوصول في قاعدة البيانات من صلاحية المسؤول للعمليات الإدارية. المرفقات المرسلة مع الطلبات تُحفظ في مساحة خاصة، بينما محتوى الموقع المنشور متاح للزوار. هذا وصف للضوابط المطبقة في المشروع، ولا يوجد تصنيف رقمي معتمد لمستوى الأمان.'
+        : 'The site uses HTTPS and the dashboard uses Supabase Auth. Database access policies check administrative privileges. Request attachments are stored privately, while published site content is public. This describes the project controls; no formal security rating is assigned.'}</p>
+    </details>
+    <details className="rounded-xl border bg-white p-5 text-sm">
+      <summary className="cursor-pointer font-bold">{ar ? 'أنواع العقارات وحالات العرض' : 'Property types and listing statuses'}</summary>
+      <p className="mt-3 text-slate-600">{ar
+        ? 'يمكن تغيير حالة عرض عقار من «إدارة العقارات والأصول». حالات العرض مثل البيع والإيجار ثابتة في النظام. إضافة حالة عامة جديدة مثل استثمار أو حذف حالة مستخدمة يتطلب تحديث خيارات الإدارة والعرض والفلاتر ومعالجة العقارات المرتبطة بالحالة. إدارة أنواع العقارات تخص التصنيف مثل الشقق والفلل.'
+        : 'Change an individual listing status under Properties & Assets. Listing statuses such as sale and rent are built into the system. Adding an investment status or removing a used status requires updating administrative options, public views and filters, and handling existing listings. Property type management has a separate purpose, such as apartments and villas.'}</p>
+    </details>
+    <p className="rounded-xl border bg-white p-5 text-sm text-slate-600">{ar
+      ? 'لتشخيص خطأ مسجّل، افتح سجل مراقبة الإنتاج أدناه وابحث بمعرّف التتبّع أو رمز الخطأ. افتح السجل لمعرفة العملية والتفاصيل. إذا لم تجد سجلًا، سجّل وقت الخطأ والصفحة والخطوة التي سبقت ظهوره.'
+      : 'To diagnose a recorded error, search the production log below by correlation ID or error code and open the entry for details. If no entry is available, capture the time, page, and action that preceded the error.'}</p>
     <CMSProductionMonitoring language={language} />
   </div>;
 }

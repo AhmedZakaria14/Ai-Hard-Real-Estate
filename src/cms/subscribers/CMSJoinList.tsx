@@ -1,3 +1,4 @@
+import { downloadCsv, formatExportTimestamp } from '../../lib/csv';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
@@ -69,26 +70,14 @@ export const CMSJoinList: React.FC<CMSJoinListProps> = ({
     });
   }, [subscribers, searchQuery, statusFilter]);
 
-  // Export CSV
   const handleExportCSV = () => {
-    const headers = ['ID', 'Email', 'Status', 'Source', 'Date_Joined', 'Notes'];
-    const rows = filteredSubscribers.map((s) => [
-      s.id,
-      `"${s.email}"`,
-      s.status,
-      `"${s.source || 'Website Footer'}"`,
-      `"${s.createdAt ? new Date(s.createdAt).toLocaleString('en-US') : ''}"`,
-      `"${(s.notes || '').replace(/"/g, '""')}"`,
+    const rows = filteredSubscribers.map((subscriber) => [
+      subscriber.exportNumber ? `lead-${subscriber.exportNumber}` : '', subscriber.email, subscriber.status,
+      subscriber.source || 'Website Footer', subscriber.createdAt ? formatExportTimestamp(subscriber.createdAt) : '',
+      subscriber.notes || '',
     ]);
-
-    const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `HARD_Join_List_Subscribers_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadCsv(`HARD_Join_List_Subscribers_${new Date().toISOString().slice(0, 10)}.csv`,
+      [['ID', 'Email', 'Status', 'Source', 'Date_Joined', 'Notes'], ...rows]);
   };
 
   // Copy Single Email

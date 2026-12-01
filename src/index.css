@@ -81,3 +81,45 @@ html[dir="rtl"] .font-ui-sans {
     max-width: 100%;
   }
 }
+
+/* The CMS theme is scoped to administration and does not affect sector pages. */
+[data-cms-theme="dark"] {
+  color-scheme: dark;
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+[data-cms-theme="dark"] :is(main, header, [role="dialog"]) {
+  --color-slate-50: #172236;
+  --color-slate-100: #1d2a40;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #a8b5c8;
+  --color-slate-600: #bdcad9;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+}
+
+[data-cms-theme="dark"] :is(.bg-white, .bg-white\/95, .bg-white\/90) {
+  background-color: #111c2f;
+}
+
+[data-cms-theme="dark"] :is(input, select, textarea) {
+  background-color: #172236;
+  color: #e2e8f0;
+}
+
+[data-cms-theme="dark"] :is(.text-black, .text-gray-900, .text-gray-800, .text-gray-700) {
+  color: #e2e8f0;
+}
+
+[data-cms-theme="dark"] :is(.text-blue-800, .text-blue-700, .text-blue-600, .text-indigo-700) {
+  color: #93c5fd;
+}
+
+[data-cms-theme="dark"] :is(.bg-blue-50, .bg-sky-50, .bg-indigo-50, .bg-rose-50, .bg-amber-50, .bg-emerald-50) {
+  background-color: #203049;
+  color: #e2e8f0;
+}
