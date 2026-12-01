@@ -1,3 +1,6 @@
+import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { SECTOR_CONTACT_DETAILS } from '../../lib/sectors';
+import { propertySpecificationIcons, showsPropertyFact } from '../properties/propertySpecificationIcons';
 import { LocalizedValue } from './LocalizedValue';
 import { InterfaceText } from './InterfaceText';
 import { ManagedA, ManagedImg, ManagedButton } from './ManagedElements';
@@ -52,8 +55,34 @@ export function PropertyCard({
 }: PropertyCardProps) {
   const { propertyPlaceholderImage } = usePageMedia();
   const { translations } = useTextOverride();
-  const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
   const t = translations[language];
+  const { getEffectiveSettings } = useSiteSettings();
+  const whatsappNumber = (property.agent?.whatsapp || getEffectiveSettings('realestate').whatsappNumber || SECTOR_CONTACT_DETAILS.realestate.whatsapp).replace(/\D/g, '');
+  const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
+  const specs = [
+    { key: 'bedrooms', Icon: Bed, value: `${(property.bedrooms ?? 0).toLocaleString(numberLocale)} ${t.properties.beds}` },
+    { key: 'bathrooms', Icon: Bath, value: `${(property.bathrooms ?? 0).toLocaleString(numberLocale)} ${t.properties.baths}` },
+    { key: 'area', Icon: Maximize, value: formatPropertyArea(property, language) },
+  ] as const;
+  const visibleSpecs = specs.filter(({ key }) => showsPropertyFact(property, key));
+  const customSpecs = property.features?.additionalSpecs ?? [];
+  const renderSpecs = () => visibleSpecs.length + customSpecs.length > 0 && (
+    <div className="flex flex-wrap gap-x-3 gap-y-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+      {visibleSpecs.map(({ key, Icon, value }) => (
+        <span key={key} className="inline-flex items-center gap-1.5">
+          <Icon className="size-3.5 shrink-0 text-blue-600" aria-hidden="true" />
+          <LocalizedValue value={value} />
+        </span>
+      ))}
+      {customSpecs.map((spec, index) => {
+        const { Icon } = propertySpecificationIcons[spec.icon] ?? propertySpecificationIcons.check;
+        return <span className="inline-flex items-center gap-1.5" key={index}>
+          <Icon className="size-3.5 shrink-0 text-blue-600" aria-hidden="true" />
+          <LocalizedValue value={`${spec.label[language]}: ${spec.value[language]}`} />
+        </span>;
+      })}
+    </div>
+  );
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
   const [copied, setCopied] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -164,23 +193,7 @@ export function PropertyCard({
               <LocalizedValue value={property?.description?.[language] || ''} />
             </p>
 
-            {/* Key Specs */}
-            <div className="flex flex-wrap items-center gap-3 py-2 px-3 bg-slate-50 rounded-xl text-xs text-slate-700 border border-slate-100 max-w-fit">
-              <div className="flex items-center gap-1.5 font-medium">
-                <Bed className="w-4 h-4 text-blue-600" />
-                <span><LocalizedValue value={property.bedrooms > 0 ? `${property.bedrooms.toLocaleString(numberLocale)} ${t.properties.beds}` : (language === 'en' ? 'Commercial' : 'تجاري')} /></span>
-              </div>
-              <span className="text-slate-300">•</span>
-              <div className="flex items-center gap-1.5 font-medium">
-                <Bath className="w-4 h-4 text-blue-600" />
-                <span><LocalizedValue value={(property.bathrooms ?? 0).toLocaleString(numberLocale)} /> <LocalizedValue value={t.properties.baths} /></span>
-              </div>
-              <span className="text-slate-300">•</span>
-              <div className="flex items-center gap-1.5 font-medium">
-                <Maximize className="w-4 h-4 text-blue-600" />
-                <span><LocalizedValue value={formatPropertyArea(property, language)} /></span>
-              </div>
-            </div>
+            {renderSpecs()}
           </div>
 
           {/* Action Row */}
@@ -195,11 +208,11 @@ export function PropertyCard({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2">
               <a
                 href={detailsHref}
                 onClick={(e) => handleSemanticClick(e, () => onSelectProperty(property))}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold flex-1 sm:flex-none justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 min-h-[40px] shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold w-full justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 min-h-[40px] shadow-xs cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span><LocalizedValue value={t.cta.viewDetails} /></span>
@@ -213,7 +226,7 @@ export function PropertyCard({
                     e.stopPropagation();
                     onOpenBookViewingModal(property);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-hard-gradient text-white hover:brightness-105 border border-blue-700 text-xs font-semibold flex-1 sm:flex-none justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[40px] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-hard-gradient text-white hover:brightness-105 border border-blue-700 text-xs font-semibold w-full justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[40px] cursor-pointer"
                 >
                   <Calendar className="w-3.5 h-3.5 text-white" />
                   <span><LocalizedValue value={t.cta.bookViewing} /></span>
@@ -221,7 +234,7 @@ export function PropertyCard({
               )}
 
               <a
-                href={`https://wa.me/${String(property.agent?.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                   language === 'en'
                     ? `Hello HARD Real Estate, I would like more information on "${property?.title?.en || ''}" (Ref: ${property?.id || ''}).`
                     : `مرحباً هارد للعقارات، أود الاستفسار عن عقار "${property?.title?.ar || ''}" (رقم المرجع: ${property?.id || ''}).`
@@ -229,10 +242,10 @@ export function PropertyCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-700 text-xs font-semibold flex-1 sm:flex-none justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-h-[40px] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-700 text-xs font-semibold w-full justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-h-[40px] cursor-pointer"
               >
                 <WhatsAppIcon />
-                <span><LocalizedValue value={t.nav.whatsapp} /></span>
+                <span><LocalizedValue value={t.cta.chatOnWhatsApp} /></span>
               </a>
             </div>
           </div>
@@ -330,23 +343,7 @@ export function PropertyCard({
             </a>
           </h3>
 
-          {/* Key Specs Icons Bar */}
-          <div className="grid grid-cols-3 gap-2 py-2 px-3 bg-slate-50 rounded-2xl text-[11px] text-slate-700 border border-slate-100">
-            <div className="flex items-center gap-1">
-              <Bed className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-              <span className="truncate font-medium">
-                <LocalizedValue value={property.bedrooms > 0 ? `${property.bedrooms.toLocaleString(numberLocale)} ${t.properties.beds}` : (language === 'ar' ? 'تجاري' : 'Comm.')} />
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Bath className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-              <span className="truncate font-medium"><LocalizedValue value={(property.bathrooms ?? 0).toLocaleString(numberLocale)} /> <LocalizedValue value={t.properties.baths} /></span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Maximize className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-              <span className="truncate font-medium"><LocalizedValue value={formatPropertyArea(property, language)} /></span>
-            </div>
-          </div>
+            {renderSpecs()}
         </div>
       </div>
 
@@ -379,7 +376,7 @@ export function PropertyCard({
           )}
 
           <a
-            href={`https://wa.me/966556125711?text=${encodeURIComponent(
+            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
               language === 'en'
                 ? `Hello HARD Real Estate, I am inquiring about "${property?.title?.en || ''}" (Ref: ${property?.id || ''}).`
                 : `مرحباً هارد للعقارات، أود الاستفسار عن عقار "${property?.title?.ar || ''}" (رقم المرجع: ${property?.id || ''}).`

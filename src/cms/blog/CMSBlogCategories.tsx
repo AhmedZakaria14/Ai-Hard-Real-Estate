@@ -77,8 +77,15 @@ export function CMSBlogCategories({ categories, language, refresh, loadError }: 
       setEditEn('');
       refresh();
       setFeedback(ar ? 'تم تعديل التصنيف.' : 'Category updated.');
-    } catch {
-      setFeedback(ar ? 'تعذّر تعديل التصنيف. تأكد أن الاسم غير مكرر.' : 'Could not update the category. Check for duplicate names.');
+    } catch (error) {
+      const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+      if (code === '42501') {
+        setFeedback(ar ? 'قاعدة البيانات لم تمنح صلاحية تعديل أسماء التصنيفات.' : 'The database does not permit editing category names.');
+      } else if (code === '23505') {
+        setFeedback(ar ? 'يوجد تصنيف آخر بهذا الاسم.' : 'Another category already uses this name.');
+      } else {
+        setFeedback(ar ? 'تعذّر تأكيد تعديل التصنيف. حدّث القائمة وحاول مرة أخرى.' : 'Could not confirm the update. Reload the categories and retry.');
+      }
     } finally { setBusy(false); }
   }
 

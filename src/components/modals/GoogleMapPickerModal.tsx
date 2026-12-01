@@ -85,6 +85,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
   const [addressText, setAddressText] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
   const [searching, setSearching] = useState(false);
+  const [searchMessage, setSearchMessage] = useState('');
   const [locatingUser, setLocatingUser] = useState(false);
   const [mapLayer, setMapLayer] = useState<'streets' | 'satellite' | 'hybrid'>('streets');
   const [searchResults, setSearchResults] = useState<Array<{ display_name: string; lat: string; lon: string }>>([]);
@@ -106,7 +107,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
         if (!request.signal.aborted && data?.display_name) {
           // Format a clean, brief address
           const addr = data.address || {};
-          const district = addr.suburb || addr.neighbourhood || addr.quarter || addr.city_district || '';
+          const district = addr.neighbourhood || addr.quarter || addr.suburb || addr.city_district || '';
           const city = addr.city || addr.town || addr.municipality || addr.county || '';
           const state = addr.state || '';
           
@@ -252,40 +253,43 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
     reverseGeocode(city.lat, city.lng);
   };
 
-  // Search Address or District
-  const handleSearch = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
+  function selectResult(result: (typeof searchResults)[number]) {
+    const lat = Number(result.lat);
+    const lng = Number(result.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    reverseLookup.current?.abort();
+    markerRef.current?.setLatLng([lat, lng]);
+    mapInstanceRef.current?.flyTo([lat, lng], 16);
+    setCoords({ lat, lng });
+    setAddressText(result.display_name);
+    setSearchResults([]);
+  }
 
+  const handleSearch = async (event: React.FormEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const query = searchQuery.trim();
+    if (!query || searching) return;
     setSearching(true);
+    setSearchResults([]);
+    setSearchMessage('');
     try {
-      const q = encodeURIComponent(searchQuery + ', Saudi Arabia');
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${q}&limit=5&accept-language=${isAr ? 'ar' : 'en'}`
-      );
-      if (res.ok) {
-        const data = await res.json();
-        setSearchResults(data);
-        if (data.length > 0) {
-          const first = data[0];
-          const lat = parseFloat(first.lat);
-          const lng = parseFloat(first.lon);
-          if (mapInstanceRef.current && markerRef.current) {
-            mapInstanceRef.current.flyTo([lat, lng], 16, { duration: 1.2 });
-            markerRef.current.setLatLng([lat, lng]);
-            setCoords({ lat, lng });
-            setAddressText(first.display_name.split(',').slice(0, 3).join(', '));
-          }
-        }
-      }
-    } catch (err) {
-      console.error(err);
+      const params = new URLSearchParams({
+        format: 'jsonv2', q: query, countrycodes: 'sa', addressdetails: '1',
+        limit: '5', 'accept-language': isAr ? 'ar' : 'en',
+      });
+      const response = await fetch('https://nominatim.openstreetmap.org/search?' + params);
+      if (!response.ok) throw new Error('Map search unavailable');
+      const results: typeof searchResults = await response.json();
+      setSearchResults(results);
+      if (!results.length) setSearchMessage(isAr ? 'لا توجد نتائج. جرّب كتابة اسم الحي والمدينة معًا.' : 'No matches. Try the district and city together.');
+    } catch {
+      setSearchMessage(isAr ? 'تعذّر البحث. يمكنك تحديد موقع العقار على الخريطة مباشرة.' : 'Search is unavailable. You can still place the pin directly on the map.');
     } finally {
       setSearching(false);
     }
   };
 
-  // Locate Current GPS position
   const handleCurrentLocation = () => {
     if (!navigator.geolocation) return;
     setLocatingUser(true);
@@ -393,6 +397,20 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
                 <span>{isAr ? <InterfaceText id="realestate.GoogleMapPickerModal.k12smhhb" source="بحث" /> : <InterfaceText id="realestate.GoogleMapPickerModal.k1j0itop" source="Search" />}</span>
               )}
             </button>
+            {searchMessage && <p role="status" className="mt-2 text-xs text-slate-700">{searchMessage}</p>}
+            {searchResults.length > 0 && (
+              <ul aria-label={isAr ? 'نتائج البحث عن الموقع' : 'Location search results'}
+                className="absolute inset-x-0 top-full z-[1100] mt-1 max-h-52 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg">
+                {searchResults.map((result) => (
+                  <li key={`${result.lat},${result.lon}`}>
+                    <button type="button" onClick={() => selectResult(result)}
+                      className="w-full px-3 py-2 text-start text-xs text-slate-800 hover:bg-slate-100">
+                      {result.display_name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </form>
 
           {/* Quick Cities Navigator */}

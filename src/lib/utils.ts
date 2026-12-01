@@ -109,6 +109,9 @@ export function getNormalizedAmenities(
   }
 
   const parkingRegex = /parking|garage|bay|slot|مواقف|كراج|موقف/i;
+  if (property.features?.hiddenFacts?.includes('parking')) {
+    return rawAmenities.filter((item) => item?.trim() && !parkingRegex.test(item));
+  }
   let parkingReplaced = false;
 
   const normalized = rawAmenities.map((item) => {

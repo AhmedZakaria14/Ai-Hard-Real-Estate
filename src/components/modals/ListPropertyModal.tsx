@@ -724,12 +724,12 @@ export function ListPropertyModal({
 
                 <div>
                   <label htmlFor="list-property-email" className="block text-xs font-bold text-slate-800 mb-1.5 text-start">
-                    {isAr ? <InterfaceText id="realestate.ListPropertyModal.kz14tgk" source="البريد الإلكتروني" /> : <InterfaceText id="realestate.ListPropertyModal.k1v4tmnn" source="Email Address" />} {userRole === 'owner' && <span aria-hidden="true" className="text-rose-600">*</span>}
+                    {isAr ? <InterfaceText id="realestate.ListPropertyModal.kz14tgk" source="البريد الإلكتروني" /> : <InterfaceText id="realestate.ListPropertyModal.k1v4tmnn" source="Email Address" />} <span aria-hidden="true" className="text-red-600">*</span>
                   </label>
                   <ManagedInput copyScope="realestate.ListPropertyModal"
                     id="list-property-email"
                     type="email"
-                    required={userRole === 'owner'}
+                    required
                     placeholder="name@domain.com"
                     value={email}
                     onChange={(e) => {

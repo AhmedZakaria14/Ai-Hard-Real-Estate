@@ -24,7 +24,7 @@ export function getHeroPropertyFilters(
 ): PropertyFilterParams {
   const rental = mode === 'rent';
   const ranges = rental ? rentalBudgets : purchaseBudgets;
-  const [minPrice, maxPrice] = Object.hasOwn(ranges, budget)
+  const [minPrice, maxPrice] = mode !== 'all' && Object.hasOwn(ranges, budget)
     ? ranges[budget]
     : [0, rental ? DEFAULT_RENTAL_YEAR_MAX : DEFAULT_PURCHASE_MAX];
 

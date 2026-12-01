@@ -1,11 +1,9 @@
 import { LocalizedValue } from './LocalizedValue';
-import { InterfaceText } from './InterfaceText';
 import { ManagedImg, ManagedButton } from './ManagedElements';
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Star, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import type { Language, Testimonial } from '../../types';
 import { getLocalizedText } from '../../lib/utils';
-import { ComplianceVerificationModal } from '../modals/ComplianceVerificationModal';
 
 interface TestimonialSliderProps {
   testimonials: Testimonial[];
@@ -16,7 +14,6 @@ const storiesPerPage = 2;
 
 export function TestimonialSlider({ testimonials, language }: TestimonialSliderProps) {
   const [page, setPage] = useState(0);
-  const [complianceOpen, setComplianceOpen] = useState(false);
   const ar = language === 'ar';
   if (!testimonials.length) return null;
 
@@ -53,11 +50,7 @@ export function TestimonialSlider({ testimonials, language }: TestimonialSliderP
         </article>;
       })}
     </div>
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <button type="button" onClick={() => setComplianceOpen(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 underline">
-        <ShieldCheck className="size-4 text-emerald-700" aria-hidden="true" />
-        {ar ? <InterfaceText id="realestate.TestimonialSlider.kkhjhod" source="سياسة توثيق التقييمات" /> : <InterfaceText id="realestate.TestimonialSlider.k19emyy6" source="Review verification policy" />}
-      </button>
+    <div className="flex justify-center">
       {pageCount > 1 && <nav aria-label={ar ? 'تصفح قصص العملاء' : 'Browse client stories'} className="flex items-center gap-3">
         <ManagedButton copyScope="realestate.TestimonialSlider" type="button" aria-controls="client-story-cards" onClick={() => setPage((currentPage + pageCount - 1) % pageCount)}
           aria-label={ar ? 'السابق' : 'Previous'} className={arrowClass}><ArrowBack className="size-5" aria-hidden="true" /></ManagedButton>
@@ -66,6 +59,5 @@ export function TestimonialSlider({ testimonials, language }: TestimonialSliderP
           aria-label={ar ? 'التالي' : 'Next'} className={arrowClass}><ArrowNext className="size-5" aria-hidden="true" /></ManagedButton>
       </nav>}
     </div>
-    <ComplianceVerificationModal isOpen={complianceOpen} onClose={() => setComplianceOpen(false)} language={language} initialTab="reviews" />
   </div>;
 }

@@ -187,11 +187,12 @@ export function RequestBrochureModal({
 
           <div>
             <label htmlFor="brochure-phone" className="block text-xs font-semibold text-slate-700 mb-1">
-              <LocalizedValue value={t.contact.phone} /> ({language === 'en' ? <InterfaceText id="realestate.RequestBrochureModal.k1yfbac9" source="Optional" /> : <InterfaceText id="realestate.RequestBrochureModal.kvjfzt2" source="اختياري" />})
+              <LocalizedValue value={t.contact.phone} /> <span aria-hidden="true" className="text-red-600">*</span>
             </label>
             <ManagedInput copyScope="realestate.RequestBrochureModal"
               id="brochure-phone"
               type="tel"
+              required
               placeholder="+966 50 000 0000"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}

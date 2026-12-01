@@ -16,10 +16,10 @@ import {
   Sliders,
   UserCheck,
 } from 'lucide-react';
-import { Property, PropertyType, ListingStatus, Language, PropertySpecification } from '../../types';
+import { Property, PropertyType, ListingStatus, Language, PropertyFactKey, PropertySpecification } from '../../types';
 import { SAUDI_CITIES } from '../../data/cities';
 import { CMSImageUpload, CMSMultiImageGallery } from '../components/CMSImageUpload';
-import { propertySpecificationIcons } from '../../components/properties/propertySpecificationIcons';
+import { propertyFactIcons, propertySpecificationIcons } from '../../components/properties/propertySpecificationIcons';
 import { BilingualFormField } from '../components/BilingualFormField';
 
 interface CMSPropertyFormModalProps {
@@ -88,6 +88,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
   // Amenities
   const [amenities, setAmenities] = useState<{ ar: string; en: string }[]>([]);
+  const [hiddenFacts, setHiddenFacts] = useState<PropertyFactKey[]>([]);
   const [additionalSpecs, setAdditionalSpecs] = useState<PropertySpecification[]>([]);
 
   // Agent
@@ -130,6 +131,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
     setAreaSqM(initialData?.areaSqM ?? (initialData?.areaSqFt ? Math.round(initialData.areaSqFt / 10.7639) : ''));
     setYearBuilt(initialData?.features?.yearBuilt ?? '');
     setAdditionalSpecs(initialData?.features?.additionalSpecs ?? []);
+    setHiddenFacts(initialData?.features?.hiddenFacts ?? []);
     setParkingSpaces(initialData?.features?.parkingSpaces ?? '');
     setFurnishingEn(initialData?.features?.furnishing?.en ?? '');
     setFurnishingAr(initialData?.features?.furnishing?.ar ?? '');
@@ -251,6 +253,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
           en: amenities.map((item) => item.en.trim() || item.ar.trim()).filter(Boolean),
         },
         features: {
+          hiddenFacts,
           yearBuilt: yearBuilt === '' ? null : yearBuilt,
           additionalSpecs: additionalSpecs.filter((spec) => (spec.label.ar.trim() || spec.label.en.trim()) && (spec.value.ar.trim() || spec.value.en.trim())),
           parkingSpaces: Number(parkingSpaces),
@@ -753,6 +756,20 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                 </div>
               </div>
 
+              <fieldset className="rounded-xl border border-slate-200 p-3">
+                <legend className="px-1 text-xs font-semibold">{isAr ? 'المواصفات الظاهرة للزائر' : 'Specifications visible to visitors'}</legend>
+                <div className="flex flex-wrap gap-4 text-xs">
+                  {(Object.keys(propertyFactIcons) as PropertyFactKey[]).map((key) => (
+                    <label key={key} className="flex items-center gap-2">
+                      <input type="checkbox" checked={!hiddenFacts.includes(key)} onChange={(event) => {
+                        const visible = event.target.checked;
+                        setHiddenFacts((previous) => visible ? previous.filter((item) => item !== key) : [...previous, key]);
+                      }} />
+                      {propertyFactIcons[key][language]}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
               <label className="block max-w-xs text-xs font-bold text-slate-700">
                 {isAr ? 'سنة البناء' : 'Year built'}
                 <input
@@ -767,6 +784,9 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <fieldset className="space-y-3">
                 <legend className="text-xs font-bold text-slate-700">{isAr ? 'مواصفات إضافية' : 'Additional specifications'}</legend>
+                <p className="text-xs text-slate-600">{isAr
+                  ? 'للعقار الاستثماري، يمكنك إضافة مدة الاستثمار أو المبلغ أو طريقة الدفعات كمواصفات خاصة بهذا العقار.'
+                  : 'For investment listings, add listing-specific fields such as duration, amount, or payment terms.'}</p>
                 {additionalSpecs.map((spec, index) => (
                   <div key={index} className="grid gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-2">
                     {(['label', 'value'] as const).map((field) => (

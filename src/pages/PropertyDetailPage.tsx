@@ -20,7 +20,7 @@ import { Language, PageId, Property } from '../types';
 import { useTextOverride } from '../context/TextOverrideContext';
 import { useData } from '../context/DataContext';
 import { WhatsAppIcon } from '../components/ui/PropertyCard';
-import { propertySpecificationIcons } from '../components/properties/propertySpecificationIcons';
+import { propertySpecificationIcons, showsPropertyFact } from '../components/properties/propertySpecificationIcons';
 import { Button } from '../components/ui/Button';
 import { getLocalizedText } from '../lib/utils';
 import { Badge } from '../components/ui/Badge';
@@ -195,26 +195,26 @@ export function PropertyDetailPage({
         {/* Left Column: Details, Specs, Amenities, Mortgage Calc (8 cols) */}
         <div className="lg:col-span-8 space-y-10">
           {/* Quick Specs Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-white rounded-2xl border border-slate-200 shadow-xs">
-            <div className="space-y-1">
+          {(['bedrooms', 'bathrooms', 'area', 'parking'] as const).some((key) => showsPropertyFact(property, key)) || Boolean(property.features?.additionalSpecs?.length) ? <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-white rounded-2xl border border-slate-200 shadow-xs">
+            {showsPropertyFact(property, 'bedrooms') && <div className="space-y-1">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
                 <Bed className="w-3.5 h-3.5 text-blue-600" />
                 <LocalizedValue value={t.propertyDetails.quickFacts.bedrooms} />
               </span>
               <p className="text-base font-bold text-slate-900">
-                <LocalizedValue value={property.bedrooms > 0 ? `${property.bedrooms.toLocaleString(numberLocale)} ${t.properties.beds}` : (language === 'ar' ? 'تجاري' : 'Commercial')} />
+                <LocalizedValue value={`${property.bedrooms.toLocaleString(numberLocale)} ${t.properties.beds}`} />
               </p>
-            </div>
+            </div>}
 
-            <div className="space-y-1">
+            {showsPropertyFact(property, 'bathrooms') && <div className="space-y-1">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
                 <Bath className="w-3.5 h-3.5 text-blue-600" />
                 <LocalizedValue value={t.propertyDetails.quickFacts.bathrooms} />
               </span>
               <p className="text-base font-bold text-slate-900"><LocalizedValue value={(property.bathrooms ?? 0).toLocaleString(numberLocale)} /> <LocalizedValue value={t.properties.baths} /></p>
-            </div>
+            </div>}
 
-            <div className="space-y-1">
+            {showsPropertyFact(property, 'area') && <div className="space-y-1">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
                 <Maximize className="w-3.5 h-3.5 text-blue-600" />
                 <LocalizedValue value={t.propertyDetails.quickFacts.area} />
@@ -222,9 +222,9 @@ export function PropertyDetailPage({
               <p className="text-base font-bold text-slate-900">
                 <LocalizedValue value={formatPropertyArea(property, language)} />
               </p>
-            </div>
+            </div>}
 
-            <div className="space-y-1">
+            {showsPropertyFact(property, 'parking') && <div className="space-y-1">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
                 <Car className="w-3.5 h-3.5 text-blue-600" />
                 <LocalizedValue value={t.propertyDetails.quickFacts.parking} />
@@ -235,7 +235,7 @@ export function PropertyDetailPage({
                   ? (property.features.parkingSpaces === 1 ? 'موقف' : 'مواقف')
                   : (property.features.parkingSpaces === 1 ? 'Space' : 'Spaces')} />
               </p>
-            </div>
+            </div>}
             {(property.features?.additionalSpecs ?? []).map((spec, index) => {
               const { Icon } = propertySpecificationIcons[spec.icon] ?? propertySpecificationIcons.check;
               return (
@@ -248,7 +248,7 @@ export function PropertyDetailPage({
                 </div>
               );
             })}
-          </div>
+          </div> : null}
 
           {/* Description / Overview */}
           <div className="space-y-4 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">

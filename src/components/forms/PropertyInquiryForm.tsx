@@ -67,7 +67,9 @@ export function PropertyInquiryForm({
       newErrors.fullName = t.propertyDetails.validation.nameMinLength;
     }
 
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!email.trim()) {
+      newErrors.email = isAr ? 'البريد الإلكتروني مطلوب.' : 'Email is required.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       newErrors.email = t.propertyDetails.validation.emailInvalid;
     }
     if (!phone.trim()) {
@@ -315,13 +317,14 @@ export function PropertyInquiryForm({
             {/* Email Field */}
             <div>
               <label htmlFor="prop-inquiry-email" className="block text-xs font-bold text-slate-700 mb-1">
-                <LocalizedValue value={t.propertyDetails.email} /> <span className="text-slate-400 font-normal">({isAr ? <InterfaceText id="realestate.PropertyInquiryForm.kvjfzt2" source="اختياري" /> : <InterfaceText id="realestate.PropertyInquiryForm.k1yfbac9" source="Optional" />})</span>
+                <LocalizedValue value={t.propertyDetails.email} /> <span aria-hidden="true" className="text-red-600">*</span>
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute top-3.5 start-3.5" />
                 <ManagedInput copyScope="realestate.PropertyInquiryForm"
                   id="prop-inquiry-email"
                   type="email"
+                  required
                   aria-invalid={Boolean(touched.email && errors.email)}
                   aria-describedby={touched.email && errors.email ? "prop-inquiry-email-error" : undefined}
                   placeholder={t.propertyDetails.emailPlaceholder}

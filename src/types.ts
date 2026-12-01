@@ -20,6 +20,8 @@ export type PageId =
 export type PropertyType = string;
 export type ListingStatus = 'for-sale' | 'for-rent' | 'off-plan' | 'exclusive' | 'new-launch';
 
+export type PropertyFactKey = 'bedrooms' | 'bathrooms' | 'area' | 'parking';
+
 export interface PropertySpecification {
   label: { en: string; ar: string };
   value: { en: string; ar: string };
@@ -68,6 +70,7 @@ export interface Property {
   features: {
     yearBuilt?: number | null;
     additionalSpecs?: PropertySpecification[];
+    hiddenFacts?: PropertyFactKey[];
     parkingSpaces: number;
     furnishing: { en: string; ar: string };
     view: { en: string; ar: string };

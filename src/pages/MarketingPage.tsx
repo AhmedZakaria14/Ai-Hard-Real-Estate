@@ -1,13 +1,11 @@
 import { LocalizedValue } from '../components/ui/LocalizedValue';
-import { InterfaceText } from '../components/ui/InterfaceText';
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Megaphone,
   HousePlus,
   BadgeCheck,
   ArrowRight,
   ArrowLeft,
-  CheckCircle2,
   Camera,
 } from 'lucide-react';
 import { Language, PageId } from '../types';
@@ -15,7 +13,6 @@ import { useTextOverride } from '../context/TextOverrideContext';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { Button } from '../components/ui/Button';
 import { BrandLogo } from '../components/ui/BrandLogo';
-import { ValuationWizard } from '../components/forms/ValuationWizard';
 
 interface MarketingPageProps {
   onNavigate: (page: PageId) => void;
@@ -31,7 +28,6 @@ export function MarketingPage({
   const { translations } = useTextOverride();
   const { getEffectiveSettings } = useSiteSettings();
   const realEstateBrand = getEffectiveSettings('realestate');
-  const [showValuation, setShowValuation] = useState(false);
   const t = translations[language];
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
 
@@ -56,7 +52,7 @@ export function MarketingPage({
           return (
             <div
               key={idx}
-              className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs hover:shadow-md hover:border-blue-300 transition-all space-y-4 flex flex-col justify-between"
+              className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs hover:shadow-md hover:border-blue-300 transition-shadow h-full"
             >
               <div className="space-y-3">
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
@@ -70,10 +66,7 @@ export function MarketingPage({
                 </p>
               </div>
 
-              <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-blue-600">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>{language === 'en' ? <InterfaceText id="realestate.MarketingPage.k1c0vz3o" source="Included in Standard Listing Plan" /> : <InterfaceText id="realestate.MarketingPage.k1kf6gai" source="مشمول في باقة التسويق القياسية" />}</span>
-              </div>
+
             </div>
           );
         })}
@@ -102,15 +95,6 @@ export function MarketingPage({
               <ArrowIcon className="w-4 h-4" />
             </Button>
             <Button
-              variant="white"
-              size="lg"
-              onClick={() => setShowValuation(true)}
-              aria-controls="property-valuation"
-              aria-expanded={showValuation}
-            >
-              {language === 'ar' ? <InterfaceText id="realestate.MarketingPage.k1mzwjto" source="اطلب تقييم عقارك" /> : <InterfaceText id="realestate.MarketingPage.k1vro5kx" source="Request a property valuation" />}
-            </Button>
-            <Button
               href={`https://wa.me/${String(realEstateBrand.whatsappNumber || '').replace(/\D/g, '')}?text=${encodeURIComponent(language === 'ar' ? 'مرحباً هارد للعقارات، أود الاستفسار عن خدمات التسويق العقاري.' : 'Hello HARD Real Estate, I would like to ask about real estate marketing services.')}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -127,9 +111,7 @@ export function MarketingPage({
           <BrandLogo size="xl" language={language} variant="light" isIconOnly />
         </div>
       </div>
-      <section id="property-valuation" hidden={!showValuation} aria-label={language === 'ar' ? 'طلب تقييم عقار' : 'Property valuation request'}>
-        {showValuation && <ValuationWizard language={language} />}
-      </section>
+
     </div>
   );
 }

@@ -278,7 +278,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
                       placeholder={t.footer.newsletterPlaceholder}
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
-                      className="w-full px-3 py-2 bg-white/10 border border-white/25 hover:border-white/40 focus:border-white rounded-xl text-xs text-white placeholder-blue-100/70 focus:outline-none focus:ring-1 focus:ring-white/50 transition-all"
+                      className="w-full px-3 py-2 bg-white border border-slate-200 hover:border-slate-300 focus:border-blue-500 rounded-xl text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-white/50 transition-all"
                     />
                   </div>
                   <Button

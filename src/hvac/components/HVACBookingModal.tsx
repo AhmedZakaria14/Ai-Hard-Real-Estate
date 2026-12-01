@@ -46,6 +46,7 @@ export function HVACBookingModal() {
   const [slot, setSlot] = useState<'morning' | 'afternoon' | 'evening' | 'emergency'>('morning');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [selectedCity, setCity] = useState('');
   const activeCities = serviceAreas.filter((area) => area.active);
   const city = activeCities.some((area) => area.id === selectedCity) ? selectedCity : activeCities[0]?.id ?? '';
@@ -163,7 +164,7 @@ export function HVACBookingModal() {
         formType: 'hvac_service',
         sector: 'hvac',
         name: name.trim(),
-        email: '',
+        email: email.trim(),
         phone: phone.trim(),
         language,
         message: `Service: ${service}\nPreferred Date: ${requestedDate} (${slot})\nCity: ${cityName}\nNotes: ${notes}`,
@@ -452,6 +453,13 @@ City: ${cityName}`;
                   </div>
                 </div>
               </div>
+
+              <label className="block text-xs font-bold text-slate-800">
+                {language === 'ar' ? 'البريد الإلكتروني' : 'Email address'} <span className="text-red-600">*</span>
+                <ManagedInput copyScope="hvac.HVACBookingModal" type="email" autoComplete="email" required
+                  value={email} onChange={(event) => setEmail(event.target.value)}
+                  className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" />
+              </label>
 
               {/* Notes */}
               <div>

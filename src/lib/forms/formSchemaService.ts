@@ -425,7 +425,7 @@ export const DEFAULT_FORM_SCHEMAS: Record<CustomerFormType, FormSchemaConfig> = 
     updatedBy: 'system',
     fields: [
       { id: 'fullName', type: 'text', label: { ar: 'الاسم الكامل', en: 'Full Name' }, required: true, isSystemCritical: true },
-      { id: 'email', type: 'email', label: { ar: 'البريد الإلكتروني', en: 'Email' }, required: false },
+      { id: 'email', type: 'email', label: { ar: 'البريد الإلكتروني', en: 'Email' }, required: true, isSystemCritical: true },
       { id: 'phone', type: 'tel', label: { ar: 'رقم الهاتف', en: 'Phone Number' }, required: true, isSystemCritical: true },
       { id: 'serviceType', type: 'select', label: { ar: 'نوع خدمة التكييف', en: 'Service Type' }, required: true, options: [
         { value: 'maintenance', label: { ar: 'صيانة وقائية / دورية', en: 'Preventive Maintenance' } },

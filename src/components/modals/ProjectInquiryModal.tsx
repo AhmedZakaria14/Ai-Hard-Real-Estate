@@ -73,14 +73,7 @@ export function ProjectInquiryModal({
     setContactError('');
 
     if (!fullName.trim()) return;
-    if (!email.trim() && !phone.trim()) {
-      setContactError(
-        language === 'en'
-          ? 'Please provide at least one contact method (email or phone).'
-          : 'يرجى تقديم وسيلة تواصل واحدة على الأقل (البريد الإلكتروني أو رقم الهاتف).'
-      );
-      return;
-    }
+
 
     setIsLoading(true);
     try {
@@ -325,11 +318,12 @@ export function ProjectInquiryModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="project-inquiry-email" className="block text-xs font-semibold text-slate-700 mb-1">
-                  <LocalizedValue value={t.contact.email} /> <span className="text-slate-400 font-normal">({language === 'en' ? <InterfaceText id="realestate.ProjectInquiryModal.k1rbri3s" source="or Phone" /> : <InterfaceText id="realestate.ProjectInquiryModal.kat4042" source="أو الهاتف" />})</span>
+                  <LocalizedValue value={t.contact.email} /> <span aria-hidden="true" className="text-red-600">*</span>
                 </label>
                 <ManagedInput copyScope="realestate.ProjectInquiryModal"
                   id="project-inquiry-email"
                   type="email"
+                  required
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => {
@@ -341,11 +335,12 @@ export function ProjectInquiryModal({
               </div>
               <div>
                 <label htmlFor="project-inquiry-phone" className="block text-xs font-semibold text-slate-700 mb-1">
-                  <LocalizedValue value={t.contact.phone} /> <span className="text-slate-400 font-normal">({language === 'en' ? <InterfaceText id="realestate.ProjectInquiryModal.kwvmbms" source="or Email" /> : <InterfaceText id="realestate.ProjectInquiryModal.ku2c07l" source="أو البريد" />})</span>
+                  <LocalizedValue value={t.contact.phone} /> <span aria-hidden="true" className="text-red-600">*</span>
                 </label>
                 <ManagedInput copyScope="realestate.ProjectInquiryModal"
                   id="project-inquiry-phone"
                   type="tel"
+                  required
                   placeholder="+966 50 000 0000"
                   value={phone}
                   onChange={(e) => {

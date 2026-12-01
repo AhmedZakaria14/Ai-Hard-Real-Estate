@@ -67,7 +67,7 @@ export function HomePage({
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
 
   // Search Filter State in Hero
-  const [activeTab, setActiveTab] = useState<'buy' | 'rent'>('buy');
+  const [activeTab, setActiveTab] = useState<'all' | 'buy' | 'rent'>('all');
   const [searchLocation, setSearchLocation] = useState('');
   const [searchType, setSearchType] = useState('all');
   const [searchBudget, setSearchBudget] = useState('all');
@@ -155,7 +155,7 @@ export function HomePage({
           {/* Prominent, Simplified Search Bar (Location, Property Type, Price Range) - 25% wider container with full dropdown visibility */}
           <div className="relative z-30 bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-2xl border border-white/20 text-slate-900 max-w-5xl lg:max-w-6xl w-full overflow-visible">
             <div className="flex items-center gap-2 mb-4 border-b border-slate-200/80 pb-3">
-              {(['buy', 'rent'] as const).map((mode) => (
+              {(['all', 'buy', 'rent'] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
@@ -168,7 +168,7 @@ export function HomePage({
                     activeTab === mode ? 'bg-hard-gradient text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
                   }`}
                 >
-                  <LocalizedValue value={t.home.searchTabs[mode]} />
+                  <LocalizedValue value={mode === 'all' ? (language === 'ar' ? 'الكل' : 'All') : t.home.searchTabs[mode]} />
                 </button>
               ))}
             </div>
@@ -219,7 +219,7 @@ export function HomePage({
                   onChange={(e) => setSearchBudget(e.target.value)}
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                 >
-                  {activeTab === 'rent' ? (
+                  {activeTab === 'all' ? <option value="all">{language === 'ar' ? 'جميع الأسعار' : 'Any price'}</option> : activeTab === 'rent' ? (
                     <>
                       <option value="all">{language === 'en' ? 'Any Rental Budget' : 'جميع ميزانيات الإيجار'}</option>
                       <option value="rent-under-100k">{language === 'en' ? 'Under 100,000 SAR / yr' : 'أقل من 100,000 ر.س / سنوياً'}</option>
