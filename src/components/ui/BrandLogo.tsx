@@ -7,7 +7,7 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 export function usePublishedBrandEmblem(sector: 'portal' | 'realestate' | 'construction' | 'hvac', variant: 'light' | 'dark') {
   const { getEffectiveSettings } = useSiteSettings();
   const settings = getEffectiveSettings(sector);
-  return (variant === 'light' ? settings.logoUrlLight : settings.logoUrlDark) || '/logo.svg';
+  return (variant === 'light' ? settings.logoUrlLight : settings.logoUrlDark) || '/hard-official.png';
 }
 
 const sectorWordmarks = {
@@ -70,9 +70,9 @@ export function BrandLogo({
 
   const logoSrc = settings
     ? variant === 'light'
-      ? settings.logoUrlLight || '/logo.svg'
-      : settings.logoUrlDark || '/logo.svg'
-    : '/logo.svg';
+      ? settings.logoUrlLight || '/hard-official.png'
+      : settings.logoUrlDark || '/hard-official.png'
+    : '/hard-official.png';
 
   const brandName = settings
     ? isAr
@@ -102,7 +102,7 @@ export function BrandLogo({
           className={`max-h-full w-auto object-contain object-center max-w-[min(10rem,32vw)] shrink-0 drop-shadow-xs`}
           loading="eager"
           decoding="async"
-          onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/logo.svg')) currentTarget.src = '/logo.svg'; }}
+          onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/hard-official.png')) currentTarget.src = '/hard-official.png'; }}
         />
       </div>
 

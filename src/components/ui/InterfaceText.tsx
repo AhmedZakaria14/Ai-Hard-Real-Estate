@@ -15,6 +15,6 @@ export function useInterfaceCopy(scope: string) {
 /** Text only: editing through the dashboard never inserts a public editing control. */
 export function InterfaceText({ id, source }: { id: string; source: string }) {
   const { interfaceCopy, publicLanguage } = useTextOverride();
-  const text = displayDigits(interfaceCopy[publicLanguage]?.[id] ?? source, publicLanguage);
+  const text = displayDigits(interfaceCopy[publicLanguage]?.[id] ?? source);
   return /\s\*$/.test(text) ? <>{text.slice(0, -1)}<span className="text-red-600">*</span></> : <>{text}</>;
 }

@@ -58,7 +58,7 @@ export const DraftStatusBadge: React.FC<DraftStatusBadgeProps> = ({
     if (!isoString) return '';
     try {
       const date = new Date(isoString);
-      return date.toLocaleTimeString(isAr ? 'ar-SA' : 'en-US', {
+      return date.toLocaleTimeString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
         hour: '2-digit',
         minute: '2-digit',
       });

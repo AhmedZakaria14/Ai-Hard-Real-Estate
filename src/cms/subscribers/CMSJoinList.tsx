@@ -305,7 +305,7 @@ export const CMSJoinList: React.FC<CMSJoinListProps> = ({
                 {filteredSubscribers.map((sub) => {
                   const isActive = sub.status === 'active';
                   const formattedDate = new Date(sub.createdAt).toLocaleDateString(
-                    isAr ? 'ar-SA' : 'en-US',
+                    isAr ? 'ar-SA-u-nu-latn' : 'en-US',
                     { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }
                   );
 

@@ -1,3 +1,26 @@
+const exportPrice = new Intl.NumberFormat('en-US', { maximumFractionDigits: 20 });
+
+export function formatExportPrice(value: unknown): string {
+  if (typeof value === 'number' && Number.isFinite(value)) return exportPrice.format(value);
+  if (typeof value !== 'string') return '';
+  const normalized = value.trim().replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+    .replace(/٬/g, ',').replace(/٫/g, '.');
+  const amount = normalized.replace(/\s*(?:SAR|ر\.س\.?)\s*$/i, '');
+  if (!/^\d+(?:,\d{3})*(?:\.\d+)?$/.test(amount)) return value;
+  const number = Number(amount.replace(/,/g, ''));
+  return Number.isFinite(number) ? exportPrice.format(number) : value;
+}
+
+const riyadhTimestamp = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit',
+  minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+});
+
+export function formatExportTimestamp(value: string): string {
+  const time = new Date(value);
+  return Number.isFinite(time.valueOf()) ? riyadhTimestamp.format(time) : '';
+}
+
 export function formatCsv(rows: unknown[][]): string {
   return '\uFEFF' + rows.map((row) => row.map((value) => {
     const text = String(value ?? '');

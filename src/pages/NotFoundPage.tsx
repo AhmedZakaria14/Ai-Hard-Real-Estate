@@ -81,7 +81,7 @@ export function NotFoundPage({
             className="flex items-center gap-2.5 group cursor-pointer"
           >
             <ManagedImg copyScope="realestate.NotFoundPage"
-              src="/logo.svg"
+              src="/hard-official.png"
               alt="HARD Group"
               className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
             />

@@ -17,7 +17,7 @@ import { Language, PageId } from '../types';
 import { useTextOverride } from '../context/TextOverrideContext';
 import { BrandLogo } from '../components/ui/BrandLogo';
 import { getPageHref, handleSemanticClick } from '../lib/navigation';
-import { useData } from '../context/DataContext';
+import { usePublishedCompanyContent } from '../components/ui/PublishedCompanyContent';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -27,7 +27,7 @@ interface AboutPageProps {
 export function AboutPage({ onNavigate, language }: AboutPageProps) {
   const { translations } = useTextOverride();
   const { aboutImage } = usePageMedia();
-  const { teamMembers, offices, statistics, partnerBrands } = useData();
+  const { team: teamMembers, offices, statistics, partners: partnerBrands } = usePublishedCompanyContent();
   const t = translations[language];
 
   const publishedForRealEstate = <T extends { sector: string; status: string; order: number }>(items: T[]) =>

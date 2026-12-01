@@ -24,7 +24,7 @@ export const SafeRichContent: React.FC<SafeRichContentProps> = ({
     const walker = document.createTreeWalker(document.body, 4);
     let node: Node | null;
     while ((node = walker.nextNode())) {
-      node.textContent = displayDigits(node.textContent || '', dir === 'rtl' ? 'ar' : 'en');
+      node.textContent = displayDigits(node.textContent || '');
     }
     return document.body.innerHTML;
   }, [content, dir]);

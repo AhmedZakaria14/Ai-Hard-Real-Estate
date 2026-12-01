@@ -1,12 +1,13 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { useInterfaceCopy } from './InterfaceText';
+import { displayDigits } from './LocalizedValue';
 
 type CopyProps = { copyScope: string };
 function useCopyAttributes<T extends object>(scope: string, props: T): T {
   const translate = useInterfaceCopy(scope);
   const result = { ...props } as Record<string, unknown>;
   for (const name of ['placeholder', 'title', 'aria-label', 'alt']) {
-    if (typeof result[name] === 'string') result[name] = translate(result[name] as string);
+    if (typeof result[name] === 'string') result[name] = displayDigits(translate(result[name] as string));
   }
   return result as T;
 }

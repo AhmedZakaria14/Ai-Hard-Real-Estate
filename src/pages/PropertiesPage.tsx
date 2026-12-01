@@ -80,7 +80,7 @@ export function PropertiesPage({
   initialFilters,
 }: PropertiesPageProps) {
   const { translations } = useTextOverride();
-  const numberLocale = language === 'ar' ? 'ar-SA' : 'en-US';
+  const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
   const t = translations[language];
   const { properties: liveProperties, propertyLoadStatus, refreshProperties } = useData();
 
@@ -488,7 +488,7 @@ export function PropertiesPage({
             className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"
           >
             {propertyTypeTabs.map(({ id, label }) => (
-              <option key={id} value={id}>{label} ({(typeCounts[id] ?? 0).toLocaleString(language === 'ar' ? 'ar-SA' : 'en-US')})</option>
+              <option key={id} value={id}>{label} ({(typeCounts[id] ?? 0).toLocaleString(language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US')})</option>
             ))}
           </SearchableSelect>
 
@@ -593,8 +593,8 @@ export function PropertiesPage({
               {maxPrice >= currentMaxCap && minPrice === 0
                 ? t.properties.filters.anyPrice
                 : <>
-                    {minPrice > 0 ? <><LocalizedValue value={minPrice.toLocaleString(language === 'ar' ? 'ar-SA' : 'en-US')} /> – </> : (language === 'ar' ? 'حتى ' : 'Up to ')}
-                    <LocalizedValue value={maxPrice.toLocaleString(language === 'ar' ? 'ar-SA' : 'en-US')} /> {language === 'ar' ? <InterfaceText id="realestate.PropertiesPage.k80m8v3" source="ر.س" /> : <InterfaceText id="realestate.PropertiesPage.k6ddj2p" source="SAR" />}
+                    {minPrice > 0 ? <><LocalizedValue value={minPrice.toLocaleString(language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US')} /> – </> : (language === 'ar' ? 'حتى ' : 'Up to ')}
+                    <LocalizedValue value={maxPrice.toLocaleString(language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US')} /> {language === 'ar' ? <InterfaceText id="realestate.PropertiesPage.k80m8v3" source="ر.س" /> : <InterfaceText id="realestate.PropertiesPage.k6ddj2p" source="SAR" />}
                   </>}
             </p>
 
@@ -672,7 +672,7 @@ export function PropertiesPage({
             >
               <option value="all">{language === 'ar' ? 'الكل' : 'All'}</option>
               {['1', '2', '3', '4', '5+'].map((count) => (
-                <option key={count} value={count}>{Number.parseInt(count).toLocaleString(language === 'ar' ? 'ar-SA' : 'en-US')}{count.endsWith('+') ? '+' : ''}</option>
+                <option key={count} value={count}>{Number.parseInt(count).toLocaleString(language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US')}{count.endsWith('+') ? '+' : ''}</option>
               ))}
             </SearchableSelect>
           </label>

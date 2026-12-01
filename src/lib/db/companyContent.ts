@@ -11,11 +11,18 @@ export type CompanyContentKind = 'team' | 'offices' | 'statistics' | 'partners' 
 type CompanyContentRow<T> = { kind: CompanyContentKind; id: string; body: T };
 
 export async function readCompanyContent(signal: AbortSignal): Promise<CompanyContentRow<unknown>[]> {
-  const response = await fetch(hardSupabaseUrl + '/rest/v1/hard_public_company_content?select=kind,id,body&order=kind.asc,id.asc', {
-    headers: { apikey: hardPublishableKey }, cache: 'no-store', signal,
-  });
-  if (!response.ok) throw new Error('Could not load company content');
-  return response.json();
+  const pageSize = 500;
+  const rows: CompanyContentRow<unknown>[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const query = 'select=kind,id,body&order=kind.asc,id.asc&limit=' + pageSize + '&offset=' + offset;
+    const response = await fetch(hardSupabaseUrl + '/rest/v1/hard_public_company_content?' + query, {
+      headers: { apikey: hardPublishableKey }, cache: 'no-store', signal,
+    });
+    if (!response.ok) throw new Error('Could not load company content');
+    const page: CompanyContentRow<unknown>[] = await response.json();
+    rows.push(...page);
+    if (page.length < pageSize) return rows;
+  }
 }
 
 export async function readAdminCompanyContent() {

@@ -5,7 +5,7 @@ export function PropertyCatalogStats({ properties, language }: { properties: Pro
   const valuation = properties.reduce((sum, property) => sum + property.price.sar, 0);
   const cards = [
     { label: ar ? 'إجمالي العقارات' : 'Total properties', value: properties.length },
-    { label: ar ? 'إجمالي الأسعار المعروضة' : 'Total advertised prices', value: valuation.toLocaleString(ar ? 'ar-SA' : 'en-US') + (ar ? ' ر.س' : ' SAR') },
+    { label: ar ? 'إجمالي الأسعار المعروضة' : 'Total advertised prices', value: valuation.toLocaleString(ar ? 'ar-SA-u-nu-latn' : 'en-US') + (ar ? ' ر.س' : ' SAR') },
     { label: ar ? 'للبيع' : 'For sale', value: properties.filter((property) => property.status === 'for-sale').length },
     { label: ar ? 'للإيجار' : 'For rent', value: properties.filter((property) => property.status === 'for-rent').length },
     { label: ar ? 'عقارات مميزة' : 'Featured properties', value: properties.filter((property) => property.featured).length },

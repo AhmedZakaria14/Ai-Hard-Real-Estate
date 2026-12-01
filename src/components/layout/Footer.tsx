@@ -138,6 +138,11 @@ export function Footer({ onNavigate, language }: FooterProps) {
                 <br />{isAr ? <InterfaceText id="realestate.Footer.k6pw5k1" source="(رخصة فال)" /> : <InterfaceText id="realestate.Footer.k1fl355w" source="(FAL License)" />}
               </span>
             </p>
+            {brand.footerContent.crNumber && (
+              <p className="text-xs text-blue-50">
+                {isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{brand.footerContent.crNumber}</bdi>
+              </p>
+            )}
             <div className="space-y-2 pt-2">
               <p className="text-xs font-semibold text-slate-300">{isAr ? <InterfaceText id="realestate.Footer.k1y0ocvc" source="تابعنا على:" /> : <InterfaceText id="realestate.Footer.khxrxml" source="Follow us on:" />}</p>
               <div className="flex items-center gap-2.5">

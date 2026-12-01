@@ -482,7 +482,7 @@ export const DynamicPageSectionRenderer: React.FC<DynamicPageSectionRendererProp
                       className="bg-white rounded-2xl border border-slate-200/80 p-4 h-24 flex items-center justify-center shadow-2xs hover:shadow-md transition-all group"
                     >
                       <ManagedImg copyScope="realestate.DynamicPageSectionRenderer"
-                        src={partner.logoUrl || '/logo.svg'}
+                        src={partner.logoUrl || '/hard-official.png'}
                         alt={isAr ? partner.name.ar : partner.name.en}
                         className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
                       />

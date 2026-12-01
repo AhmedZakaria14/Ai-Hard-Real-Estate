@@ -27,6 +27,7 @@ export interface PropertySpecification {
 }
 
 export interface Property {
+  exportReference?: string;
   id: string;
   slug: string;
   title: {
@@ -109,6 +110,7 @@ export interface ProjectDeliveryAudit {
 }
 
 export interface Project {
+  exportReference?: string;
   id: string;
   slug?: string;
   title: { en: string; ar: string };

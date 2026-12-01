@@ -65,9 +65,9 @@ export const DEFAULT_PORTAL_SETTINGS: PublicBrandingSettings = {
   publicationStatus: 'published',
   updatedAt: '1970-01-01T00:00:00.000Z',
 
-  logoUrlLight: '/logo.svg',
-  logoUrlDark: '/logo.svg',
-  faviconUrl: '/favicon.ico',
+  logoUrlLight: '/hard-official.png',
+  logoUrlDark: '/hard-official.png',
+  faviconUrl: '/hard-official.png',
   siteName: {
     ar: 'مجموعة هارد',
     en: 'HARD Group',
@@ -291,20 +291,26 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
   /**
    * Evaluates precedence: Sector Overrides merge over Shared Group (portal) settings.
    */
+  const normalizeBrandAssets = (settings: PublicBrandingSettings): PublicBrandingSettings => ({
+    ...settings,
+    logoUrlLight: settings.logoUrlLight === '/logo.svg' ? '/hard-official.png' : settings.logoUrlLight,
+    logoUrlDark: settings.logoUrlDark === '/logo.svg' ? '/hard-official.png' : settings.logoUrlDark,
+  });
+
   const getEffectiveSettings = useCallback(
     (sector: SectorId = 'portal'): PublicBrandingSettings => {
       const portalSettings = publishedSettings.portal || DEFAULT_PORTAL_SETTINGS;
       if (sector === 'portal') {
-        return portalSettings;
+        return normalizeBrandAssets(portalSettings);
       }
 
       const sectorSettings = publishedSettings[sector];
       if (!sectorSettings) {
-        return { ...portalSettings, sector };
+        return normalizeBrandAssets({ ...portalSettings, sector });
       }
 
       // Merge sector settings over shared portal settings
-      return {
+      return normalizeBrandAssets({
         ...portalSettings,
         ...sectorSettings,
         sector,
@@ -326,7 +332,7 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
           ...portalSettings.footerContent,
           ...(sectorSettings.footerContent || {}),
         },
-      };
+      });
     },
     [publishedSettings]
   );

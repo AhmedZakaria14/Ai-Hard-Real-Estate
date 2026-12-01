@@ -52,7 +52,7 @@ export function PropertyCard({
 }: PropertyCardProps) {
   const { propertyPlaceholderImage } = usePageMedia();
   const { translations } = useTextOverride();
-  const numberLocale = language === 'ar' ? 'ar-SA' : 'en-US';
+  const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
   const t = translations[language];
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
   const [copied, setCopied] = useState(false);

@@ -1,6 +1,6 @@
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { Inbox, CalendarDays, RefreshCw, Archive, ArchiveRestore, Paperclip } from 'lucide-react';
-import { downloadCsv } from '../../lib/csv';
+import { downloadCsv, formatExportTimestamp } from '../../lib/csv';
 import SupabaseDataExport from '../catalog/SupabaseDataExport';
 import SupabaseOperations from './SupabaseOperations';
 import { CMSCalculatorConfig } from '../calculators/CMSCalculatorConfig';
@@ -131,9 +131,10 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         setError('لا توجد طلبات في هذا القسم للتصدير.');
         return;
       }
-      const headers = ['Tracking Code', 'Sector', 'Form', 'Received At', 'Status', 'Name', 'Email', 'Phone', 'Message'];
-      downloadCsv('HARD_Requests_' + new Date().toISOString().slice(0, 10) + '.csv', [headers,
-        ...entries.map((row) => [row.tracking_code, row.sector, row.form_type, row.received_at, row.status,
+      const headers = ['Tracking Code', 'Sector', 'Form', 'Received At (Asia/Riyadh)', 'Status', 'Name', 'Email', 'Phone', 'Message'];
+      const filename = isAppointments ? 'HARD_Appointments_' : 'HARD_Requests_';
+      downloadCsv(filename + new Date().toISOString().slice(0, 10) + '.csv', [headers,
+        ...entries.map((row) => [row.tracking_code, row.sector, row.form_type, formatExportTimestamp(row.received_at), row.status,
           row.payload.name ?? '', row.payload.email ?? '', row.payload.phone ?? '', row.payload.message ?? ''])]);
     } catch {
       setError('تعذّر تصدير الطلبات. حاول مرة أخرى.');
@@ -227,6 +228,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         <div className="mt-2 space-y-2 leading-6 text-slate-700">
           <p>كل النماذج العامة تُحفظ في <code>hard_form_submissions</code> وتظهر هنا برقم المتابعة نفسه الذي يراه العميل، مثل LST وINQ وCST وHVAC.</p>
           <p>استخدم رقم المتابعة لمطابقة الطلب، ثم غيّر حالته إلى «تم التواصل» أو «مغلق». المرفقات الخاصة تظهر داخل بطاقة الطلب ويمكن تنزيلها للمسؤول المصرح له.</p>
+          <p>تُحفظ الرسالة في لوحة التحكم. إرسال نسخة إلى البريد الإلكتروني المسجّل غير مفعّل حاليًا.</p>
           <p>طلبات حجز المعاينة ذات الموعد تظهر كذلك في تبويب «المواعيد والمعاينات»، والطلبات القديمة يمكن نقلها إلى الأرشيف أو استعادتها.</p>
         </div>
       </details>}
@@ -240,13 +242,13 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         </ol>
       </details>}
       <button type="button" disabled={busy || exporting} onClick={() => void exportRequests()} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40">
-        {exporting ? 'جارٍ إعداد ملف الطلبات…' : 'تصدير الطلبات CSV'}
+        {exporting ? 'جارٍ إعداد الملف…' : isAppointments ? 'تصدير المواعيد CSV' : 'تصدير الطلبات CSV'}
       </button>
       {busy ? <p role="status">جارٍ تحميل الطلبات…</p> : !error && rows.length === 0 && <p className="rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center text-sm text-slate-500">لا توجد طلبات في هذه الصفحة.</p>}
       {rows.map((row) => <article key={row.id} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <h2 className="text-base font-extrabold text-slate-900">{String(row.payload.name || row.tracking_code)}</h2>
         <p><bdi>{row.tracking_code} · {row.sector} · {row.form_type}</bdi></p>
-        <p><bdi>{new Date(row.received_at).toLocaleString('ar-SA')} · {String(row.payload.email || '')} · {String(row.payload.phone || '')}</bdi></p>
+        <p><bdi>{new Date(row.received_at).toLocaleString('ar-SA-u-nu-latn')} · {String(row.payload.email || '')} · {String(row.payload.phone || '')}</bdi></p>
         {typeof row.payload.message === 'string' && <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">{row.payload.message}</p>}
         {attachmentsFor(row.payload).map((attachment) => (
           <button key={attachment.id} type="button" className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-40"
@@ -261,7 +263,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
           onClick={() => void archiveRequest(row.id, !isArchive)}>{isArchive ? <ArchiveRestore className="h-3.5 w-3.5" /> : <Archive className="h-3.5 w-3.5" />}{isArchive ? 'استعادة إلى الطلبات' : 'نقل إلى الأرشيف'}</button>
         {row.status_history.length > 0 && <details>
           <summary>سجل تغييرات الحالة</summary>
-          <ul>{row.status_history.map((change, index) => <li key={index}>{new Date(change.at).toLocaleString('ar-SA')} · {statusLabels[change.from]} ← {statusLabels[change.to]}</li>)}</ul>
+          <ul>{row.status_history.map((change, index) => <li key={index}>{new Date(change.at).toLocaleString('ar-SA-u-nu-latn')} · {statusLabels[change.from]} ← {statusLabels[change.to]}</li>)}</ul>
         </details>}
       </article>)}
       <nav aria-label="صفحات الطلبات" className="flex gap-3">

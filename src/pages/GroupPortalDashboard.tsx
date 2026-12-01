@@ -4,6 +4,7 @@ import { ManagedImg, ManagedButton, ManagedA } from '../components/ui/ManagedEle
 import { defaultGroupPortal, groupPortalSection } from '../lib/groupPortalContent';
 import { subscribeSectorSection } from '../lib/db/hardSectorSections';
 import { usePublishedBrandEmblem } from '../components/ui/BrandLogo';
+import { useSiteSettings } from '../context/SiteSettingsContext';
 import React, { useState } from 'react';
 import {
   Building2,
@@ -37,6 +38,11 @@ export function GroupPortalDashboard({
   const [portal, setPortal] = useState(defaultGroupPortal);
   React.useEffect(() => subscribeSectorSection(groupPortalSection, defaultGroupPortal, setPortal), []);
   const content = { ...defaultGroupPortal, ...portal };
+  const { getEffectiveSettings } = useSiteSettings();
+  const brand = getEffectiveSettings('portal');
+  const hasPublishedBrand = Date.parse(brand.updatedAt) > 0;
+  const portalName = hasPublishedBrand ? brand.siteName[language] : language === 'ar' ? content.titleAr : content.titleEn;
+  const portalSubtitle = hasPublishedBrand ? brand.tagline[language] : language === 'ar' ? content.subtitleAr : content.subtitleEn;
   const emblem = usePublishedBrandEmblem('portal', 'light');
   const isAr = language === 'ar';
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
@@ -91,17 +97,17 @@ export function GroupPortalDashboard({
           <div className="flex items-center gap-3">
             <div className="relative h-12 sm:h-14 w-auto flex items-center justify-center">
               <ManagedImg copyScope="portal.GroupPortalDashboard"
-                src={emblem} onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/logo.svg')) currentTarget.src = '/logo.svg'; }}
-                alt="HARD Group"
+                src={emblem} onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/hard-official.png')) currentTarget.src = '/hard-official.png'; }}
+                alt={portalName}
                 className="h-10 sm:h-12 w-auto object-contain drop-shadow-xs"
               />
             </div>
             <div className="flex flex-col justify-center text-start">
               <span className="font-display-serif font-black text-lg sm:text-xl text-sky-600 tracking-tight leading-tight">
-                <LocalizedValue value={isAr ? content.titleAr : content.titleEn} />
+                <LocalizedValue value={portalName} />
               </span>
               <span className="text-xs sm:text-sm font-semibold text-slate-700 leading-tight">
-                <LocalizedValue value={isAr ? content.subtitleAr : content.subtitleEn} />
+                <LocalizedValue value={portalSubtitle} />
               </span>
             </div>
           </div>

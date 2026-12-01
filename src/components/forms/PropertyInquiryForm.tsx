@@ -120,7 +120,7 @@ export function PropertyInquiryForm({
         },
       });
 
-      const now = new Date().toLocaleTimeString(isAr ? 'ar-SA' : 'en-US', {
+      const now = new Date().toLocaleTimeString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
         hour: '2-digit',
         minute: '2-digit',
       });

@@ -61,7 +61,7 @@ export function SearchableSelect({ children, value, defaultValue, onChange, clas
       aria-haspopup="listbox" aria-required={required} aria-invalid={invalid || undefined} aria-label={props['aria-label']}
       className={(className ?? 'w-full rounded-xl border border-slate-200 bg-white p-3 text-sm') + ' min-w-0 flex items-center justify-between gap-2 text-start text-base sm:text-sm disabled:opacity-50'}
       onClick={() => setOpen(!open)} onKeyDown={(event) => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setOpen(true); } }}>
-      <span className="min-w-0 flex-1 truncate">{typeof current?.label === 'string' ? displayDigits(current.label, publicLanguage) : current?.label ?? (ar ? 'اختر خيارًا' : 'Choose an option')}</span>
+      <span className="min-w-0 flex-1 truncate">{typeof current?.label === 'string' ? displayDigits(current.label) : current?.label ?? (ar ? 'اختر خيارًا' : 'Choose an option')}</span>
       <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
     </button>
     {invalid && <p role="alert" className="mt-1 text-xs text-red-600">{ar ? 'يرجى اختيار قيمة لهذا الحقل.' : 'Please select an option.'}</p>}
@@ -83,7 +83,7 @@ export function SearchableSelect({ children, value, defaultValue, onChange, clas
         {filtered.map((option, index) => <li key={option.value + index} role="option" aria-selected={selected === option.value} aria-disabled={option.disabled}>
           <button type="button" disabled={option.disabled} onMouseEnter={() => setActive(index)} onClick={() => choose(option)}
             className={'flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm disabled:opacity-40 ' + (index === active ? 'bg-blue-50 text-blue-800' : 'hover:bg-slate-50')}>
-            {typeof option.label === 'string' ? displayDigits(option.label, publicLanguage) : option.label}{selected === option.value && <Check className="size-4 shrink-0" />}
+            {typeof option.label === 'string' ? displayDigits(option.label) : option.label}{selected === option.value && <Check className="size-4 shrink-0" />}
           </button>
         </li>)}
         {!filtered.length && <li className="px-3 py-4 text-sm text-slate-500">{ar ? 'لا توجد نتائج' : 'No results'}</li>}

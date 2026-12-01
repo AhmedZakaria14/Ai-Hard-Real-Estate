@@ -244,7 +244,7 @@ export const RevisionHistoryModal: React.FC<RevisionHistoryModalProps> = ({
                         )}
                       </div>
                       <span className="text-[11px] text-slate-400 font-mono">
-                        {new Date(rev.changedAt).toLocaleDateString(isAr ? 'ar-SA' : 'en-US', {
+                        {new Date(rev.changedAt).toLocaleDateString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
                           month: 'short',
                           day: 'numeric',
                           hour: '2-digit',

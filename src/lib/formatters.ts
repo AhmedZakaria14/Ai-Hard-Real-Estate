@@ -19,7 +19,7 @@ export function formatCurrency(
   }
 
   const isAr = language === 'ar';
-  const formattedNum = Number(amount).toLocaleString(isAr ? 'ar-SA' : 'en-US', {
+  const formattedNum = Number(amount).toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
     maximumFractionDigits: 0,
   });
 
@@ -37,14 +37,14 @@ export function formatCompactCurrency(
   const isAr = language === 'ar';
 
   if (amount >= 1_000_000) {
-    const millionVal = (amount / 1_000_000).toLocaleString(isAr ? 'ar-SA' : 'en-US', {
+    const millionVal = (amount / 1_000_000).toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
       maximumFractionDigits: 1,
     });
     return isAr ? `${millionVal} مليون ر.س` : `${millionVal}M SAR`;
   }
 
   if (amount >= 1_000) {
-    const thousandVal = (amount / 1_000).toLocaleString(isAr ? 'ar-SA' : 'en-US', {
+    const thousandVal = (amount / 1_000).toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
       maximumFractionDigits: 0,
     });
     return isAr ? `${thousandVal} ألف ر.س` : `${thousandVal}K SAR`;
@@ -64,7 +64,7 @@ export function formatArea(
 ): string {
   const isAr = language === 'ar';
   const safeArea = Math.max(0, Math.round(areaM2 || 0));
-  const formattedM2 = safeArea.toLocaleString(isAr ? 'ar-SA' : 'en-US');
+  const formattedM2 = safeArea.toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US');
   const unitM2 = isAr ? 'م²' : 'm²';
 
   if (!options?.showSecondarySqFt) {
@@ -72,7 +72,7 @@ export function formatArea(
   }
 
   const sqFt = Math.round(safeArea * 10.7639);
-  const formattedSqFt = sqFt.toLocaleString(isAr ? 'ar-SA' : 'en-US');
+  const formattedSqFt = sqFt.toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US');
   const unitSqFt = isAr ? 'قدم²' : 'sq ft';
 
   return `${formattedM2} ${unitM2} (${formattedSqFt} ${unitSqFt})`;
@@ -80,7 +80,7 @@ export function formatArea(
 
 export function formatBUA(areaM2: number, language: Language = 'en'): string {
   const isAr = language === 'ar';
-  const formattedNum = Number(areaM2 || 0).toLocaleString(isAr ? 'ar-SA' : 'en-US');
+  const formattedNum = Number(areaM2 || 0).toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US');
   return isAr ? `${formattedNum} م² مسطح بناء` : `${formattedNum} m² BUA`;
 }
 
@@ -92,7 +92,7 @@ export function formatPricePerSqM(
   if (!areaM2 || areaM2 <= 0) return '';
   const pricePerSqM = Math.round(priceSar / areaM2);
   const isAr = language === 'ar';
-  const formattedNum = pricePerSqM.toLocaleString(isAr ? 'ar-SA' : 'en-US');
+  const formattedNum = pricePerSqM.toLocaleString(isAr ? 'ar-SA-u-nu-latn' : 'en-US');
   return isAr ? `${formattedNum} ر.س / م²` : `${formattedNum} SAR / m²`;
 }
 
@@ -132,8 +132,8 @@ export function formatBedroomsCount(count: number, language: Language = 'en'): s
   if (isAr) {
     if (count === 1) return 'غرفة نوم واحدة';
     if (count === 2) return 'غرفتان نوم';
-    if (count >= 3 && count <= 10) return `${count.toLocaleString('ar-SA')} غرف نوم`;
-    return `${count.toLocaleString('ar-SA')} غرفة نوم`;
+    if (count >= 3 && count <= 10) return `${count.toLocaleString('ar-SA-u-nu-latn')} غرف نوم`;
+    return `${count.toLocaleString('ar-SA-u-nu-latn')} غرفة نوم`;
   }
 
   return `${count} ${count === 1 ? 'Bed' : 'Beds'}`;
@@ -146,8 +146,8 @@ export function formatBathroomsCount(count: number, language: Language = 'en'): 
   if (isAr) {
     if (count === 1) return 'دورة مياه واحدة';
     if (count === 2) return 'دورتان مياه';
-    if (count >= 3 && count <= 10) return `${count.toLocaleString('ar-SA')} دورات مياه`;
-    return `${count.toLocaleString('ar-SA')} دورة مياه`;
+    if (count >= 3 && count <= 10) return `${count.toLocaleString('ar-SA-u-nu-latn')} دورات مياه`;
+    return `${count.toLocaleString('ar-SA-u-nu-latn')} دورة مياه`;
   }
 
   return `${count} ${count === 1 ? 'Bath' : 'Baths'}`;
@@ -158,8 +158,8 @@ export function formatYearsCount(years: number, language: Language = 'en'): stri
   if (isAr) {
     if (years === 1) return 'سنة واحدة';
     if (years === 2) return 'سنتان';
-    if (years >= 3 && years <= 10) return `${years.toLocaleString('ar-SA')} سنوات`;
-    return `${years.toLocaleString('ar-SA')} سنة`;
+    if (years >= 3 && years <= 10) return `${years.toLocaleString('ar-SA-u-nu-latn')} سنوات`;
+    return `${years.toLocaleString('ar-SA-u-nu-latn')} سنة`;
   }
   return `${years} ${years === 1 ? 'Yr' : 'Yrs'}`;
 }
@@ -169,8 +169,8 @@ export function formatHoursCount(hours: number, language: Language = 'en'): stri
   if (isAr) {
     if (hours === 1) return 'ساعة واحدة يومياً';
     if (hours === 2) return 'ساعتان يومياً';
-    if (hours >= 3 && hours <= 10) return `${hours.toLocaleString('ar-SA')} ساعات يومياً`;
-    return `${hours.toLocaleString('ar-SA')} ساعة يومياً`;
+    if (hours >= 3 && hours <= 10) return `${hours.toLocaleString('ar-SA-u-nu-latn')} ساعات يومياً`;
+    return `${hours.toLocaleString('ar-SA-u-nu-latn')} ساعة يومياً`;
   }
   return `${hours} hrs/day`;
 }
@@ -188,7 +188,7 @@ export function formatLocaleDate(
   if (isNaN(dateObj.getTime())) return String(dateInput);
 
   const isAr = language === 'ar';
-  return dateObj.toLocaleDateString(isAr ? 'ar-SA' : 'en-US', {
+  return dateObj.toLocaleDateString(isAr ? 'ar-SA-u-nu-latn' : 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
