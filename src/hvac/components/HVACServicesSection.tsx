@@ -19,7 +19,7 @@ export function HVACServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-black tracking-tight">
             <LocalizedValue value={pick(T.services.title, language)} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -54,7 +54,7 @@ export function HVACServicesSection() {
                 {/* Title and description */}
                 <div className="p-6 flex-1 flex flex-col text-start justify-between space-y-4">
                   <div className="space-y-2.5">
-                    <h3 className="text-lg font-semibold text-slate-900 group-hover:text-[#0EA5E9] transition-colors leading-snug">
+                    <h3 className="text-lg font-semibold text-black group-hover:text-[#0EA5E9] transition-colors leading-snug">
                       <LocalizedValue value={serviceTitle} />
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

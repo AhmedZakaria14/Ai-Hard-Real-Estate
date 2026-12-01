@@ -37,7 +37,7 @@ export function MarketingPage({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Header */}
       <div className="space-y-3 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display-serif tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight">
           <LocalizedValue value={t.marketing.pageTitle} />
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -58,7 +58,7 @@ export function MarketingPage({
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 font-display-serif">
+                <h3 className="text-lg font-bold text-black font-display-serif">
                   <LocalizedValue value={service.title} />
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

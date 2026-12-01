@@ -24,7 +24,7 @@ export function HVACTestimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-black tracking-tight">
             <LocalizedValue value={pick(T.reviews.title, language)} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -62,7 +62,7 @@ export function HVACTestimonials() {
               {/* Client Info & Service */}
               <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs">
                 <div>
-                  <h4 className="font-semibold text-slate-900 text-sm">
+                  <h4 className="font-semibold text-black text-sm">
                     <LocalizedValue value={isAr ? rev.nameAr : rev.nameEn} />
                   </h4>
                   <p className="text-slate-500 flex items-center gap-1 mt-0.5">

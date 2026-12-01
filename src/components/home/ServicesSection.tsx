@@ -50,7 +50,7 @@ export function ServicesSection({
     <section id="services-section" className="space-y-16 sm:space-y-24">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4 px-4">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 font-display-serif tracking-tight leading-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black font-display-serif tracking-tight leading-tight">
           <LocalizedValue value={t.home.servicesSectionTitle} />
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -67,14 +67,12 @@ export function ServicesSection({
           return (
             <div
               key={service.id}
-              className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
-                isEven ? 'lg:flex-row-reverse' : ''
-              }`}
+              className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:gap-12"
             >
               {/* Image Column */}
               <div
-                className={`lg:col-span-6 relative ${
-                  isEven ? 'lg:order-2' : 'lg:order-1'
+                className={`relative ${
+                  isEven ? 'sm:order-2' : 'sm:order-1'
                 }`}
               >
                 <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-16/11 bg-[#034DA2] group">
@@ -106,12 +104,12 @@ export function ServicesSection({
 
               {/* Content Column */}
               <div
-                className={`lg:col-span-6 space-y-6 ${
-                  isEven ? 'lg:order-1' : 'lg:order-2'
+                className={`min-w-0 space-y-6 ${
+                  isEven ? 'sm:order-1' : 'sm:order-2'
                 }`}
               >
                 <div className="space-y-3">
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-display-serif leading-tight">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-black font-display-serif leading-tight">
                     <LocalizedValue value={service.title[language]} />
                   </h3>
                   <p className="text-xs sm:text-sm font-semibold text-slate-700">
@@ -133,7 +131,7 @@ export function ServicesSection({
                         <CheckCircle2 className="w-4 h-4 text-blue-600" />
                       </div>
                       <div className="space-y-0.5">
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                        <h4 className="text-xs sm:text-sm font-bold text-black">
                           <LocalizedValue value={feat.title[language]} />
                         </h4>
                         <p className="text-xs text-slate-500 leading-relaxed">
@@ -160,7 +158,7 @@ export function ServicesSection({
                     <a
                       href={getPageHref(service.actionType as PageId)}
                       onClick={(e) => handleSemanticClick(e, () => handleAction(service.actionType))}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold shadow-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                     >
                       <span><LocalizedValue value={service.actionText[language]} /></span>
                       <ArrowIcon className="w-4 h-4" />

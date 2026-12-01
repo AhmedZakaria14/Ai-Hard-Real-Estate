@@ -179,7 +179,7 @@ function QuoteModalContent() {
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold font-display-serif text-[#0f243e]">
+              <h2 className="text-lg font-bold font-display-serif text-black">
                 <LocalizedValue value={t.quoteModal.title} />
               </h2>
               <p className="text-xs text-slate-500"><LocalizedValue value={t.quoteModal.subtitle} /></p>
@@ -206,7 +206,7 @@ function QuoteModalContent() {
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-xl font-bold font-display-serif text-[#0f243e]">
+                <h3 className="text-xl font-bold font-display-serif text-black">
                   <LocalizedValue value={t.quoteModal.successTitle} />
                 </h3>
                 <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -427,7 +427,7 @@ function QuoteModalContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-6 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] disabled:opacity-50 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-sky-500/20 cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md disabled:opacity-50 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-sky-500/20 cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span><LocalizedValue value={isSubmitting ? t.quoteModal.submitting : t.quoteModal.submitBtn} /></span>

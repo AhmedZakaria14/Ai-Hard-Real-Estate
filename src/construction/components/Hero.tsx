@@ -56,16 +56,16 @@ export function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Main Hero 2-Column Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12 items-start">
           {/* Main Display Headline & CTAs (7 cols) */}
-          <div className="lg:col-span-7 space-y-6 text-start">
+          <div className="md:col-span-7 space-y-6 text-start">
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e8f4fc] border border-[#cbe4f7] text-[#009ee2] text-xs font-bold shadow-2xs">
               <span><LocalizedValue value={badgeText} /></span>
             </div>
 
             {/* Main Display Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black font-display-serif text-[#0f243e] tracking-tight leading-[1.32]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black font-display-serif text-black tracking-tight leading-[1.32]">
               <LocalizedValue value={headlineText} />
             </h1>
 
@@ -80,7 +80,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => handleScrollTo('#projects')}
-                className="px-6 py-3.5 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-md shadow-[#009ee2]/25 hover:scale-[1.02] cursor-pointer"
+                className="px-6 py-3.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-md hover:scale-[1.02] cursor-pointer"
               >
                 <span><LocalizedValue value={ctaPrimaryText} /></span>
                 <ArrowIcon className="w-4 h-4" />
@@ -110,22 +110,19 @@ export function Hero() {
             {/* Trust Guarantees Row */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3 text-xs font-semibold text-[#009ee2]">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#009ee2]" />
-                <span className="text-slate-700">{isAr ? <InterfaceText id="construction.Hero.k10iu1e0" source="ضمان شامل حتى 10 سنوات" /> : <InterfaceText id="construction.Hero.kauzbtw" source="Up to 10-Year Warranty" />}</span>
+                <span className="text-black">{isAr ? <InterfaceText id="construction.Hero.k10iu1e0" source="ضمان شامل حتى 10 سنوات" /> : <InterfaceText id="construction.Hero.kauzbtw" source="Up to 10-Year Warranty" />}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#009ee2]" />
-                <span className="text-slate-700">{isAr ? <InterfaceText id="construction.Hero.ks86jpd" source="الالتزام صارم بالجداول الزمنية" /> : <InterfaceText id="construction.Hero.kebgn0w" source="Strict Schedule Compliance" />}</span>
+                <span className="text-black">{isAr ? <InterfaceText id="construction.Hero.ks86jpd" source="الالتزام صارم بالجداول الزمنية" /> : <InterfaceText id="construction.Hero.kebgn0w" source="Strict Schedule Compliance" />}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#009ee2]" />
-                <span className="text-slate-700">{isAr ? <InterfaceText id="construction.Hero.ku4555x" source="مهندسون مقيمون معتمدون" /> : <InterfaceText id="construction.Hero.k4gloy0" source="Certified Resident Engineers" />}</span>
+                <span className="text-black">{isAr ? <InterfaceText id="construction.Hero.ku4555x" source="مهندسون مقيمون معتمدون" /> : <InterfaceText id="construction.Hero.k4gloy0" source="Certified Resident Engineers" />}</span>
               </div>
             </div>
           </div>
 
           {/* Featured Skyscraper Showcase Card (5 cols) */}
-          <div className="lg:col-span-5">
+          <div className="md:col-span-5">
             <div className="bg-white rounded-3xl p-3.5 sm:p-4 shadow-xl border border-sky-100 space-y-3">
               {/* Image with Tag */}
               <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-[#034DA2] shadow-inner group">

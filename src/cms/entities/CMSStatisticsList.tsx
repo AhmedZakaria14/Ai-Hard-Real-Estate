@@ -1,3 +1,4 @@
+import { sectorOptions } from './sectorOptions';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import React, { useState } from 'react';
 import { BusinessStatistic, SectorScope } from '../../types/businessEntities';
@@ -92,10 +93,9 @@ export const CMSStatisticsList: React.FC<CMSStatisticsListProps> = ({
             className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-white font-semibold focus:ring-2 focus:ring-blue-500"
           >
             <option value="all_filter">{isAr ? 'جميع القطاعات' : 'All Sectors'}</option>
-            <option value="realestate">{isAr ? 'قطاع العقارات' : 'Real Estate'}</option>
-            <option value="construction">{isAr ? 'قطاع المقاولات' : 'Construction'}</option>
-            <option value="hvac">{isAr ? 'قطاع التكييف' : 'HVAC'}</option>
-            <option value="group">{isAr ? 'إدارة المجموعة' : 'Group Holding'}</option>
+            {sectorOptions.filter(({ value }) => value !== 'all').map(({ value, ar, en }) => (
+              <option key={value} value={value}>{isAr ? ar : en}</option>
+            ))}
           </SearchableSelect>
         </div>
       </div>

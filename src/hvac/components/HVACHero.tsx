@@ -90,7 +90,7 @@ export function HVACHero() {
           <div className="lg:col-span-5">
             <div className="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-6 sm:p-7 shadow-xl space-y-5 text-start">
               <div className="space-y-1">
-                <h2 className="text-xl font-semibold text-slate-900 leading-tight">
+                <h2 className="text-xl font-semibold text-black leading-tight">
                   <LocalizedValue value={pick(T.quoteForm.title, language)} />
                 </h2>
                 <p className="text-xs text-slate-600 font-medium">
@@ -171,7 +171,7 @@ export function HVACHero() {
                 <button
                   type="submit"
                   disabled={!cityId}
-                  className="w-full py-3 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer group"
+                  className="w-full py-3 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer group"
                 >
                   <span><LocalizedValue value={pick(T.quoteForm.btnInstantQuote, language)} /></span>
                   <ArrowIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

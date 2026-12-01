@@ -28,7 +28,7 @@ export function HVACWhyChooseUs() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-black tracking-tight">
             <LocalizedValue value={pick(T.whyUs.title, language)} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -51,7 +51,7 @@ export function HVACWhyChooseUs() {
                   <Icon className="w-6 h-6" />
                 </div>
 
-                <h3 className="text-lg font-semibold text-slate-900">
+                <h3 className="text-lg font-semibold text-black">
                   <LocalizedValue value={pick(badge.title, language)} />
                 </h3>
 

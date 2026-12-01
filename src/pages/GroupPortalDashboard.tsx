@@ -126,7 +126,7 @@ export function GroupPortalDashboard({
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
         {/* Intro Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <h1 className="text-2xl sm:text-4xl font-bold font-display-serif text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-bold font-display-serif text-black tracking-tight">
             <LocalizedValue value={isAr ? content.titleAr : content.titleEn} />
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">

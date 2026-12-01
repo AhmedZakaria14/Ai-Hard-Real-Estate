@@ -125,7 +125,7 @@ export function NotFoundPage({
 
           {/* Main Title & Concise Explanation */}
           <div className="space-y-3">
-            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 font-display-serif tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-black font-display-serif tracking-tight">
               {isAr ? <InterfaceText id="realestate.NotFoundPage.kmvc9rr" source="عذراً، الرابط المطلوب غير موجود" /> : <InterfaceText id="realestate.NotFoundPage.kivp4qu" source="The Requested Link Is Unavailable" />}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
@@ -183,7 +183,7 @@ export function NotFoundPage({
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
               <button
                 type="submit"
-                className="absolute right-1.5 top-1.5 bottom-1.5 px-3 rounded-lg bg-[#009ee2] hover:bg-[#008bc7] text-white font-semibold text-xs transition-colors cursor-pointer"
+                className="absolute right-1.5 top-1.5 bottom-1.5 px-3 rounded-lg bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-xs transition-colors cursor-pointer"
               >
                 {isAr ? <InterfaceText id="realestate.NotFoundPage.k12smhhb" source="بحث" /> : <InterfaceText id="realestate.NotFoundPage.k1j0itop" source="Search" />}
               </button>
@@ -194,7 +194,7 @@ export function NotFoundPage({
         {/* HARD Group Sector Cards Grid */}
         <div className="space-y-4 pt-4 border-t border-slate-200">
           <div className="text-center space-y-1">
-            <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider font-display-serif">
+            <h2 className="text-sm font-extrabold text-black uppercase tracking-wider font-display-serif">
               {isAr ? <InterfaceText id="realestate.NotFoundPage.k1joz6x4" source="قطاعات مجموعة هارد المتاحة" /> : <InterfaceText id="realestate.NotFoundPage.k1l1io6k" source="HARD Group Active Sectors" />}
             </h2>
             <p className="text-xs text-slate-500">
@@ -216,7 +216,7 @@ export function NotFoundPage({
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#009ee2] transition-colors flex items-center justify-between">
+                  <h3 className="font-bold text-black text-sm group-hover:text-[#009ee2] transition-colors flex items-center justify-between">
                     <span>{isAr ? <InterfaceText id="realestate.NotFoundPage.k1xmtl77" source="هارد للعقارات" /> : <InterfaceText id="realestate.NotFoundPage.kgqvfj4" source="HARD Real Estate" />}</span>
                     <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#009ee2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </h3>
@@ -245,7 +245,7 @@ export function NotFoundPage({
                   <HardHat className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-amber-600 transition-colors flex items-center justify-between">
+                  <h3 className="font-bold text-black text-sm group-hover:text-amber-600 transition-colors flex items-center justify-between">
                     <span>{isAr ? <InterfaceText id="realestate.NotFoundPage.k16hyg3z" source="هارد للمقاولات العامة" /> : <InterfaceText id="realestate.NotFoundPage.k8c67ka" source="HARD Contracting" />}</span>
                     <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </h3>
@@ -274,7 +274,7 @@ export function NotFoundPage({
                   <ThermometerSnowflake className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-cyan-600 transition-colors flex items-center justify-between">
+                  <h3 className="font-bold text-black text-sm group-hover:text-cyan-600 transition-colors flex items-center justify-between">
                     <span>{isAr ? <InterfaceText id="realestate.NotFoundPage.k1vmed6r" source="هارد للتكييف والصيانة" /> : <InterfaceText id="realestate.NotFoundPage.k16l3rll" source="HARD HVAC Maintenance" />}</span>
                     <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-cyan-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </h3>

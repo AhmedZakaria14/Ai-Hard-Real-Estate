@@ -134,7 +134,7 @@ export function ContactPage({ onNavigate, language }: ContactPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Header */}
       <div className="space-y-3 max-w-3xl">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display-serif tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight">
           <LocalizedValue value={t.contact.pageTitle} />
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -145,7 +145,7 @@ export function ContactPage({ onNavigate, language }: ContactPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Form: Direct Message & Lead Capture (7 cols) */}
         <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
-          <h2 className="text-xl font-bold text-slate-900 font-display-serif">
+          <h2 className="text-xl font-bold text-black font-display-serif">
             <LocalizedValue value={t.contact.formTitle} />
           </h2>
 
@@ -154,7 +154,7 @@ export function ContactPage({ onNavigate, language }: ContactPageProps) {
               <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto ring-8 ring-emerald-50/50">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 font-display-serif">
+              <h3 className="text-xl font-bold text-black font-display-serif">
                 {language === 'en' ? <InterfaceText id="realestate.ContactPage.k1bc5as3" source="Message Sent Successfully" /> : <InterfaceText id="realestate.ContactPage.k1nvqm1y" source="تم إرسال رسالتك بنجاح" />}
               </h3>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">

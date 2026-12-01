@@ -107,7 +107,7 @@ export function PropertyDetailPage({
             <span className="text-xs text-slate-400"><InterfaceText id="realestate.PropertyDetailPage.k1f5vh56" source="ID: " /><LocalizedValue value={property.id} /></span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-display-serif tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight leading-tight">
             <LocalizedValue value={getLocalizedText(property.title, language)} />
           </h1>
 
@@ -255,7 +255,7 @@ export function PropertyDetailPage({
 
           {/* Description / Overview */}
           <div className="space-y-4 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
-            <h2 className="text-xl font-bold text-slate-900 font-display-serif">
+            <h2 className="text-xl font-bold text-black font-display-serif">
               <LocalizedValue value={t.propertyDetails.overview} />
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -265,7 +265,7 @@ export function PropertyDetailPage({
 
           {hasMapPin && coordinates && (
             <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+              <h2 className="flex items-center gap-2 text-lg font-bold text-black">
                 <MapPin className="size-5 text-blue-600" aria-hidden="true" />
                 {language === 'ar' ? 'موقع العقار على الخريطة' : 'Property location'}
               </h2>
@@ -283,7 +283,7 @@ export function PropertyDetailPage({
 
           {/* Detailed Specifications Matrix */}
           <div className="space-y-4 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
-            <h2 className="text-xl font-bold text-slate-900 font-display-serif">
+            <h2 className="text-xl font-bold text-black font-display-serif">
               <LocalizedValue value={t.propertyDetails.specifications} />
             </h2>
             <dl dir={language === 'ar' ? 'rtl' : 'ltr'} className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
@@ -298,7 +298,7 @@ export function PropertyDetailPage({
 
           {/* Luxury Amenities */}
           <div className="space-y-4 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
-            <h2 className="text-xl font-bold text-slate-900 font-display-serif">
+            <h2 className="text-xl font-bold text-black font-display-serif">
               <LocalizedValue value={t.propertyDetails.amenities} />
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -319,7 +319,7 @@ export function PropertyDetailPage({
         <div className="lg:col-span-4 space-y-6">
           {/* Direct CTA Box */}
           <div className="sticky top-24 bg-white p-6 rounded-2xl border border-slate-200 shadow-md space-y-5">
-            <h3 className="text-lg font-bold text-slate-900 font-display-serif">
+            <h3 className="text-lg font-bold text-black font-display-serif">
               {language === 'en' ? <InterfaceText id="realestate.PropertyDetailPage.ktxu7tk" source="Inquire or Tour Property" /> : <InterfaceText id="realestate.PropertyDetailPage.k8x4e8b" source="طلب معاينة أو استفسار" />}
             </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
@@ -360,7 +360,7 @@ export function PropertyDetailPage({
 
       {/* Similar Properties Section */}
       <div className="pt-12 border-t border-slate-200 space-y-6">
-        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-display-serif">
+        <h3 className="text-xl sm:text-2xl font-bold text-black font-display-serif">
           <LocalizedValue value={t.propertyDetails.similarProperties} />
         </h3>
 
@@ -388,7 +388,7 @@ export function PropertyDetailPage({
               <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
                 <div>
                   <span className="text-[11px] text-blue-600 font-semibold"><LocalizedValue value={getLocalizedText(sim.location?.area || sim.location?.city, language)} /></span>
-                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                  <h4 className="text-sm font-bold text-black group-hover:text-blue-600 transition-colors line-clamp-1">
                     <LocalizedValue value={getLocalizedText(sim.title, language)} />
                   </h4>
                 </div>

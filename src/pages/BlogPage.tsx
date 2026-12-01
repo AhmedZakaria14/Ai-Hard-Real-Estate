@@ -4,11 +4,12 @@ import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg, ManagedA } from '../components/ui/ManagedElements';
 import { usePageMedia } from '../lib/pageMedia';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Link, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Link, Send } from 'lucide-react';
 import type { Language, BlogPost } from '../types';
 import { useTextOverride } from '../context/TextOverrideContext';
 import { blogCategories, blogCategoryKey, useCatalogBlogCategories } from '../lib/blogCategories';
 import { loadPublishedArticles } from '../lib/db/hardCatalog';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { Badge } from '../components/ui/Badge';
 import { SafeRichContent } from '../components/blog/SafeRichContent';
 import { getPageTitle, updateDocumentTitle } from '../lib/pageTitles';
@@ -61,6 +62,7 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
   const date = (post: BlogPost) => formatPublicationDate(post.date || post.publishedAt, language);
 
   const shareUrl = article ? new URL(href(article), window.location.origin).href : '';
+  const shareButton = "inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-600";
   const shareLabel = (post: BlogPost) => getLocalizedText(post.title, language) + ' ' + shareUrl;
 
   return <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
@@ -69,19 +71,25 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
     {status === 'error' && <p role="alert">{ar ? <InterfaceText id="realestate.BlogPage.kmhvl4m" source="تعذّر تحميل المقالات. أعد تحميل الصفحة للمحاولة مرة أخرى." /> : <InterfaceText id="realestate.BlogPage.ksvhxkd" source="Could not load articles. Reload the page to try again." />}</p>}
     {articleId ? article ? <article className="mx-auto max-w-4xl space-y-5">
       <Badge variant="primary"><LocalizedValue value={label(article)} /></Badge>
-      <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl"><LocalizedValue value={getLocalizedText(article.title, language)} /></h1>
+      <h1 className="text-3xl font-extrabold text-black sm:text-4xl"><LocalizedValue value={getLocalizedText(article.title, language)} /></h1>
       <p className="text-sm text-slate-600"><LocalizedValue value={date(article)} /></p>
       <ManagedImg copyScope="realestate.BlogPage" src={article.image || propertyPlaceholderImage} alt={getLocalizedText(article.title, language)} className="aspect-video w-full rounded-2xl object-cover" />
       <p className="text-lg text-black"><LocalizedValue value={getLocalizedText(article.excerpt, language)} /></p>
-      <div className="flex flex-wrap items-center gap-2" aria-label={ar ? 'مشاركة المقال' : 'Share article'}>
-        <a className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm font-semibold text-blue-700"
-          href={`https://wa.me/?text=${encodeURIComponent(shareLabel(article))}`} target="_blank" rel="noopener noreferrer">
-          <Share2 className="size-4" aria-hidden="true" /> {ar ? 'واتساب' : 'WhatsApp'}
+      <div role="group" className="flex flex-wrap items-center gap-2" aria-label={ar ? 'مشاركة المقال' : 'Share article'}>
+        <a className={shareButton} href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer">
+          {ar ? 'فيسبوك' : 'Facebook'}
         </a>
-        <a className="rounded-lg border px-3 py-2 text-sm font-semibold text-blue-700"
+        <a className={shareButton}
+          href={`https://wa.me/?text=${encodeURIComponent(shareLabel(article))}`} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon className="size-4" aria-hidden="true" /> {ar ? 'واتساب' : 'WhatsApp'}
+        </a>
+        <a className={shareButton}
           href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(getLocalizedText(article.title, language))}`}
           target="_blank" rel="noopener noreferrer" aria-label={ar ? 'مشاركة عبر إكس' : 'Share on X'}>X</a>
-        <button type="button" className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm font-semibold text-blue-700"
+        <a className={shareButton} href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(getLocalizedText(article.title, language))}`} target="_blank" rel="noopener noreferrer">
+          <Send className="size-4" aria-hidden="true" /> {ar ? 'تيليجرام' : 'Telegram'}
+        </a>
+        <button type="button" className={shareButton}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(shareUrl);
@@ -96,7 +104,7 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
       <SafeRichContent className="text-black! prose-headings:text-black! prose-strong:text-black!" content={getLocalizedText(article.content, language)} dir={ar ? 'rtl' : 'ltr'} />
     </article> : status === 'ready' && <h1>{ar ? <InterfaceText id="realestate.BlogPage.kyewd5c" source="المقال غير متاح" /> : <InterfaceText id="realestate.BlogPage.k14so4sv" source="Article unavailable" />}</h1> : <>
       <div className="max-w-3xl space-y-3">
-        <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl"><LocalizedValue value={copy.pageTitle} /></h1>
+        <h1 className="text-3xl font-extrabold text-black sm:text-4xl"><LocalizedValue value={copy.pageTitle} /></h1>
         <p className="text-sm text-slate-600 sm:text-base"><LocalizedValue value={copy.pageSubtitle} /></p>
       </div>
       <div className="flex flex-wrap gap-2">

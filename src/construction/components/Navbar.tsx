@@ -164,7 +164,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white text-xs font-bold transition-all shadow-sm shadow-[#009ee2]/20 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               <span><LocalizedValue value={t.nav.requestQuote} /></span>
@@ -222,7 +222,7 @@ export function Navbar({
                   setMobileMenuOpen(false);
                   openQuoteModal();
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span><LocalizedValue value={t.nav.requestQuote} /></span>

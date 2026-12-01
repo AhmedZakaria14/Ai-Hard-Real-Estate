@@ -1,3 +1,4 @@
+import { sectorOptions } from './sectorOptions';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import { OfficeLocation, SectorScope, PublicationStatus } from '../../types/businessEntities';
@@ -162,7 +163,7 @@ export const CMSOfficeFormModal: React.FC<CMSOfficeFormModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'الهاتف المباشر' : 'Phone Number'}
             </label>
             <input
@@ -175,7 +176,7 @@ export const CMSOfficeFormModal: React.FC<CMSOfficeFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'البريد الإلكتروني للفرع' : 'Branch Email'}
             </label>
             <input
@@ -190,7 +191,7 @@ export const CMSOfficeFormModal: React.FC<CMSOfficeFormModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'القطاع المخصص' : 'Sector Assignment'}
             </label>
             <SearchableSelect
@@ -198,16 +199,14 @@ export const CMSOfficeFormModal: React.FC<CMSOfficeFormModalProps> = ({
               onChange={(e) => setSector(e.target.value as SectorScope)}
               className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-blue-500"
             >
-              <option value="group">{isAr ? 'إدارة المجموعة' : 'Group Administration'}</option>
-              <option value="realestate">{isAr ? 'العقارات' : 'Real Estate'}</option>
-              <option value="construction">{isAr ? 'المقاولات' : 'Construction'}</option>
-              <option value="hvac">{isAr ? 'صيانة التكييف' : 'HVAC Maintenance'}</option>
-              <option value="all">{isAr ? 'كافة القطاعات' : 'All Sectors'}</option>
+              {sectorOptions.map(({ value, ar, en }) => (
+                <option key={value} value={value}>{isAr ? ar : en}</option>
+              ))}
             </SearchableSelect>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'ترتيب العرض' : 'Display Order'}
             </label>
             <input
@@ -220,7 +219,7 @@ export const CMSOfficeFormModal: React.FC<CMSOfficeFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'حالة النشر' : 'Publication Status'}
             </label>
             <SearchableSelect
@@ -243,14 +242,14 @@ export const CMSOfficeFormModal: React.FC<CMSOfficeFormModalProps> = ({
             onChange={(e) => setIsHeadquarters(e.target.checked)}
             className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
           />
-          <label htmlFor="isHq" className="text-xs font-bold text-slate-800 cursor-pointer">
+          <label htmlFor="isHq" className="text-xs font-bold text-black cursor-pointer">
             {isAr ? 'تحديد كـ المقر الرئيسي للشركة (Headquarters)' : 'Mark as Main Headquarters'}
           </label>
         </div>
 
         {/* Office Image */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
+          <label className="block text-xs font-bold text-black mb-1">
             {isAr ? 'صورة المقر / الفرع' : 'Office Image'}
           </label>
           <CMSImageUpload value={image} onChange={setImage} language={language} />

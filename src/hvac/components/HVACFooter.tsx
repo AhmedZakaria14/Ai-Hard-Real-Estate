@@ -78,7 +78,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
 
           {/* Col 2 (3 cols): Quick Anchor Links */}
           <div className="lg:col-span-4 space-y-3">
-            <h4 className="font-semibold text-slate-900 text-sm">
+            <h4 className="font-semibold text-black text-sm">
               <LocalizedValue value={pick(T.footer.quickLinks, language)} />
             </h4>
             <ul className="space-y-2 text-xs text-slate-600">
@@ -99,7 +99,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
 
           {/* Col 4 (3 cols): Contact Block */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-semibold text-slate-900 text-sm">
+            <h4 className="font-semibold text-black text-sm">
               <LocalizedValue value={pick(T.nav.contact, language)} />
             </h4>
             <div className="space-y-2.5 text-xs text-slate-600">

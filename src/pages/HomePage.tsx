@@ -314,7 +314,7 @@ export function HomePage({
       <section id="featured-listings-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 font-display-serif tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight">
               <LocalizedValue value={t.home.featuredSectionTitle} />
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -438,7 +438,7 @@ export function HomePage({
                 <a
                   href={getPageHref('projects')}
                   onClick={(e) => handleSemanticClick(e, () => onNavigate('projects'))}
-                  className="inline-flex min-h-11 flex-1 items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold justify-center shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="inline-flex min-h-11 flex-1 items-center gap-2 px-5 py-2.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold justify-center shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 >
                   <span><LocalizedValue value={t.cta.exploreProjects} /></span>
                   <ArrowIcon className="w-4 h-4" />

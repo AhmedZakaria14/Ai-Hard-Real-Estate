@@ -108,7 +108,7 @@ export function ProjectDetailModal() {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200">
               <span><LocalizedValue value={t.projects.notFoundTitle} /></span>
             </div>
-            <h2 id="unknown-project-title" className="text-xl sm:text-2xl font-bold font-display-serif text-[#0f243e]">
+            <h2 id="unknown-project-title" className="text-xl sm:text-2xl font-bold font-display-serif text-black">
               {isAr ? <InterfaceText id="construction.ProjectDetailModal.k1jw6m93" source="لم نتمكن من العثور على المشروع" /> : <InterfaceText id="construction.ProjectDetailModal.k1p3ejjz" source="Project Not Found" />}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
@@ -122,7 +122,7 @@ export function ProjectDetailModal() {
             <button
               type="button"
               onClick={closeProjectModal}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md shadow-sky-500/20"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md shadow-sky-500/20"
             >
               <ReturnIcon className="w-4 h-4" />
               <span><LocalizedValue value={t.projects.backToAllProjects} /></span>
@@ -244,7 +244,7 @@ export function ProjectDetailModal() {
               <LocalizedValue value={isAr ? proj.cityAr : proj.cityEn} /><LocalizedValue value={proj.year && ' • ' + formatConstructionDigits(proj.year, language)} />
             </span>
           </div>
-          <h2 id="project-modal-title" className="text-xl sm:text-2xl font-bold font-display-serif text-[#0f243e]">
+          <h2 id="project-modal-title" className="text-xl sm:text-2xl font-bold font-display-serif text-black">
             <LocalizedValue value={isAr ? proj.titleAr : proj.titleEn} />
           </h2>
         </div>
@@ -338,7 +338,7 @@ export function ProjectDetailModal() {
 
           {/* Detailed Narrative */}
           <div className="space-y-3">
-            <h3 className="text-base font-bold text-[#0f243e] font-display-serif">
+            <h3 className="text-base font-bold text-black font-display-serif">
               {isAr ? <InterfaceText id="construction.ProjectDetailModal.k1gzudho" source="الوصف الهندسي والمعماري" /> : <InterfaceText id="construction.ProjectDetailModal.k7n509e" source="Architectural & Engineering Overview" />}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -370,7 +370,7 @@ export function ProjectDetailModal() {
           {/* Scope of Work */}
           {scopes && scopes.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-base font-bold text-[#0f243e] font-display-serif">
+              <h3 className="text-base font-bold text-black font-display-serif">
                 {isAr ? <InterfaceText id="construction.ProjectDetailModal.k110qc82" source="نطاق الأعمال والمخرجات المنفذة" /> : <InterfaceText id="construction.ProjectDetailModal.k11trrum" source="Scope of Execution & Deliverables" />}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -405,7 +405,7 @@ export function ProjectDetailModal() {
               <button
                 type="button"
                 onClick={handleInquire}
-                className="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md shadow-sky-500/20"
+                className="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md shadow-sky-500/20"
               >
                 <FileText className="w-4 h-4" />
                 <span><LocalizedValue value={t.projects.inquireSimilar} /></span>

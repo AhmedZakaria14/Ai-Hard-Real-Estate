@@ -43,7 +43,7 @@ export function HVACEmergencyBanner() {
             {/* Direct Call Button */}
             <a
               href={`tel:${operatingHours.emergencyPhone.replace(/\s/g, '')}`}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#007EBA] hover:bg-[#006A9A] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2.5 shadow-md cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2.5 shadow-md cursor-pointer"
             >
               <Phone className="w-4 h-4 animate-bounce" />
               <span><LocalizedValue value={pick(T.emergencyBanner.callBtn, language)} /></span>

@@ -8,12 +8,9 @@ import React from 'react';
 import {
   HardHat,
   Award,
-  CheckCircle2,
-  Target,
   Sparkles,
   ArrowRight,
   ArrowLeft,
-  Eye,
   Building2,
 } from 'lucide-react';
 import { useConstruction } from '../context/ConstructionContext';
@@ -41,7 +38,7 @@ export function AboutSection() {
             <span>{isAr ? <InterfaceText id="construction.AboutSection.kjj589k" source="نبذة عن شركة هارد" /> : <InterfaceText id="construction.AboutSection.k1xxmtpt" source="About HARD Contracting" />}</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-black font-display-serif text-[#0f243e] tracking-tight leading-snug">
+          <h2 className="text-2xl sm:text-4xl font-black font-display-serif text-black tracking-tight leading-snug">
             <LocalizedValue value={aboutTitle} />
           </h2>
 
@@ -55,14 +52,11 @@ export function AboutSection() {
           {/* Vision Card (Right in RTL) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#f8fafc] border border-sky-100 shadow-sm text-start space-y-4 hover:shadow-md transition-shadow">
             <div className="flex items-center gap-4">
-              <div className="p-3 rounded-2xl bg-[#009ee2] text-white shadow-md shadow-[#009ee2]/20">
-                <Eye className="w-6 h-6" />
-              </div>
               <div>
                 <div className="text-[11px] font-bold text-[#009ee2] uppercase tracking-wider">
                   {isAr ? <InterfaceText id="construction.AboutSection.k1n2ce13" source="التطلعات المستقبلية" /> : <InterfaceText id="construction.AboutSection.k11ygrrf" source="Future Aspirations" />}
                 </div>
-                <h3 className="text-xl font-black font-display-serif text-[#0f243e]">
+                <h3 className="text-xl font-black font-display-serif text-black">
                   {isAr ? <InterfaceText id="construction.AboutSection.k1qepexf" source="رؤيتنا" /> : <InterfaceText id="construction.AboutSection.ku5rghr" source="Our Vision" />}
                 </h3>
               </div>
@@ -75,14 +69,11 @@ export function AboutSection() {
           {/* Mission Card (Left in RTL) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#f8fafc] border border-sky-100 shadow-sm text-start space-y-4 hover:shadow-md transition-shadow">
             <div className="flex items-center gap-4">
-              <div className="p-3 rounded-2xl bg-[#034DA2] text-white shadow-md">
-                <Target className="w-6 h-6" />
-              </div>
               <div>
                 <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   {isAr ? <InterfaceText id="construction.AboutSection.kv1bwtf" source="الالتزام والهدف" /> : <InterfaceText id="construction.AboutSection.k2xpw" source="Commitment & Purpose" />}
                 </div>
-                <h3 className="text-xl font-black font-display-serif text-[#0f243e]">
+                <h3 className="text-xl font-black font-display-serif text-black">
                   {isAr ? <InterfaceText id="construction.AboutSection.k1xzxmln" source="رسالتنا" /> : <InterfaceText id="construction.AboutSection.k1wwt70r" source="Our Mission" />}
                 </h3>
               </div>
@@ -95,25 +86,22 @@ export function AboutSection() {
 
         <div className="bg-[#f8fafc] border border-sky-100 rounded-3xl p-6 sm:p-8">
           <div className="text-start">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center animate-in fade-in-50 duration-300">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start animate-in fade-in-50 duration-300">
                 <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-[#0f243e] font-display-serif">
+                  <h3 className="text-xl font-bold text-black font-display-serif">
                     <LocalizedValue value={t.about.tabs.quality} />
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     <LocalizedValue value={t.about.qualityDesc} />
                   </p>
-                  <ul className="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-700">
-                    <li className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#009ee2] shrink-0" />
+                  <ul className="list-disc space-y-2.5 ps-4 pt-2 text-xs sm:text-sm text-black">
+                    <li>
                       <span>{isAr ? <InterfaceText id="construction.AboutSection.kbljs40" source="فحوصات كسر المكعبات الخرسانية (Cube Test) مع كل صبة موثقة" /> : <InterfaceText id="construction.AboutSection.klwertp" source="Mandatory certified concrete cube break testing with every batch" />}</span>
                     </li>
-                    <li className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#009ee2] shrink-0" />
+                    <li>
                       <span>{isAr ? <InterfaceText id="construction.AboutSection.kud8hpz" source="استخدام حديد سابك واليمامة المعتمد مع شهادات المنشأ الأصلية" /> : <InterfaceText id="construction.AboutSection.k1kutpxs" source="100% SABIC & Al-Yamamah certified high-yield reinforcement steel" />}</span>
                     </li>
-                    <li className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#009ee2] shrink-0" />
+                    <li>
                       <span>{isAr ? <InterfaceText id="construction.AboutSection.ko6iw1w" source="اختبارات العزل المائي بالغمر لمدة ٧٢ ساعة قبل الدفن والتشطيب" /> : <InterfaceText id="construction.AboutSection.k1eikq42" source="72-hour hydrostatic ponding test for waterproofing membrane verification" />}</span>
                     </li>
                   </ul>
@@ -139,7 +127,7 @@ export function AboutSection() {
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#009ee2] uppercase tracking-wider">
               <span>{isAr ? <InterfaceText id="construction.AboutSection.k2asqgv" source="منهجية العمل" /> : <InterfaceText id="construction.AboutSection.k1c91x0x" source="Execution Lifecycle" />}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black font-display-serif text-[#0f243e]">
+            <h3 className="text-xl sm:text-2xl font-black font-display-serif text-black">
               <LocalizedValue value={t.about.timelineTitle} />
             </h3>
           </div>
@@ -153,7 +141,7 @@ export function AboutSection() {
                 <div className="text-3xl font-black font-display-serif text-[#009ee2] group-hover:scale-105 transition-transform">
                   <LocalizedValue value={step.num} />
                 </div>
-                <h4 className="text-base font-bold text-[#0f243e] font-display-serif">
+                <h4 className="text-base font-bold text-black font-display-serif">
                   <LocalizedValue value={step.title} />
                 </h4>
                 <p className="text-xs text-slate-500 leading-relaxed">

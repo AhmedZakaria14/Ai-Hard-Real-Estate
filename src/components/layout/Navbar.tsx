@@ -84,7 +84,7 @@ export function Navbar({ currentPage, onNavigate, language, onLanguageChange, on
 
   function renderLinks() {
     return links.map(({ id, page, href, label, active, external, newTab }) => {
-      const className = `relative w-fit whitespace-nowrap px-2 py-2 text-sm hover:text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 ${active ? 'font-bold text-blue-700 after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:rounded-full after:bg-blue-700' : 'font-medium text-slate-700'}`;
+      const className = `relative w-fit whitespace-nowrap px-1.5 py-2 text-xs xl:px-2 xl:text-sm hover:text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 ${active ? 'font-bold text-blue-700 after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:rounded-full after:bg-blue-700' : 'font-medium text-slate-700'}`;
       if (!external && page) {
         return <a key={id} href={href}
           onClick={(event) => handleSemanticClick(event, () => changePage(page))}
@@ -110,7 +110,7 @@ export function Navbar({ currentPage, onNavigate, language, onLanguageChange, on
   </ManagedButton>;
 
   function propertyButton() {
-    return <Button type="button" onClick={openPropertyModal} className="h-10 min-w-40 shrink-0 whitespace-nowrap px-3 text-xs font-semibold">
+    return <Button type="button" onClick={openPropertyModal} className="h-10 xl:min-w-40 shrink-0 whitespace-nowrap px-3 text-xs font-semibold">
       <PlusCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <LocalizedValue value={nav.listProperty} />
     </Button>;
@@ -122,7 +122,7 @@ export function Navbar({ currentPage, onNavigate, language, onLanguageChange, on
         className="group min-w-0 shrink" aria-label={ar ? 'الرئيسية - هارد للعقارات' : 'HARD Real Estate Home'}>
         <BrandLogo size="md" language={language} variant="dark" standardWordmark />
       </ManagedA>
-      <nav className="hidden shrink-0 items-center xl:flex" aria-label={ar ? 'القائمة الرئيسية' : 'Main navigation'}>
+      <nav className="hidden min-w-0 flex-wrap items-center justify-center lg:flex" aria-label={ar ? 'القائمة الرئيسية' : 'Main navigation'}>
         <LocalizedValue value={renderLinks()} />
       </nav>
       <div className="flex shrink-0 items-center gap-2">
@@ -130,12 +130,12 @@ export function Navbar({ currentPage, onNavigate, language, onLanguageChange, on
         <div className="hidden sm:block"><LocalizedValue value={propertyButton()} /></div>
         <ManagedButton copyScope="realestate.Navbar" type="button" onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-controls="realestate-mobile-menu"
           aria-label={ar ? 'فتح أو إغلاق القائمة' : 'Toggle navigation menu'}
-          className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 xl:hidden">
+          className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden">
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </ManagedButton>
       </div>
     </div>
-    {mobileOpen && <div id="realestate-mobile-menu" className="max-h-[80vh] space-y-3 overflow-auto border-t border-slate-200 bg-white px-4 py-4 xl:hidden">
+    {mobileOpen && <div id="realestate-mobile-menu" className="max-h-[80vh] space-y-3 overflow-auto border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
       <nav className="flex flex-col" aria-label={ar ? 'القائمة الرئيسية' : 'Main navigation'}><LocalizedValue value={renderLinks()} /></nav>
       <div className="sm:hidden"><LocalizedValue value={propertyButton()} /></div>
       <div className="flex flex-wrap gap-2 text-xs font-semibold">

@@ -78,7 +78,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <nav className="hidden lg:flex min-w-0 flex-wrap justify-center items-center gap-x-2.5 gap-y-0 text-xs xl:gap-x-6 xl:text-sm font-medium text-slate-700">
           {menuLinks.map((link) => (
             <a
               key={link.id}
@@ -86,7 +86,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
               target={link.newTab ? "_blank" : undefined}
               rel={link.newTab ? "noopener noreferrer" : undefined}
               aria-current={activeSection === link.href ? 'location' : undefined}
-              className={`border-b-2 transition-colors py-1 hover:text-[#034DA2] ${
+              className={`border-b-2 whitespace-nowrap transition-colors py-1 hover:text-[#034DA2] ${
                 activeSection === link.href ? 'border-[#034DA2] text-[#034DA2] font-semibold' : 'border-transparent'
               }`}
             >
@@ -112,7 +112,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="px-4 py-2.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-xs cursor-pointer"
           >
             <Calendar className="w-4 h-4" />
             <span className="whitespace-nowrap"><LocalizedValue value={pick(T.nav.bookServiceBtn, language)} /></span>
@@ -174,7 +174,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
                 setMobileMenuOpen(false);
                 openBookingModal();
               }}
-              className="w-full py-2.5 rounded-xl bg-[#0EA5E9] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-xs"
+              className="w-full py-2.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-xs"
             >
               <Calendar className="w-4 h-4" />
               <span className="whitespace-nowrap"><LocalizedValue value={pick(T.nav.bookServiceBtn, language)} /></span>

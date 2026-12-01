@@ -392,7 +392,7 @@ export function PropertiesPage({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display-serif tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight">
             <LocalizedValue value={t.properties.pageTitle} />
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
@@ -832,7 +832,7 @@ export function PropertiesPage({
           <div className="w-14 h-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
             <Search className="w-7 h-7" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900 font-display-serif">
+          <h3 className="text-lg font-bold text-black font-display-serif">
             <LocalizedValue value={t.properties.noResultsTitle} />
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

@@ -37,7 +37,7 @@ export function HVACSeasonalChecklist() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-black tracking-tight">
             <LocalizedValue value={pick(T.checklist.title, language)} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -63,7 +63,7 @@ export function HVACSeasonalChecklist() {
 
                 <div className="space-y-1.5 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-semibold text-slate-900">
+                    <h3 className="text-base font-semibold text-black">
                       <LocalizedValue value={isAr ? item.titleAr : item.titleEn} />
                     </h3>
                     <span
@@ -87,7 +87,7 @@ export function HVACSeasonalChecklist() {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="px-6 py-3 rounded-xl bg-[#007EBA] hover:bg-[#034DA2] text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-xs cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-xs cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4 text-white" />
             <span>

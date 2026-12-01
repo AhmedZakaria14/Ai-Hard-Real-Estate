@@ -102,7 +102,7 @@ export function ContactSection() {
             <ManagedInput copyScope="construction.ContactSection" name="subject" required maxLength={150} className={fieldClass} />
           </label>
           <label className="block">{copy(labels.message)} <span className="text-red-600">*</span><ManagedTextarea copyScope="construction.ContactSection" name="message" required maxLength={5000} rows={5} className={fieldClass} /></label>
-          <button type="submit" disabled={pending} className="rounded-lg bg-blue-700 px-5 py-2 text-white disabled:opacity-60"><LocalizedValue value={pending ? (ar ? 'جارٍ الإرسال…' : 'Sending…') : (ar ? 'إرسال الرسالة' : 'Send message')} /></button>
+          <button type="submit" disabled={pending} className="rounded-lg bg-hard-gradient hover:brightness-105 hover:shadow-md px-5 py-2 text-white disabled:opacity-60"><LocalizedValue value={pending ? (ar ? 'جارٍ الإرسال…' : 'Sending…') : (ar ? 'إرسال الرسالة' : 'Send message')} /></button>
           <p role="status"><LocalizedValue value={notice} /></p>
         </form>
       </div>

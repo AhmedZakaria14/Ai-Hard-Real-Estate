@@ -275,7 +275,7 @@ City: ${cityName}`;
                 <div className="inline-block px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">
                   <LocalizedValue value={pick(T.bookingModal.resultStatusBadge, language)} />
                 </div>
-                <h4 className="text-xl font-semibold text-slate-900">
+                <h4 className="text-xl font-semibold text-black">
                   <LocalizedValue value={pick(T.bookingModal.resultTitle, language)} />
                 </h4>
                 <div className="inline-block px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-[#0EA5E9] font-mono font-bold text-lg">
@@ -496,7 +496,7 @@ City: ${cityName}`;
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>

@@ -95,7 +95,7 @@ export function ProjectsSection() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e8f4fc] border border-[#d0e9fa] text-[#0072b8] text-xs font-bold shadow-2xs">
               <span><LocalizedValue value={t.projects.badge} /></span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black font-display-serif text-[#0f243e] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black font-display-serif text-black tracking-tight">
               <LocalizedValue value={t.projects.title} />
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
@@ -222,7 +222,7 @@ export function ProjectsSection() {
                         }}
                         className="block focus:outline-none"
                       >
-                        <h3 className="text-lg font-bold text-[#0f243e] font-display-serif group-hover:text-[#009ee2] transition-colors cursor-pointer">
+                        <h3 className="text-lg font-bold text-black font-display-serif group-hover:text-[#009ee2] transition-colors cursor-pointer">
                           <LocalizedValue value={isAr ? proj.titleAr : proj.titleEn} />
                         </h3>
                       </a>

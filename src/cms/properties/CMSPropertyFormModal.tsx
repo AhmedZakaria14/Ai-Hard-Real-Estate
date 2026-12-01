@@ -293,7 +293,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
               <Building className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 font-display-serif">
+              <h2 className="text-lg font-bold text-black font-display-serif">
                 {isEditing
                   ? isAr
                     ? 'تعديل العقار الحالي'
@@ -450,7 +450,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
               {/* Type & Status & Featured */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'نوع العقار' : 'Property Type'}
                   </label>
                   <SearchableSelect
@@ -468,7 +468,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'حالة العرض' : 'Listing Status'}
                   </label>
                   <SearchableSelect
@@ -503,7 +503,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
               {/* Descriptions */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     Description (English)
                   </label>
                   <textarea
@@ -516,7 +516,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     الوصف التفصيلي (بالعربية)
                   </label>
                   <textarea
@@ -536,7 +536,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
             <div className="space-y-4 animate-in fade-in">
               {/* Quick City Dropdown Selector */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                <label className="block text-xs font-bold text-black mb-1 text-start">
                   {isAr ? 'اختر المدينة من القائمة' : 'Select City from list'}
                 </label>
                 <SearchableSelect
@@ -563,7 +563,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     City (English)
                   </label>
                   <input
@@ -574,7 +574,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     المدينة (بالعربية)
                   </label>
                   <input
@@ -588,7 +588,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     District / Area (English)
                   </label>
                   <input
@@ -599,7 +599,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     الحي أو المنطقة (بالعربية)
                   </label>
                   <input
@@ -613,7 +613,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     Full Address (English)
                   </label>
                   <input
@@ -624,7 +624,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     العنوان التفصيلي (بالعربية)
                   </label>
                   <input
@@ -672,7 +672,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
             <div className="space-y-4 animate-in fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'السعر بالريال السعودي (SAR)' : 'Price in SAR *'}
                   </label>
                   <div className="relative">
@@ -689,7 +689,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'فترة الدفع (للإيجار فقط)' : 'Rental Period (If applicable)'}
                   </label>
                   <SearchableSelect
@@ -707,7 +707,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
               {/* Bedrooms, Bathrooms, Area */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'غرف النوم' : 'Bedrooms'}
                   </label>
                   <input
@@ -719,7 +719,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'دورات المياه' : 'Bathrooms'}
                   </label>
                   <input
@@ -731,7 +731,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'المساحة (م²)' : 'Area (m²)'}
                   </label>
                   <input
@@ -743,7 +743,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'مواقف السيارات' : 'Parking'}
                   </label>
                   <input
@@ -770,7 +770,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   ))}
                 </div>
               </fieldset>
-              <label className="block max-w-xs text-xs font-bold text-slate-700">
+              <label className="block max-w-xs text-xs font-bold text-black">
                 {isAr ? 'سنة البناء' : 'Year built'}
                 <input
                   type="number"
@@ -831,7 +831,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
               {/* View & Furnishing */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'الإطلالة (عربي / إنجليزي)' : 'View (EN / AR)'}
                   </label>
                   <input
@@ -915,7 +915,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
             <div className="space-y-4 animate-in fade-in">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     Advisor Name (English)
                   </label>
                   <input
@@ -926,7 +926,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     اسم المستشار (بالعربية)
                   </label>
                   <input
@@ -940,7 +940,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     Phone Number
                   </label>
                   <input
@@ -951,7 +951,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     WhatsApp Number
                   </label>
                   <input
@@ -962,7 +962,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     Email Address
                   </label>
                   <input
@@ -1009,7 +1009,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'رقم ترخيص الهيئة العامة للعقار (REGA License)' : 'REGA License Number'}
                   </label>
                   <input
@@ -1022,7 +1022,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'رقم ترخيص الإعلان العقاري (Ad License)' : 'Ad License Permit Number'}
                   </label>
                   <input
@@ -1037,7 +1037,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
               {status === 'off-plan' && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1 text-start">
+                  <label className="block text-xs font-bold text-black mb-1 text-start">
                     {isAr ? 'رقم تصريح برنامج وافي (Wafi Off-Plan Permit)' : 'Wafi Off-Plan Permit Number'}
                   </label>
                   <input
@@ -1068,7 +1068,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   </span>
                 </div>
                 <div className="p-4 space-y-2">
-                  <h4 className="font-bold text-sm text-slate-900">{isAr ? titleAr || 'عنوان العقار' : titleEn || 'Property Title'}</h4>
+                  <h4 className="font-bold text-sm text-black">{isAr ? titleAr || 'عنوان العقار' : titleEn || 'Property Title'}</h4>
                   <p className="text-xs text-slate-500 font-mono">{isAr ? `${areaAr}، ${cityAr}` : `${areaEn}, ${cityEn}`}</p>
                   <div className="flex items-center gap-3 text-xs text-slate-600 pt-2 border-t border-slate-100 font-mono">
                     <span>🛏️ {bedrooms} beds</span>

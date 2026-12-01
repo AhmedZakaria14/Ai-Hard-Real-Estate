@@ -136,7 +136,7 @@ export function CostEstimatorModal() {
               <Calculator className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold font-display-serif text-[#0f243e]">
+              <h2 className="text-lg sm:text-xl font-bold font-display-serif text-black">
                 <LocalizedValue value={t.calculator.title} />
               </h2>
               <p className="text-xs text-slate-500"><LocalizedValue value={t.calculator.subtitle} /></p>
@@ -318,7 +318,7 @@ export function CostEstimatorModal() {
                 <button
                   type="button"
                   onClick={() => setActiveStep(2)}
-                  className="px-6 py-2.5 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-2xs"
+                  className="px-6 py-2.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-2xs"
                 >
                   <span>{isAr ? <InterfaceText id="construction.CostEstimatorModal.klsa7he" source="التالي: مستوى التشطيب" /> : <InterfaceText id="construction.CostEstimatorModal.keb7dxd" source="Next: Finishing Level" />}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -368,7 +368,7 @@ export function CostEstimatorModal() {
                 <button
                   type="button"
                   onClick={() => setActiveStep(3)}
-                  className="px-6 py-2.5 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-2xs"
+                  className="px-6 py-2.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-2xs"
                 >
                   <span>{isAr ? <InterfaceText id="construction.CostEstimatorModal.kpg9l4o" source="التالي: المساحة والإضافات" /> : <InterfaceText id="construction.CostEstimatorModal.k1c4eg3g" source="Next: Area & Addons" />}</span>
                   <ArrowIcon className="w-4 h-4" />
@@ -437,7 +437,7 @@ export function CostEstimatorModal() {
                       onClick={() => setCostParams((prev) => ({ ...prev, floors: num }))}
                       className={`w-12 h-10 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         costParams.floors === num
-                          ? 'bg-[#009ee2] text-white font-black shadow-xs'
+                          ? 'bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-black shadow-xs'
                           : 'bg-white border border-slate-200 text-slate-700 hover:border-sky-200'
                       }`}
                     >
@@ -598,7 +598,7 @@ export function CostEstimatorModal() {
             <button
               type="button"
               onClick={transferEstimateToQuote}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#009ee2] hover:bg-[#008bc7] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-sky-500/20 cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-sky-500/20 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span><LocalizedValue value={t.calculator.exportBtn} /></span>

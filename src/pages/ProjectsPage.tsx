@@ -79,7 +79,7 @@ export function ProjectsPage({
       {/* Header */}
       <div className="space-y-2">
         <Badge variant="primary">{language === 'en' ? <InterfaceText id="realestate.ProjectsPage.k157hdhc" source="Exclusive Allocations" /> : <InterfaceText id="realestate.ProjectsPage.k1bx2vin" source="طروحات حصرية" />}</Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display-serif tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight">
           <LocalizedValue value={t.projects.pageTitle} />
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
@@ -146,7 +146,7 @@ export function ProjectsPage({
                   </div>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-display-serif">
+                <h2 className="text-xl sm:text-2xl font-bold text-black font-display-serif">
                   <LocalizedValue value={getLocalizedText(project.title, language)} />
                 </h2>
 

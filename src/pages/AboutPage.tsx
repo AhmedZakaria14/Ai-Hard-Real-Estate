@@ -49,7 +49,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
       {/* Header */}
       <div className="space-y-4 max-w-3xl">
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 font-display-serif tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-black font-display-serif tracking-tight">
           <LocalizedValue value={t.about.pageTitle} />
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -58,9 +58,9 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
       </div>
 
       {/* Mission Section with visual card */}
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7 space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-display-serif">
+      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+        <div className="sm:col-span-7 min-w-0 space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-black font-display-serif">
             <LocalizedValue value={t.about.missionTitle} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -78,7 +78,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-5 relative aspect-16/10 rounded-2xl overflow-hidden bg-slate-100">
+        <div className="sm:col-span-5 relative aspect-16/10 rounded-2xl overflow-hidden bg-slate-100">
           <ManagedImg copyScope="realestate.AboutPage"
             src={aboutImage}
             alt="HARD Headquarters"
@@ -123,7 +123,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
       {/* Core Values */}
       <div className="space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-display-serif">
+          <h3 className="text-2xl sm:text-3xl font-bold text-black font-display-serif">
             {language === 'en' ? <InterfaceText id="realestate.AboutPage.kxvbhgm" source="Pillars of Real Estate Brokerage and Marketing" /> : <InterfaceText id="realestate.AboutPage.k1bx1gsa" source="أركان الوساطة والتسويق العقاري" />}
           </h3>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -139,7 +139,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
             >
               <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 font-bold flex items-center justify-center text-sm font-display-serif"><LocalizedValue value="0" /><LocalizedValue value={idx + 1} />
               </div>
-              <h4 className="text-base font-bold text-slate-900 font-display-serif">
+              <h4 className="text-base font-bold text-black font-display-serif">
                 <LocalizedValue value={val.title} />
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -154,7 +154,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
       {publishedStatistics.length > 0 && (
         <section className="space-y-6" aria-labelledby="about-managed-statistics">
           <div className="text-center space-y-2">
-            <h3 id="about-managed-statistics" className="text-2xl sm:text-3xl font-bold text-slate-900 font-display-serif">
+            <h3 id="about-managed-statistics" className="text-2xl sm:text-3xl font-bold text-black font-display-serif">
               {language === 'ar' ? 'مؤشرات وأرقام هارد' : 'HARD at a Glance'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -186,7 +186,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
         <section className="space-y-6" aria-labelledby="about-managed-team">
           <div className="flex items-center gap-2">
             <Users className="h-5 w-5 text-blue-600" aria-hidden="true" />
-            <h3 id="about-managed-team" className="text-2xl sm:text-3xl font-bold text-slate-900 font-display-serif">
+            <h3 id="about-managed-team" className="text-2xl sm:text-3xl font-bold text-black font-display-serif">
               {language === 'ar' ? 'فريق هارد' : 'HARD Team'}
             </h3>
           </div>
@@ -202,7 +202,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
                   )}
                 </div>
                 <div className="p-5 space-y-1.5">
-                  <h4 className="text-base font-bold text-slate-900"><LocalizedValue value={member.name[language]} /></h4>
+                  <h4 className="text-base font-bold text-black"><LocalizedValue value={member.name[language]} /></h4>
                   <p className="text-xs font-semibold text-blue-700"><LocalizedValue value={member.role[language]} /></p>
                   {member.bio?.[language] && <p className="pt-1 text-xs leading-relaxed text-slate-600"><LocalizedValue value={member.bio[language]} /></p>}
                 </div>
@@ -217,7 +217,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
         <section className="space-y-6" aria-labelledby="about-managed-offices">
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 text-blue-600" aria-hidden="true" />
-            <h3 id="about-managed-offices" className="text-2xl sm:text-3xl font-bold text-slate-900 font-display-serif">
+            <h3 id="about-managed-offices" className="text-2xl sm:text-3xl font-bold text-black font-display-serif">
               {language === 'ar' ? 'فروع ومقرات هارد' : 'HARD Offices'}
             </h3>
           </div>
@@ -232,7 +232,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
                 )}
                 <div className="p-5 space-y-3">
                   <div>
-                    <h4 className="text-base font-bold text-slate-900"><LocalizedValue value={office.name[language]} /></h4>
+                    <h4 className="text-base font-bold text-black"><LocalizedValue value={office.name[language]} /></h4>
                     <p className="text-xs text-slate-500"><LocalizedValue value={office.city[language]} /></p>
                   </div>
                   <div className="flex items-start gap-2 text-xs text-slate-600">
@@ -255,7 +255,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
         <section className="space-y-6" aria-labelledby="about-managed-partners">
           <div className="flex items-center gap-2">
             <Building2 className="h-5 w-5 text-blue-600" aria-hidden="true" />
-            <h3 id="about-managed-partners" className="text-2xl sm:text-3xl font-bold text-slate-900 font-display-serif">
+            <h3 id="about-managed-partners" className="text-2xl sm:text-3xl font-bold text-black font-display-serif">
               {language === 'ar' ? 'شركاؤنا' : 'Our Partners'}
             </h3>
           </div>
@@ -296,7 +296,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
           <a
             href={getPageHref('contact')}
             onClick={(e) => handleSemanticClick(e, () => onNavigate('contact'))}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 shadow-md"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 shadow-md"
           >
             <span><LocalizedValue value={t.cta.getInTouch} /></span>
             <ArrowIcon className="w-4 h-4" />

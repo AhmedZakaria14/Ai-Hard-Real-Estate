@@ -27,7 +27,7 @@ export function HVACWorkGallery() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-black tracking-tight">
             <LocalizedValue value={pick(T.gallery.title, language)} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -43,7 +43,7 @@ export function HVACWorkGallery() {
                 onClick={() => setActiveFilter(cat.id)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   visibleFilter === cat.id
-                    ? 'bg-[#0EA5E9] text-white shadow-xs'
+                    ? 'bg-hard-gradient hover:brightness-105 hover:shadow-md text-white shadow-xs'
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
                 }`}
               >
@@ -80,7 +80,7 @@ export function HVACWorkGallery() {
 
               {/* Caption Content */}
               <div className="p-5 flex-1 flex flex-col text-start space-y-1.5">
-                <h3 className="text-base font-semibold text-slate-900 group-hover:text-[#0EA5E9] transition-colors">
+                <h3 className="text-base font-semibold text-black group-hover:text-[#0EA5E9] transition-colors">
                   <LocalizedValue value={isAr ? item.titleAr : item.titleEn} />
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">

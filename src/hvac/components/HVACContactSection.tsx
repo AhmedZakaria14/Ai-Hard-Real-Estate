@@ -84,7 +84,7 @@ export function HVACContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-black tracking-tight">
             <LocalizedValue value={pick(T.contact.title, language)} />
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -95,7 +95,7 @@ export function HVACContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           {/* Left Column (6 cols): Lead Form sending to info@hardgp.com */}
           <div className="lg:col-span-6 bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-xs text-start">
-            <h3 className="text-lg font-semibold text-slate-900 mb-2">
+            <h3 className="text-lg font-semibold text-black mb-2">
               {isAr ? <InterfaceText id="hvac.HVACContactSection.k1e6aj4c" source="نموذج طلب الخدمة والتواصل المباشر" /> : <InterfaceText id="hvac.HVACContactSection.k1ybk5s0" source="Service Request & Inquiry Form" />}
             </h3>
             <p className="text-xs text-slate-500 mb-6">
@@ -211,7 +211,7 @@ export function HVACContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#0EA5E9] hover:bg-[#0284C7] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-hard-gradient hover:brightness-105 hover:shadow-md text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span>
@@ -270,7 +270,7 @@ export function HVACContactSection() {
                 <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#0EA5E9]">
                   <Building2 className="w-4 h-4" />
                 </div>
-                <h4 className="font-semibold text-xs text-slate-900">
+                <h4 className="font-semibold text-xs text-black">
                   <LocalizedValue value={pick(T.contact.addressTitle, language)} />
                 </h4>
                 <p className="text-xs text-slate-700 leading-relaxed font-medium">
@@ -283,7 +283,7 @@ export function HVACContactSection() {
                 <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#0EA5E9]">
                   <Compass className="w-4 h-4" />
                 </div>
-                <h4 className="font-semibold text-xs text-slate-900">
+                <h4 className="font-semibold text-xs text-black">
                   <LocalizedValue value={pick(T.contact.coverageTitle, language)} />
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
@@ -296,7 +296,7 @@ export function HVACContactSection() {
                 <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#0EA5E9]">
                   <Mail className="w-4 h-4" />
                 </div>
-                <h4 className="font-semibold text-xs text-slate-900">
+                <h4 className="font-semibold text-xs text-black">
                   <LocalizedValue value={pick(T.contact.emailTitle, language)} />
                 </h4>
                 <a
@@ -315,7 +315,7 @@ export function HVACContactSection() {
                 <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#F97316]">
                   <Clock className="w-4 h-4" />
                 </div>
-                <h4 className="font-semibold text-xs text-slate-900">
+                <h4 className="font-semibold text-xs text-black">
                   <LocalizedValue value={pick(T.contact.hoursTitle, language)} />
                 </h4>
                 <div className="space-y-1 text-xs text-slate-700">
