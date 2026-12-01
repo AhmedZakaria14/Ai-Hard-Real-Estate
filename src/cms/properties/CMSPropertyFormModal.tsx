@@ -1,3 +1,4 @@
+import { listingStatusLabel, useListingStatuses } from '../../lib/listingStatuses';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { usePropertyTypes } from '../../lib/usePropertyTypes';
 import React, { useState, useEffect } from 'react';
@@ -38,6 +39,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   language,
 }) => {
   const propertyTypes = usePropertyTypes();
+  const { statuses } = useListingStatuses();
   const isAr = language === 'ar';
   const isEditing = !!initialData;
 
@@ -173,7 +175,8 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
       setActiveTab('basic');
       return;
     }
-    if (!status || (!titleAr.trim() && !titleEn.trim())) {
+    if (!status || (!statuses.some((option) => option.active && option.id === status) && status !== initialData?.status) ||
+      (!titleAr.trim() && !titleEn.trim())) {
       setSaveError(isAr ? 'أدخل عنوان العقار واختر حالة العرض.' : 'Enter a property title and select a listing status.');
       setActiveTab('basic');
       return;
@@ -206,7 +209,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
         sanitizedBathrooms = 0;
       }
 
-      if (status === 'for-sale' || status === 'exclusive' || status === 'new-launch') {
+      if (status === 'for-sale' || status === 'exclusive' || status === 'new-launch' || status.startsWith('custom-')) {
         sanitizedPeriod = undefined;
       } else if (status === 'for-rent' && !sanitizedPeriod) {
         sanitizedPeriod = 'year';
@@ -477,11 +480,11 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                   >
                     <option value="">{isAr ? 'اختر حالة العرض' : 'Select a listing status'}</option>
-                    <option value="for-sale">{isAr ? 'للبيع (For Sale)' : 'For Sale'}</option>
-                    <option value="for-rent">{isAr ? 'للإيجار (For Rent)' : 'For Rent'}</option>
-                    <option value="off-plan">{isAr ? 'على الخارطة (Off-Plan)' : 'Off-Plan'}</option>
-                    <option value="exclusive">{isAr ? 'حصري (Exclusive)' : 'Exclusive'}</option>
-                    <option value="new-launch">{isAr ? 'إطلاق جديد (New Launch)' : 'New Launch'}</option>
+                    {statuses.filter(({ id, active }) => active || id === initialData?.status).map(({ id }) => (
+                      <option key={id} value={id}>{listingStatusLabel(id, language, statuses)}</option>
+                    ))}
+                    {initialData?.status && !statuses.some(({ id }) => id === initialData.status) &&
+                      <option value={initialData.status}>{initialData.status}</option>}
                   </SearchableSelect>
                 </div>
 

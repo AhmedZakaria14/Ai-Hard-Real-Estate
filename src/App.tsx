@@ -1,6 +1,7 @@
+import { ListingStatusesProvider } from './lib/listingStatuses';
 import { SectorNav } from './components/layout/SectorNav';
 import { SectorQuickActions } from './components/layout/SectorQuickActions';
-import { SECTOR_CONTACT_DETAILS } from './lib/sectors';
+import { getGeneralWhatsAppHref, SECTOR_CONTACT_DETAILS } from './lib/sectors';
 import { ClientStoriesSection } from './components/home/ClientStoriesSection';
 import PublishedPageSections from './components/ui/PublishedPageSections';
 import React, { useState, useEffect } from 'react';
@@ -618,7 +619,7 @@ function AppContent() {
       {/* Global 4-Column Footer */}
       <Footer onNavigate={handleNavigate} language={language} />
 
-      <SectorQuickActions language={language} whatsappHref={`https://wa.me/${(realEstateBrand.whatsappNumber || SECTOR_CONTACT_DETAILS.realestate.whatsapp).replace(/\D/g, '')}`} />
+      <SectorQuickActions language={language} whatsappHref={getGeneralWhatsAppHref('realestate', realEstateBrand.whatsappNumber || SECTOR_CONTACT_DETAILS.realestate.whatsapp, language)} />
 
       {/* Global Dialog Modals */}
       <BookViewingModal
@@ -666,9 +667,9 @@ export default function App() {
     <ErrorBoundary>
       <SiteSettingsProvider>
         <DataProvider>
-          <TextOverrideProvider><PageMediaProvider>
+          <TextOverrideProvider><PageMediaProvider><ListingStatusesProvider>
             <AppContent />
-          </PageMediaProvider></TextOverrideProvider>
+          </ListingStatusesProvider></PageMediaProvider></TextOverrideProvider>
         </DataProvider>
       </SiteSettingsProvider>
     </ErrorBoundary>

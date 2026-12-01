@@ -1,10 +1,11 @@
-import { PropertyType } from '../types';
+import { parseListingStatus } from './listingStatuses';
+import type { ListingStatus, PropertyType } from '../types';
 import { RentalPeriod, DEFAULT_PURCHASE_MAX, DEFAULT_RENTAL_YEAR_MAX, DEFAULT_RENTAL_MONTH_MAX } from './priceNormalization';
 import { isPropertyTypeId } from './propertyTaxonomy';
 
 export type PropertySortOption = 'featured' | 'price-asc' | 'price-desc' | 'area-desc' | 'beds-desc';
 export type PropertyViewMode = 'grid' | 'list' | 'map';
-export type PropertyStatusFilter = 'all' | 'for-sale' | 'for-rent' | 'off-plan';
+export type PropertyStatusFilter = 'all' | ListingStatus;
 export type PropertyTypeFilter = 'all' | PropertyType;
 export type PropertyBedroomFilter = 'all' | '1' | '2' | '3' | '4' | '5+';
 
@@ -34,7 +35,6 @@ export const DEFAULT_PROPERTY_FILTER_STATE: PropertyFilterUrlState = {
   viewMode: 'grid',
 };
 
-const VALID_STATUSES: PropertyStatusFilter[] = ['all', 'for-sale', 'for-rent', 'off-plan'];
 const VALID_BEDROOMS: PropertyBedroomFilter[] = ['all', '1', '2', '3', '4', '5+'];
 const VALID_SORTS: PropertySortOption[] = ['featured', 'price-asc', 'price-desc', 'area-desc', 'beds-desc'];
 const VALID_VIEWS: PropertyViewMode[] = ['grid', 'list', 'map'];
@@ -61,9 +61,7 @@ export function parsePropertyQueryParams(searchStr: string): PropertyFilterUrlSt
   let rawStatus = (params.get('status') || '').trim().toLowerCase();
   if (rawStatus === 'buy') rawStatus = 'for-sale';
   if (rawStatus === 'rent') rawStatus = 'for-rent';
-  const status: PropertyStatusFilter = (VALID_STATUSES as string[]).includes(rawStatus)
-    ? (rawStatus as PropertyStatusFilter)
-    : 'all';
+  const status = parseListingStatus(rawStatus);
 
   const rawPeriod = (params.get('period') || params.get('rentalPeriod') || '').trim().toLowerCase();
   const rentalPeriod: RentalPeriod = rawPeriod === 'month' ? 'month' : 'year';

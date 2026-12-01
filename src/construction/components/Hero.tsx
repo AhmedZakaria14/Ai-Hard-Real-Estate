@@ -65,7 +65,7 @@ export function Hero() {
             </div>
 
             {/* Main Display Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black font-display-serif text-black tracking-tight leading-[1.32]">
+            <h1 className="text-3xl sm:text-4xl font-black font-display-serif text-black tracking-tight leading-[1.32]">
               <LocalizedValue value={headlineText} />
             </h1>
 

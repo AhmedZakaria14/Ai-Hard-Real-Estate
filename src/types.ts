@@ -18,7 +18,7 @@ export type PageId =
   | 'not-found';
 
 export type PropertyType = string;
-export type ListingStatus = 'for-sale' | 'for-rent' | 'off-plan' | 'exclusive' | 'new-launch';
+export type ListingStatus = 'for-sale' | 'for-rent' | 'off-plan' | 'exclusive' | 'new-launch' | `custom-${string}`;
 
 export type PropertyFactKey = 'bedrooms' | 'bathrooms' | 'area' | 'parking';
 
@@ -202,7 +202,7 @@ export interface BlogPost {
 
 export interface FilterState {
   searchQuery: string;
-  status: string; // 'all' | 'for-sale' | 'for-rent' | 'off-plan'
+  status: ListingStatus | 'all';
   type: string;   // 'all' | PropertyType
   city: string;   // 'all' | string
   bedrooms: string; // 'all' | '1' | '2' | '3' | '4+'

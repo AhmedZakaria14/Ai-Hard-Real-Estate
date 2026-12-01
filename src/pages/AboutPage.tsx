@@ -49,7 +49,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
       {/* Header */}
       <div className="space-y-4 max-w-3xl">
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-black font-display-serif tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight">
           <LocalizedValue value={t.about.pageTitle} />
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">

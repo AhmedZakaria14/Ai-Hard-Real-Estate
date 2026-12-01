@@ -1,3 +1,4 @@
+import { listingStatusLabel, useListingStatuses } from '../../lib/listingStatuses';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { SECTOR_CONTACT_DETAILS } from '../../lib/sectors';
 import { propertySpecificationIcons, showsPropertyFact } from '../properties/propertySpecificationIcons';
@@ -104,14 +105,8 @@ export function PropertyCard({
     ? { text: t.home.propertyBadgeFeatured, variant: 'gradient' as const }
     : null;
 
-  const statusLabel =
-    property.status === 'for-sale'
-      ? t.properties.filters.forSale
-      : property.status === 'for-rent'
-      ? t.properties.filters.forRent
-      : property.status === 'exclusive'
-      ? (language === 'en' ? 'Exclusive' : 'حصري')
-      : t.properties.filters.offPlan;
+  const { statuses } = useListingStatuses();
+  const statusLabel = listingStatusLabel(property.status, language, statuses);
 
   const detailsHref = getPageHref('property-details', `id=${encodeURIComponent(property.id)}`);
 

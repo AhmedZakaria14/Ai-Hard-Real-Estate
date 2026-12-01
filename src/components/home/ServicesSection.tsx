@@ -50,7 +50,7 @@ export function ServicesSection({
     <section id="services-section" className="space-y-16 sm:space-y-24">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4 px-4">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black font-display-serif tracking-tight leading-tight">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-black font-display-serif tracking-tight leading-tight">
           <LocalizedValue value={t.home.servicesSectionTitle} />
         </h2>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">

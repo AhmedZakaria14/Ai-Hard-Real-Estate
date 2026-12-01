@@ -1,3 +1,4 @@
+import { listingStatusFilters, listingStatusLabel, parseListingStatus, useListingStatuses } from '../lib/listingStatuses';
 import { CatalogPagination, useCatalogPagination } from '../components/ui/CatalogPagination';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { SearchableSelect } from '../components/ui/SearchableSelect';
@@ -69,10 +70,6 @@ interface PropertiesPageProps {
   initialFilters?: PropertyFilterParams | null;
 }
 
-function normalizeStatus(status: string): PropertyStatusFilter {
-  return status === 'for-sale' || status === 'for-rent' ? status : 'all';
-}
-
 export function PropertiesPage({
   onNavigate,
   onSelectProperty,
@@ -85,6 +82,9 @@ export function PropertiesPage({
   const t = translations[language];
   const { properties: liveProperties, propertyLoadStatus, refreshProperties } = useData();
 
+  const { statuses } = useListingStatuses();
+  const offeredStatuses = listingStatusFilters(statuses, liveProperties);
+
   // Initialize filter state from URL query parameters (falling back to initialFilters or clean defaults)
   const initialParams = useMemo(() => {
     const fromUrl = typeof window !== 'undefined'
@@ -93,7 +93,7 @@ export function PropertiesPage({
 
     return {
       searchQuery: initialFilters?.searchQuery ?? fromUrl.searchQuery,
-      status: normalizeStatus(initialFilters?.status ?? fromUrl.status),
+      status: parseListingStatus(initialFilters?.status ?? fromUrl.status),
       type: (initialFilters?.type as PropertyTypeFilter) ?? fromUrl.type,
       city: initialFilters?.city ?? fromUrl.city,
       bedroom: (initialFilters?.bedroom as PropertyBedroomFilter) ?? fromUrl.bedroom,
@@ -130,7 +130,7 @@ export function PropertiesPage({
       isPopstateRef.current = true;
       const parsed = parsePropertyQueryParams(window.location.search);
       setSearchQuery(parsed.searchQuery);
-      setStatusFilter(normalizeStatus(parsed.status));
+      setStatusFilter(parseListingStatus(parsed.status));
       setTypeFilter(parsed.type);
       setLocationFilter(parsed.city);
       setBedroomFilter(parsed.bedroom);
@@ -149,7 +149,7 @@ export function PropertiesPage({
   useEffect(() => {
     if (initialFilters) {
       if (initialFilters.searchQuery !== undefined) setSearchQuery(initialFilters.searchQuery);
-      if (initialFilters.status !== undefined) setStatusFilter(normalizeStatus(initialFilters.status));
+      if (initialFilters.status !== undefined) setStatusFilter(parseListingStatus(initialFilters.status));
       if (initialFilters.type !== undefined) setTypeFilter(initialFilters.type as PropertyTypeFilter);
       if (initialFilters.city !== undefined) setLocationFilter(initialFilters.city);
       if (initialFilters.rentalPeriod !== undefined) setRentalPeriod(initialFilters.rentalPeriod as RentalPeriod);
@@ -527,8 +527,11 @@ export function PropertiesPage({
               className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer font-medium"
             >
               <option value="all">{t.properties.filters.allStatus}</option>
-              <option value="for-sale">{t.properties.filters.forSale}</option>
-              <option value="for-rent">{t.properties.filters.forRent}</option>
+              {offeredStatuses.map(({ id }) => (
+                <option key={id} value={id}>{listingStatusLabel(id, language, statuses)}</option>
+              ))}
+              {statusFilter !== 'all' && !offeredStatuses.some(({ id }) => id === statusFilter) &&
+                <option value={statusFilter}>{listingStatusLabel(statusFilter, language, statuses)}</option>}
             </SearchableSelect>
           </div>
 
@@ -718,11 +721,7 @@ export function PropertiesPage({
 
               {statusFilter !== 'all' && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-medium">
-                  <LocalizedValue value={statusFilter === 'for-sale'
-                    ? t.properties.filters.forSale
-                    : statusFilter === 'for-rent'
-                    ? t.properties.filters.forRent
-                    : t.properties.filters.offPlan} />
+                  <LocalizedValue value={listingStatusLabel(statusFilter, language, statuses)} />
                   <button onClick={() => handleStatusFilterChange('all')} className="cursor-pointer hover:text-blue-900">
                     <X className="w-3 h-3" />
                   </button>

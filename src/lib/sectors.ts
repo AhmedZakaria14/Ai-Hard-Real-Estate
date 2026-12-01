@@ -216,3 +216,22 @@ export function getSectorName(sector: SectorDefinition, language: Language): str
 export function getSectorShortName(sector: SectorDefinition, language: Language): string {
   return sector.shortName[language];
 }
+
+const generalWhatsAppMessages = {
+  realestate: {
+    ar: 'السلام عليكم، أرغب بالاستفسار عن خدمات هارد للعقارات',
+    en: 'Hello, I would like to inquire about HARD Real Estate services.',
+  },
+  construction: {
+    ar: 'السلام عليكم، أرغب بالاستفسار عن خدمات هارد للمقاولات',
+    en: 'Hello, I would like to inquire about HARD Contracting services.',
+  },
+  hvac: {
+    ar: 'السلام عليكم، أرغب بحجز موعد صيانة أو الاستفسار عن خدمات هارد لصيانة التكييف',
+    en: 'Hello, I would like to book maintenance or inquire about HARD HVAC Maintenance services.',
+  },
+} satisfies Record<Exclude<SectorId, 'portal'>, Record<Language, string>>;
+
+export function getGeneralWhatsAppHref(sector: Exclude<SectorId, 'portal'>, phone: string, language: Language) {
+  return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(generalWhatsAppMessages[sector][language])}`;
+}

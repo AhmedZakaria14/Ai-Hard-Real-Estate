@@ -1,3 +1,4 @@
+import { CMSListingStatuses } from '../properties/CMSListingStatuses';
 import type { Language } from '../../types';
 import { CMSAdminManagement } from './CMSAdminManagement';
 import { CMSBrandingSettings } from './CMSBrandingSettings';
@@ -57,6 +58,7 @@ export function CMSSettings({ language, onExportData, onResetToDefaults, current
             <tr><td><code>hard_public_form_templates</code></td><td>{ar ? 'تعريفات وحقول نماذج الخدمة المنشورة.' : 'Published service-form schemas and fields.'}</td></tr>
             <tr><td><code>hard_media_assets</code></td><td>{ar ? 'سجل مكتبة الصور والوسائط المرفوعة.' : 'Uploaded media-library metadata.'}</td></tr>
             <tr><td><code>hard_navigation</code></td><td>{ar ? 'قوائم الهيدر والفوتر المُدارة من لوحة التحكم.' : 'Managed header/footer navigation.'}</td></tr>
+            <tr><td><code>hard_listing_statuses</code></td><td>{ar ? 'حالات عرض العقارات وتسمياتها.' : 'Property listing statuses and labels.'}</td></tr>
             <tr><td><code>hard_blog_categories</code></td><td>{ar ? 'تصنيفات المدونة بالعربية والإنجليزية.' : 'Arabic/English blog categories.'}</td></tr>
             <tr><td><code>hard_site_branding</code></td><td>{ar ? 'الهوية والشعارات وبيانات التواصل والألوان والإعدادات المنشورة/المسودة.' : 'Branding, logos, contact data, theme tokens, draft/published settings.'}</td></tr>
             <tr><td><code>hard_runtime_config</code></td><td>{ar ? 'إعدادات التشغيل مثل معاملات الحاسبات المنشورة.' : 'Runtime settings such as published calculator coefficients.'}</td></tr>
@@ -77,12 +79,7 @@ export function CMSSettings({ language, onExportData, onResetToDefaults, current
         ? 'يعمل الموقع عبر HTTPS، وتستخدم لوحة التحكم Supabase Auth. تتحقق سياسات الوصول في قاعدة البيانات من صلاحية المسؤول للعمليات الإدارية. المرفقات المرسلة مع الطلبات تُحفظ في مساحة خاصة، بينما محتوى الموقع المنشور متاح للزوار. هذا وصف للضوابط المطبقة في المشروع، ولا يوجد تصنيف رقمي معتمد لمستوى الأمان.'
         : 'The site uses HTTPS and the dashboard uses Supabase Auth. Database access policies check administrative privileges. Request attachments are stored privately, while published site content is public. This describes the project controls; no formal security rating is assigned.'}</p>
     </details>
-    <details className="rounded-xl border bg-white p-5 text-sm">
-      <summary className="cursor-pointer font-bold">{ar ? 'أنواع العقارات وحالات العرض' : 'Property types and listing statuses'}</summary>
-      <p className="mt-3 text-slate-600">{ar
-        ? 'يمكن تغيير حالة عرض عقار من «إدارة العقارات والأصول». حالات العرض مثل البيع والإيجار ثابتة في النظام. إضافة حالة عامة جديدة مثل استثمار أو حذف حالة مستخدمة يتطلب تحديث خيارات الإدارة والعرض والفلاتر ومعالجة العقارات المرتبطة بالحالة. إدارة أنواع العقارات تخص التصنيف مثل الشقق والفلل.'
-        : 'Change an individual listing status under Properties & Assets. Listing statuses such as sale and rent are built into the system. Adding an investment status or removing a used status requires updating administrative options, public views and filters, and handling existing listings. Property type management has a separate purpose, such as apartments and villas.'}</p>
-    </details>
+    {currentAdminUser?.role === 'superadmin' && <CMSListingStatuses language={language} />}
     <p className="rounded-xl border bg-white p-5 text-sm text-slate-600">{ar
       ? 'لتشخيص خطأ مسجّل، افتح سجل مراقبة الإنتاج أدناه وابحث بمعرّف التتبّع أو رمز الخطأ. افتح السجل لمعرفة العملية والتفاصيل. إذا لم تجد سجلًا، سجّل وقت الخطأ والصفحة والخطوة التي سبقت ظهوره.'
       : 'To diagnose a recorded error, search the production log below by correlation ID or error code and open the entry for details. If no entry is available, capture the time, page, and action that preceded the error.'}</p>

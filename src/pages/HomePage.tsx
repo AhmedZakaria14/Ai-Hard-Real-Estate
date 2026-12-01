@@ -140,7 +140,7 @@ export function HomePage({
               <span><LocalizedValue value={t.home.heroTag} /></span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display-serif leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display-serif leading-tight">
               <LocalizedValue value={t.home.heroTitlePrefix} /><LocalizedValue value={' '} />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-blue-400">
                 <LocalizedValue value={t.home.heroTitleHighlight} />

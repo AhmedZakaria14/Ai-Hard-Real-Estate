@@ -64,7 +64,7 @@ export function HVACHero() {
           {/* Left Column (8 cols): Eyebrow, Headline, Subheadline, Trust Badges */}
           <div className="lg:col-span-7 space-y-6 text-start">
             {/* Headline (semibold 600, never extrabold) */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight leading-[1.25]">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight leading-[1.25]">
               <LocalizedValue value={isAr ? heroContent.headlineAr : heroContent.headlineEn} />
             </h1>
 

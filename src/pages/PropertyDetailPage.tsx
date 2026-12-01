@@ -1,3 +1,4 @@
+import { listingStatusLabel, useListingStatuses } from '../lib/listingStatuses';
 import { usePageMedia } from '../lib/pageMedia';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
@@ -47,6 +48,7 @@ export function PropertyDetailPage({
   onOpenBookViewingModal,
 }: PropertyDetailPageProps) {
   const propertyTypes = usePropertyTypes();
+  const { statuses } = useListingStatuses();
   const coordinates = property.location?.coordinates;
   const hasMapPin = coordinates && Number.isFinite(coordinates.lat) && Number.isFinite(coordinates.lng) &&
     Math.abs(coordinates.lat) <= 90 && Math.abs(coordinates.lng) <= 180 && (coordinates.lat !== 0 || coordinates.lng !== 0);
@@ -97,11 +99,7 @@ export function PropertyDetailPage({
         <div className="space-y-3 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={property.status === 'for-sale' ? 'gradient' : 'dark'}>
-              <LocalizedValue value={property.status === 'for-sale'
-                ? t.properties.filters.forSale
-                : property.status === 'for-rent'
-                ? t.properties.filters.forRent
-                : t.properties.filters.offPlan} />
+              <LocalizedValue value={listingStatusLabel(property.status, language, statuses)} />
             </Badge>
             <Badge variant="outline"><LocalizedValue value={getPropertyTypeLabel(property.type, language, propertyTypes)} /></Badge>
             <span className="text-xs text-slate-400"><InterfaceText id="realestate.PropertyDetailPage.k1f5vh56" source="ID: " /><LocalizedValue value={property.id} /></span>

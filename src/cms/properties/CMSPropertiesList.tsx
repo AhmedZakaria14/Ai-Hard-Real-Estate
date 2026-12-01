@@ -1,3 +1,4 @@
+import { listingStatusFilters, listingStatusLabel, useListingStatuses } from '../../lib/listingStatuses';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { usePropertyTypes } from '../../lib/usePropertyTypes';
 import React, { useState, useMemo } from 'react';
@@ -81,6 +82,7 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
   language,
 }) => {
   const propertyTypes = usePropertyTypes();
+  const { statuses } = useListingStatuses();
   const isAr = language === 'ar';
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -237,11 +239,9 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
             className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
           >
             <option value="all">{isAr ? 'جميع حالات العرض' : 'All Statuses'}</option>
-            <option value="for-sale">{isAr ? 'للبيع (For Sale)' : 'For Sale'}</option>
-            <option value="for-rent">{isAr ? 'للإيجار (For Rent)' : 'For Rent'}</option>
-            <option value="off-plan">{isAr ? 'على الخارطة (Off-Plan)' : 'Off-Plan'}</option>
-            <option value="exclusive">{isAr ? 'عقار حصري (Exclusive)' : 'Exclusive'}</option>
-            <option value="new-launch">{isAr ? 'إطلاق حديث (New Launch)' : 'New Launch'}</option>
+            {listingStatusFilters(statuses, properties).map(({ id }) => (
+              <option key={id} value={id}>{listingStatusLabel(id, language, statuses)}</option>
+            ))}
           </SearchableSelect>
 
           {/* City Filter */}
@@ -403,7 +403,7 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
                     {/* Status Toggle */}
                     <td className="py-3 px-3 text-center whitespace-nowrap">
                       <SearchableSelect
-                        value={prop.status}
+                        value={listingStatusLabel(prop.status, language, statuses)}
                         onChange={(e) => onQuickStatusChange(prop, e.target.value as ListingStatus)}
                         className={`text-[11px] font-bold py-1 px-2 rounded-lg border cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-500 ${
                           prop.status === 'for-sale'
@@ -415,11 +415,10 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
                             : 'bg-purple-50 text-purple-800 border-purple-200'
                         }`}
                       >
-                        <option value="for-sale">{isAr ? 'للبيع' : 'For Sale'}</option>
-                        <option value="for-rent">{isAr ? 'للإيجار' : 'For Rent'}</option>
-                        <option value="off-plan">{isAr ? 'على الخارطة' : 'Off-Plan'}</option>
-                        <option value="exclusive">{isAr ? 'حصري' : 'Exclusive'}</option>
-                        <option value="new-launch">{isAr ? 'إطلاق جديد' : 'New Launch'}</option>
+                        {statuses.filter(({ id, active }) => active || id === prop.status).map(({ id }) => (
+                          <option key={id} value={id}>{listingStatusLabel(id, language, statuses)}</option>
+                        ))}
+                        {!statuses.some(({ id }) => id === prop.status) && <option value={prop.status}>{prop.status}</option>}
                       </SearchableSelect>
                     </td>
 
@@ -516,7 +515,7 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
                       ? 'bg-sky-600/90 text-white'
                       : 'bg-blue-600/90 text-white'
                   }`}>
-                    {prop.status}
+                    {listingStatusLabel(prop.status, language, statuses)}
                   </span>
                 </div>
 
