@@ -25,11 +25,7 @@ export function HVACEmergencyBanner() {
         <div className="bg-[#034DA2] border border-white/25 rounded-2xl p-8 sm:p-12 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-start">
           <div className="space-y-3 max-w-2xl">
             {/* Urgent Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F97316]/20 border border-[#F97316]/40 text-[#F97316] text-xs font-semibold">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F97316]"></span>
-              </span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/30 text-white text-xs font-semibold">
               <span><LocalizedValue value={pick(T.emergencyBanner.badge, language)} /></span>
             </div>
 
@@ -37,7 +33,7 @@ export function HVACEmergencyBanner() {
               <LocalizedValue value={pick(T.emergencyBanner.title, language)} />
             </h2>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-white leading-relaxed">
               <LocalizedValue value={pick(T.emergencyBanner.desc, language)} />
             </p>
           </div>

@@ -236,16 +236,16 @@ City: ${cityName}`;
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="z-10 flex shrink-0 items-center justify-between bg-[#1E293B] px-4 py-4 text-white sm:px-6 sm:py-5">
+        <div className="z-10 flex shrink-0 items-center justify-between bg-[#034DA2] px-4 py-4 text-white sm:px-6 sm:py-5">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#0EA5E9]/20 text-[#0EA5E9]">
+            <div className="p-2 rounded-xl bg-white/15 text-white">
               <CalendarIcon className="w-5 h-5" />
             </div>
             <div>
               <h3 id={titleId} className="font-semibold text-base sm:text-lg">
                 <LocalizedValue value={isAr ? bookingCopy.modalTitleAr : bookingCopy.modalTitleEn} />
               </h3>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-white">
                 <LocalizedValue value={isAr ? bookingCopy.modalSubtitleAr : bookingCopy.modalSubtitleEn} />
               </p>
             </div>
@@ -256,7 +256,7 @@ City: ${cityName}`;
             onClick={closeBookingModal}
             aria-label={isAr ? 'إغلاق نافذة حجز خدمة التكييف' : 'Close booking dialog'}
             title={isAr ? 'إغلاق نافذة الحجز' : 'Close booking dialog'}
-            className="p-2.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1E293B] transition-colors cursor-pointer shrink-0"
+            className="p-2.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#034DA2] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </ManagedButton>

@@ -612,7 +612,7 @@ export const T = {
   footer: {
     aboutText: {
       en: 'HARD HVAC Maintenance is a division of HARD Group, providing cooling and ventilation services to international standards.',
-      ar: 'هارد لصيانة التكييف هي أحد قطاعات مجموعة هارد، ريادة وطنية في خدمات التبريد والتهوية بأرقى المعايير العالمية.',
+      ar: 'هارد لصيانة التكييف هي إحدى قطاعات مجموعة هارد، ريادة وطنية في خدمات التبريد والتهوية بأرقى المعايير العالمية.',
     },
     quickLinks: {
       en: 'Quick Navigation',

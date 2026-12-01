@@ -4,27 +4,6 @@ import React from 'react';
 import { Language } from '../../types';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 
-export function usePublishedBrandEmblem(sector: 'portal' | 'realestate' | 'construction' | 'hvac', variant: 'light' | 'dark') {
-  const { getEffectiveSettings } = useSiteSettings();
-  const settings = getEffectiveSettings(sector);
-  return (variant === 'light' ? settings.logoUrlLight : settings.logoUrlDark) || '/hard-official.png';
-}
-
-const sectorWordmarks = {
-  realestate: {
-    ar: { name: 'هارد للعقارات', tagline: 'تسويق ووساطة فاخرة' },
-    en: { name: 'HARD Realestate', tagline: 'Luxury Marketing & Brokerage' },
-  },
-  construction: {
-    ar: { name: 'هارد للمقاولات', tagline: 'مقاولات عامة وإنشائية' },
-    en: { name: 'HARD Contracting', tagline: 'General Contracting & Construction' },
-  },
-  hvac: {
-    ar: { name: 'هارد لصيانة التكييف', tagline: 'صيانة احترافية' },
-    en: { name: 'HARD HVAC Maintenance', tagline: 'Professional Maintenance' },
-  },
-} as const;
-
 interface BrandLogoProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   showText?: boolean;
@@ -34,6 +13,8 @@ interface BrandLogoProps {
   isIconOnly?: boolean;
   compactTagline?: boolean;
   standardWordmark?: boolean;
+  nameOverride?: string;
+  taglineOverride?: string;
   sector?: 'portal' | 'realestate' | 'construction' | 'hvac';
 }
 
@@ -46,6 +27,8 @@ export function BrandLogo({
   isIconOnly = false,
   compactTagline = false,
   standardWordmark = false,
+  nameOverride,
+  taglineOverride,
   sector = 'realestate',
 }: BrandLogoProps) {
   let settings;
@@ -90,16 +73,16 @@ export function BrandLogo({
     ? 'تسويق ووساطة عقارية فاخرة'
     : 'Marketing & Luxury Brokerage';
 
-  const wordmark = standardWordmark && sector !== 'portal' ? { name: brandName, tagline } : null;
+  const wordmark = standardWordmark;
 
   return (
     <div className={`flex items-center gap-3 select-none ${className}`}>
       {/* Official Emblem */}
-      <div className={`relative shrink-0 ${currentSize.h} flex items-center justify-center overflow-visible px-1 py-1 transition-transform duration-200 group-hover:scale-105`}>
+      <div className={`relative shrink-0 ${currentSize.h} flex items-center justify-center px-1.5 py-1.5 ${variant === 'light' ? 'rounded-lg bg-white' : ''} transition-transform duration-200 group-hover:scale-105`}>
         <ManagedImg copyScope="realestate.BrandLogo"
           src={logoSrc}
-          alt={wordmark?.name ?? brandName}
-          className={`max-h-full w-auto object-contain object-center max-w-[min(10rem,32vw)] shrink-0 drop-shadow-xs`}
+          alt={nameOverride ?? brandName}
+          className={`block h-full w-auto object-contain object-center max-w-[min(10rem,32vw)] shrink-0 drop-shadow-xs`}
           loading="eager"
           decoding="async"
           onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/hard-official.png')) currentTarget.src = '/hard-official.png'; }}
@@ -113,7 +96,7 @@ export function BrandLogo({
             <span
               className={`font-bold tracking-tight font-display-serif ${wordmark ? 'text-sm sm:text-base ' + (variant === 'light' ? 'text-white' : 'text-[#0076BB]') : currentSize.textClass + (variant === 'light' ? ' text-white' : ' text-slate-900')}`}
             >
-              <LocalizedValue value={wordmark?.name ?? brandName} />
+              <LocalizedValue value={nameOverride ?? brandName} />
             </span>
           </div>
           <span
@@ -121,7 +104,7 @@ export function BrandLogo({
               variant === 'light' ? 'text-sky-300/80' : wordmark ? 'text-slate-600' : 'text-slate-500'
             }`}
           >
-            <LocalizedValue value={wordmark?.tagline ?? tagline} />
+            <LocalizedValue value={taglineOverride ?? tagline} />
           </span>
         </div>
       )}

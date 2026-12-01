@@ -497,10 +497,10 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {(['skeleton', 'commercial', 'deluxe', 'superLuxury'] as const).map((lvl) => (
                     <div key={lvl} className="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
-                      <span className="text-xs font-bold text-blue-400 capitalize">{lvl}</span>
+                      <span className="text-xs font-bold text-white capitalize">{lvl}</span>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <span className="block text-[10px] text-slate-400">Finishing (SAR/m²)</span>
+                          <span className="block text-[10px] text-white">Finishing (SAR/m²)</span>
                           <input
                             type="number"
                             value={constDraft.coefficients.finishingLevels[lvl]?.baseFinishingPerM2 ?? 0}
@@ -520,7 +520,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                           />
                         </div>
                         <div>
-                          <span className="block text-[10px] text-slate-400">MEP (SAR/m²)</span>
+                          <span className="block text-[10px] text-white">MEP (SAR/m²)</span>
                           <input
                             type="number"
                             value={constDraft.coefficients.finishingLevels[lvl]?.mepPerM2 ?? 0}

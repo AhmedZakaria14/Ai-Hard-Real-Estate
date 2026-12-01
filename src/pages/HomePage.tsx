@@ -136,7 +136,7 @@ export function HomePage({
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full space-y-10 overflow-visible">
           <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-blue-200 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-white shadow-sm">
               <span><LocalizedValue value={t.home.heroTag} /></span>
             </div>
 
@@ -261,9 +261,7 @@ export function HomePage({
         <div className="bg-hard-gradient text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">
             <div className="flex items-center gap-3">
-              <div className="shrink-0 rounded-xl border border-white/75 bg-white p-2 shadow-sm">
-                <BrandLogo size="xs" language={language} variant="dark" isIconOnly />
-              </div>
+              <BrandLogo size="md" language={language} variant="light" isIconOnly />
               <span className="text-xs font-bold tracking-wider uppercase text-blue-100">
                 {language === 'en' ? <InterfaceText id="realestate.HomePage.k1kzx879" source="Sell or Lease with HARD" /> : <InterfaceText id="realestate.HomePage.k1mk62gy" source="اعرض عقارك للبيع أو الإيجار" />}
               </span>
@@ -271,7 +269,7 @@ export function HomePage({
             <h3 className="text-2xl sm:text-3xl font-extrabold font-display-serif">
               <LocalizedValue value={t.home.marketingBannerTitle} />
             </h3>
-            <p className="text-xs sm:text-sm text-blue-50 leading-relaxed">
+            <p className="text-xs sm:text-sm text-white leading-relaxed">
               <LocalizedValue value={t.home.marketingBannerSubtitle} />
             </p>
           </div>
@@ -393,7 +391,7 @@ export function HomePage({
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Badge variant="primary">{language === 'en' ? <InterfaceText id="realestate.HomePage.k1k7jzz2" source="Exclusive Master Project" /> : <InterfaceText id="realestate.HomePage.k1j15a47" source="مشروع تطويري حصري" />}</Badge>
-                  <span className="text-xs text-blue-300 font-medium"><LocalizedValue value={getLocalizedText(spotlightProject.developer, language)} /></span>
+                  <span className="text-xs text-white font-medium"><LocalizedValue value={getLocalizedText(spotlightProject.developer, language)} /></span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-extrabold font-display-serif">
@@ -414,7 +412,7 @@ export function HomePage({
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="p-3.5 bg-white/10 rounded-2xl border border-white/15">
                     <span className="text-[11px] text-slate-400 block font-medium"><LocalizedValue value={t.projects.startingFrom} />:</span>
-                    <strong className="text-base sm:text-lg text-blue-400 font-display-serif">
+                    <strong className="text-base sm:text-lg text-white font-display-serif">
                       <LocalizedValue value={spotlightProject.startingPriceSAR} />
                     </strong>
                   </div>
@@ -430,7 +428,7 @@ export function HomePage({
                     </strong>
                     <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
                       <span><LocalizedValue value={t.projects.progress} />: <LocalizedValue value={spotlightProject.progressPercentage ?? 0} />%</span>
-                      <span className="text-blue-400 font-semibold"><LocalizedValue value={t.projects.underConstruction} /></span>
+                      <span className="text-white font-semibold"><LocalizedValue value={t.projects.underConstruction} /></span>
                     </div>
                   </div>
                 </div>

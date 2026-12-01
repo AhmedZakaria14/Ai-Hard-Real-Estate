@@ -3,7 +3,7 @@ import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg, ManagedButton, ManagedA } from '../components/ui/ManagedElements';
 import { defaultGroupPortal, groupPortalSection } from '../lib/groupPortalContent';
 import { subscribeSectorSection } from '../lib/db/hardSectorSections';
-import { usePublishedBrandEmblem } from '../components/ui/BrandLogo';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import React, { useState } from 'react';
 import {
@@ -41,9 +41,12 @@ export function GroupPortalDashboard({
   const { getEffectiveSettings } = useSiteSettings();
   const brand = getEffectiveSettings('portal');
   const hasPublishedBrand = Date.parse(brand.updatedAt) > 0;
-  const portalName = hasPublishedBrand ? brand.siteName[language] : language === 'ar' ? content.titleAr : content.titleEn;
-  const portalSubtitle = hasPublishedBrand ? brand.tagline[language] : language === 'ar' ? content.subtitleAr : content.subtitleEn;
-  const emblem = usePublishedBrandEmblem('portal', 'light');
+  const publishedName = hasPublishedBrand ? brand.siteName[language] : language === 'ar' ? content.titleAr : content.titleEn;
+  const publishedSubtitle = hasPublishedBrand ? brand.tagline[language] : language === 'ar' ? content.subtitleAr : content.subtitleEn;
+  const portalName = language === 'en' && /^hard group$/i.test(publishedName.trim()) ? 'HARD Group' : publishedName;
+  const portalSubtitle = language === 'en' && /^(group portal|leading real estate, construction & hvac solutions in saudi arabia)$/i.test(publishedSubtitle.trim())
+    ? 'Group Portal'
+    : publishedSubtitle;
   const isAr = language === 'ar';
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
@@ -94,23 +97,14 @@ export function GroupPortalDashboard({
       <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* HARD Group Logo and Title with Corporate Group Portal underneath */}
-          <div className="flex items-center gap-3">
-            <div className="relative h-12 sm:h-14 w-auto flex items-center justify-center">
-              <ManagedImg copyScope="portal.GroupPortalDashboard"
-                src={emblem} onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/hard-official.png')) currentTarget.src = '/hard-official.png'; }}
-                alt={portalName}
-                className="h-10 sm:h-12 w-auto object-contain drop-shadow-xs"
-              />
-            </div>
-            <div className="flex flex-col justify-center text-start">
-              <span className="font-display-serif font-black text-lg sm:text-xl text-sky-600 tracking-tight leading-tight">
-                <LocalizedValue value={portalName} />
-              </span>
-              <span className="text-xs sm:text-sm font-semibold text-slate-700 leading-tight">
-                <LocalizedValue value={portalSubtitle} />
-              </span>
-            </div>
-          </div>
+          <BrandLogo
+            sector="portal"
+            language={language}
+            standardWordmark
+            nameOverride={portalName}
+            taglineOverride={portalSubtitle}
+            className="text-start"
+          />
 
           {/* Right Actions: Language Switcher */}
           <div className="flex items-center gap-3">

@@ -114,7 +114,7 @@ export const CMSAuth: React.FC<CMSAuthProps> = ({
             {isResetMode ? <KeyRound className="w-7 h-7 text-white" /> : <ShieldCheck className="w-7 h-7 text-white" />}
           </div>
           <div className="pt-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-[11px] font-bold tracking-wider uppercase border border-blue-500/20 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 text-white text-[11px] font-bold tracking-wider uppercase border border-blue-500/20 mb-2">
               <Sparkles className="w-3 h-3" />
               <span>{isAr ? 'بوابة إدارة المجموعة' : 'HARD Enterprise CMS'}</span>
             </div>
@@ -177,7 +177,7 @@ export const CMSAuth: React.FC<CMSAuthProps> = ({
                       setIsResetMode(true);
                       setError(null);
                     }}
-                    className="text-[11px] font-semibold text-blue-400 hover:text-blue-300 transition-colors cursor-pointer"
+                    className="text-[11px] font-semibold text-white hover:underline transition-colors cursor-pointer"
                   >
                     {isAr ? 'نسيت كلمة المرور؟' : 'Forgot Password?'}
                   </button>

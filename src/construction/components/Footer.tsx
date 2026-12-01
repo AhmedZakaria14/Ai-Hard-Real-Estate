@@ -32,14 +32,14 @@ export function Footer({ onNavigate }: FooterProps) {
   const isAr = language === 'ar';
 
   return (
-    <footer className="bg-[#034DA2] text-blue-50/80 border-t border-blue-700/70 text-xs">
+    <footer className="bg-[#034DA2] text-white border-t border-blue-700/70 text-xs">
       {/* Main Footer Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 text-start">
         {/* Col 1: Brand & Tagline */}
         <div className="space-y-4 lg:col-span-1">
           <BrandLogo sector="construction" size="md" language={language} variant="light" standardWordmark />
 
-          <p className="text-sm leading-relaxed text-blue-50">
+          <p className="text-sm leading-relaxed text-white">
             {isAr ? <>
               <span className="block">ريادة الهندسة الإنشائية وتسليم المفتاح</span>
               <span className="block">في المنطقة الشرقية. نبني معالم الحاضر</span>
@@ -51,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </>}
           </p>
           <div className="space-y-2">
-            <p className="font-semibold text-blue-50">{isAr ? 'تابعنا على' : 'Follow us on'}</p>
+            <p className="font-semibold text-white">{isAr ? 'تابعنا على' : 'Follow us on'}</p>
             <div className="flex gap-2.5">
               <a href={socialLinks.instagram || 'https://www.instagram.com/hardgrp'} target="_blank" rel="noopener noreferrer"
                 aria-label="Instagram" className="grid size-9 place-items-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20">
@@ -106,7 +106,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </button>
               </li>
               <li>
-                <a href="#contact" className="font-bold text-white transition-colors hover:text-sky-200">
+                <a href="#contact" className="font-bold text-white transition-colors hover:text-white">
                   {isAr ? 'اتصل بنا' : 'Contact us'}
                 </a>
               </li>
@@ -120,15 +120,15 @@ export function Footer({ onNavigate }: FooterProps) {
             {isAr ? <InterfaceText id="construction.Footer.kdz0pb2" source="الاعتمادات والضمانات" /> : <InterfaceText id="construction.Footer.kvq1eq5" source="Credentials & Codes" />}
           </h4>
           <ul className="space-y-2 text-xs">
-            <li className="flex items-center gap-2 text-blue-50/85">
+            <li className="flex items-center gap-2 text-white">
               <Award className="w-4 h-4 text-[#009ee2] shrink-0" />
               <span>{isAr ? <InterfaceText id="construction.Footer.kpt0223" source="تصنيف معتمد" /> : <InterfaceText id="construction.Footer.kqahmhm" source="Certified classification" />}</span>
             </li>
-            <li className="flex items-center gap-2 text-blue-50/85">
+            <li className="flex items-center gap-2 text-white">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               <span><LocalizedValue value={t.credentials.sbc} /></span>
             </li>
-            <li className="flex items-center gap-2 text-blue-50/85">
+            <li className="flex items-center gap-2 text-white">
               <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
               <span><LocalizedValue value={t.credentials.warranty} /></span>
             </li>
@@ -167,7 +167,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
       {/* Sub-Footer Copyright */}
       <div className="border-t border-white/20 py-6 bg-[#034DA2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-blue-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-white">
           <div>
             {isAr ? <InterfaceText id="construction.Footer.k1nnp6oa" source="جميع الحقوق محفوظة. هارد للمقاولات@٢٠٢٦" /> : <InterfaceText id="construction.Footer.ko2a357" source="Copyright. HARD Contracting@2026" />}
           </div>

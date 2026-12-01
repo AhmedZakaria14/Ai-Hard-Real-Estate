@@ -112,7 +112,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
   const footerLinks = hasManagedFooter ? managedFooterLinks : fallbackFooterLinks;
 
   return (
-    <footer className="bg-[#034DA2] text-blue-50 border-t border-blue-700/70 mt-20">
+    <footer className="bg-[#034DA2] text-white border-t border-blue-700/70 mt-20">
       {/* 4-Column Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
@@ -127,7 +127,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
               <BrandLogo size="md" language={language} variant="light" />
             </ManagedA>
 
-            <p className="text-sm text-blue-50 leading-relaxed text-pretty">
+            <p className="text-sm text-white leading-relaxed text-pretty">
               {isAr
                 ? <InterfaceText id="realestate.Footer.ko6mw4a" source="نحن في مؤسسة هارد للعقارات نرسم ملامح جديدة للتميز العقاري؛ لنكون منصتكم الأولى للوساطة والتسويق العقاري الفاخر. نلبي تطلعات كافة شرائح العملاء بأعلى معايير الاحترافية." />
                 : <InterfaceText id="realestate.Footer.kvvujnq" source="At HARD Real Estate, we are shaping a new standard of excellence as your first choice for luxury real estate brokerage and marketing. We serve clients of every kind with the highest standards of professionalism." />}
@@ -140,7 +140,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
               </span>
             </p>
             {brand.footerContent.crNumber && (
-              <p className="text-xs text-blue-50">
+              <p className="text-xs text-white">
                 {isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{brand.footerContent.crNumber}</bdi>
               </p>
             )}
@@ -188,7 +188,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
                     : undefined}
                   target={item.external && item.newTab ? '_blank' : undefined}
                   rel={item.external && item.newTab ? 'noopener noreferrer' : undefined}
-                  className="inline-block py-0.5 text-slate-300 hover:text-blue-400 focus-visible:underline"
+                  className="inline-block py-0.5 text-slate-300 hover:text-white focus-visible:underline"
                 >
                   <LocalizedValue value={item.label} />
                 </a>
@@ -204,29 +204,29 @@ export function Footer({ onNavigate, language }: FooterProps) {
 
             <div className="space-y-2.5 text-xs text-slate-300 pb-2">
               <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
                 <span className="leading-snug">
                   <LocalizedValue value={brand.office.address[language]} />
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-white shrink-0" />
                 <a
                   href={'tel:' + brand.supportPhone.replace(/\s/g, '')}
                   dir="ltr"
-                  className="hover:text-blue-400 transition-colors font-medium text-left"
+                  className="hover:underline transition-colors font-medium text-left"
                 >
                   <bdi dir="ltr"><LocalizedValue value={brand.supportPhone} /></bdi>
                 </a>
               </div>
 
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-white shrink-0" />
                 <a
                   href={'mailto:' + brand.contactEmail}
                   dir="ltr"
-                  className="hover:text-blue-400 transition-colors"
+                  className="hover:underline transition-colors"
                 >
                   {brand.contactEmail}
                 </a>
@@ -252,12 +252,12 @@ export function Footer({ onNavigate, language }: FooterProps) {
               <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-1 font-ui-sans">
                 <LocalizedValue value={t.footer.newsletterTitle} />
               </h5>
-              <p className="text-[11px] text-slate-400 leading-relaxed mb-2">
+              <p className="text-[11px] text-white leading-relaxed mb-2">
                 <LocalizedValue value={t.footer.newsletterSubtitle} />
               </p>
 
               {subscribed ? (
-                <div className="p-3 bg-blue-950/60 border border-blue-800/80 rounded-xl text-blue-200 text-xs space-y-1 animate-in fade-in">
+                <div className="p-3 bg-blue-950/60 border border-blue-800/80 rounded-xl text-white text-xs space-y-1 animate-in fade-in">
                   <div className="flex items-center gap-1.5 font-semibold text-white">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                     <span>{language === 'en' ? <InterfaceText id="realestate.Footer.kusah51" source="Subscribed" /> : <InterfaceText id="realestate.Footer.k1qag4p3" source="تم الاشتراك" />}</span>
@@ -296,7 +296,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
           </div>
         </div>
 
-        <p className="mt-8 border-t border-white/20 pt-6 text-center text-xs text-blue-100"><LocalizedValue value={t.footer.copyright} /></p>
+        <p className="mt-8 border-t border-white/20 pt-6 text-center text-xs text-white"><LocalizedValue value={t.footer.copyright} /></p>
       </div>
     </footer>
   );

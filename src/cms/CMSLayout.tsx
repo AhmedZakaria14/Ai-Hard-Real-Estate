@@ -287,7 +287,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
             <span className="font-bold text-sm text-white font-display-serif block">
               HARD Real Estate
             </span>
-            <span className="text-[10px] text-blue-400 font-semibold block">
+            <span className="text-[10px] text-white font-semibold block">
               CMS Portal
             </span>
           </div>
@@ -350,7 +350,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
                   <div className="font-extrabold text-white text-sm font-display-serif tracking-tight flex items-center gap-1.5">
                     <span>HARD Real Estate</span>
                   </div>
-                  <span className="text-[10px] text-blue-400 font-bold uppercase tracking-wider block">
+                  <span className="text-[10px] text-white font-bold uppercase tracking-wider block">
                     {isAr ? "بوابة الإدارة السحابية" : "Enterprise CMS"}
                   </span>
                 </div>
@@ -445,7 +445,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
               sidebarCollapsed ? "justify-center px-2" : ""
             }`}
           >
-            <ExternalLink className="w-4 h-4 text-blue-400 shrink-0" />
+            <ExternalLink className="w-4 h-4 text-white shrink-0" />
             {!sidebarCollapsed && (
               <span>{isAr ? "معاينة الموقع الحي" : "View Live Website"}</span>
             )}
@@ -454,7 +454,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
           {/* Admin Info */}
           {!sidebarCollapsed && (
             <div className="p-3 rounded-2xl bg-slate-900/60 border border-slate-800/60 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-blue-600/30 text-blue-400 font-bold flex items-center justify-center text-xs shrink-0">
+              <div className="w-8 h-8 rounded-full bg-blue-600/30 text-white font-bold flex items-center justify-center text-xs shrink-0">
                 {adminUser.name.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">

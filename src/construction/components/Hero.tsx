@@ -149,7 +149,7 @@ export function Hero() {
                   <div className="font-bold text-base sm:text-lg font-display-serif">
                     {isAr ? <InterfaceText id="construction.Hero.kcxn4lj" source="أبراج هارد بزنس سنتر" /> : <InterfaceText id="construction.Hero.keq3ghv" source="HARD Business Center Towers" />}
                   </div>
-                  <div className="text-[11px] text-sky-200">
+                  <div className="text-[11px] text-white">
                     {isAr ? <InterfaceText id="construction.Hero.k17k7yms" source="أبراج تجارية وإدارية" /> : <InterfaceText id="construction.Hero.k1h7a7l8" source="Commercial & Corporate Towers" />}
                   </div>
                 </div>
@@ -178,7 +178,7 @@ export function Hero() {
               {/* Free Consultation Callout Bar */}
               <div className="bg-[#009ee2] text-white rounded-2xl p-3 sm:p-3.5 flex items-center justify-between gap-3 shadow-md shadow-[#009ee2]/20">
                 <div className="text-start space-y-0.5">
-                  <div className="text-[10px] text-sky-100">
+                  <div className="text-[10px] text-white">
                     {isAr ? <InterfaceText id="construction.Hero.kqzl9sg" source="هل تخطط لمشروع جديد؟" /> : <InterfaceText id="construction.Hero.k12waqfx" source="Planning a New Project?" />}
                   </div>
                   <div className="text-xs sm:text-sm font-black">

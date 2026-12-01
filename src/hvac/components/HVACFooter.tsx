@@ -11,6 +11,7 @@ import {
   ArrowUp,
   Building,
 } from 'lucide-react';
+import { useHVACNavigation } from '../context/useHVACNavigation';
 import { useHVAC } from '../context/HVACContext';
 import { HVACBrandLockup } from './HVACBrandLockup';
 import { pick } from '../translations';
@@ -24,6 +25,8 @@ interface HVACFooterProps {
 export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
   const { hvac: T } = useTextOverride();
   const { language, isAr, operatingHours } = useHVAC();
+
+  const { footerLinks } = useHVACNavigation();
 
   return (
     <footer className="bg-white border-t border-slate-200/80 pt-16 pb-8 text-start">
@@ -79,41 +82,18 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
               <LocalizedValue value={pick(T.footer.quickLinks, language)} />
             </h4>
             <ul className="space-y-2 text-xs text-slate-600">
-              <li>
-                <a href="#services" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.footer.servicesLink, language)} />
-                </a>
-              </li>
-              <li>
-                <a href="#why-us" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.nav.whyUs, language)} />
-                </a>
-              </li>
-              <li>
-                <a href="#work" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.footer.galleryLink, language)} />
-                </a>
-              </li>
-              <li>
-                <a href="#checklist" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.nav.checklist, language)} />
-                </a>
-              </li>
-              <li>
-                <a href="#reviews" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.nav.reviews, language)} />
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.nav.faq, language)} />
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-[#0EA5E9] transition-colors">
-                  <LocalizedValue value={pick(T.footer.contactLink, language)} />
-                </a>
-              </li>
+              {footerLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    target={link.newTab ? '_blank' : undefined}
+                    rel={link.newTab ? 'noopener noreferrer' : undefined}
+                    className="hover:text-[#034DA2] transition-colors"
+                  >
+                    <LocalizedValue value={link.label} />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

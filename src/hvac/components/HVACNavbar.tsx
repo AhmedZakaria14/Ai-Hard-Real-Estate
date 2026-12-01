@@ -6,15 +6,9 @@ import React, { useState, useEffect } from 'react';
 import {
   Globe,
   Calendar,
+  Layers,
   Menu,
   X,
-  Layers,
-  Wrench,
-  ShieldCheck,
-  Star,
-  HelpCircle,
-  Mail,
-  ListChecks,
   ThermometerSnowflake,
 } from 'lucide-react';
 
@@ -23,7 +17,7 @@ import { BrandLogo } from '../../components/ui/BrandLogo';
 import { pick } from '../translations';
 import { PageId } from '../../types';
 import { handleSemanticClick } from '../../lib/navigation';
-import { subscribeNavigationDoc, type NavigationDoc } from '../../lib/cmsNavigationManager';
+import { useHVACNavigation } from '../context/useHVACNavigation';
 
 interface HVACNavbarProps {
   onNavigatePage?: (page: PageId) => void;
@@ -54,26 +48,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const [publishedMenu, setPublishedMenu] = useState<NavigationDoc | null>(null);
-  useEffect(() => subscribeNavigationDoc('header_hvac', setPublishedMenu), []);
-
-  const fallbackNav = [
-    { href: '#services', label: pick(T.nav.services, language), icon: Wrench },
-    { href: '#why-us', label: pick(T.nav.whyUs, language), icon: ShieldCheck },
-    { href: '#work', label: pick(T.nav.work, language), icon: Layers },
-    { href: '#checklist', label: pick(T.nav.checklist, language), icon: ListChecks },
-    { href: '#reviews', label: pick(T.nav.reviews, language), icon: Star },
-    { href: '#faq', label: pick(T.nav.faq, language), icon: HelpCircle },
-    { href: '#contact', label: pick(T.nav.contact, language), icon: Mail },
-  ];
-  const navLinks = publishedMenu
-    ? publishedMenu.items.filter((item) => item.isVisible).sort((a, b) => a.order - b.order).map((item) => {
-      const href = item.targetPath.startsWith('/hvac#') ? item.targetPath.slice('/hvac'.length) : item.targetPath;
-      return { id: item.id, href, label: item.label[language], icon: fallbackNav.find((link) => link.href === href)?.icon,
-        newTab: item.openInNewTab };
-    })
-    : fallbackNav.map((link) => ({ ...link, id: link.href, newTab: false }));
-
+  const { menuLinks } = useHVACNavigation();
 
   return (
     <header
@@ -104,7 +79,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
-          {navLinks.filter((link) => publishedMenu || link.href !== '#faq').map((link) => (
+          {menuLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
@@ -170,7 +145,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-200 p-4 space-y-4 shadow-lg animate-in slide-in-from-top-4 duration-200">
           <nav className="flex flex-col space-y-2 text-start">
-            {navLinks.map((link) => {
+            {menuLinks.map((link) => {
               const Icon = link.icon || ThermometerSnowflake;
               return (
                 <a

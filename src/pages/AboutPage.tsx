@@ -287,7 +287,7 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
         <h3 className="text-xl sm:text-2xl font-bold font-display-serif">
           {language === 'en' ? <InterfaceText id="realestate.AboutPage.kmka5b8" source="Ready to Work with HARD Real Estate?" /> : <InterfaceText id="realestate.AboutPage.k13opqhu" source="جاهز للبدء مع هارد للعقارات؟" />}
         </h3>
-        <p className="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
+        <p className="text-xs sm:text-sm text-white max-w-lg mx-auto">
           {language === 'en'
             ? <InterfaceText id="realestate.AboutPage.k5djckw" source="Connect with a senior brokerage advisor today for tailored acquisition and listing solutions." />
             : <InterfaceText id="realestate.AboutPage.k1cmfebg" source="تواصل مع أحد كبار مستشارينا اليوم للحصول على حلول شراء واستثمار مخصصة." />}
