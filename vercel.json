@@ -4,6 +4,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/media/catalog/cms-media/f9b513b0-c248-4914-b033-4fd69b9467b6/1st_proj.jpg",
+      "destination": "/optimized/aziziyah-project.webp"
+    },
+    {
       "source": "/media/catalog/:assetPath*",
       "destination": "https://vlpdiyicmupghfcualoe.supabase.co/storage/v1/object/public/hard-public-catalog/:assetPath*"
     },

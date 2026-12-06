@@ -83,6 +83,15 @@ export function validateFormPayload(
   if (payload.formType === 'newsletter_signup') {
     return errors;
   }
+  if (payload.formType === 'list_property' && payload.sector === 'realestate') {
+    const hasLocation = [payload.details?.mapAddress, payload.details?.shortAddress]
+      .some((value) => typeof value === 'string' && value.trim().length > 0);
+    if (!hasLocation) {
+      errors.propertyLocation = isAr
+        ? 'حدد موقع العقار على الخريطة أو أدخل العنوان المختصر.'
+        : 'Pin the property location or enter the short address.';
+    }
+  }
   if (payload.formType === 'book_viewing') {
     const date = payload.details?.preferredDate;
     const parsed = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(date + 'T12:00:00Z') : null;
