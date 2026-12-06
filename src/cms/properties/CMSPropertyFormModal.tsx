@@ -1,3 +1,4 @@
+import { getLocalizedText } from '../../lib/utils';
 import { listingStatusLabel, useListingStatuses } from '../../lib/listingStatuses';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { usePropertyTypes } from '../../lib/usePropertyTypes';
@@ -132,7 +133,11 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
     setBathrooms(initialData?.bathrooms ?? '');
     setAreaSqM(initialData?.areaSqM ?? (initialData?.areaSqFt ? Math.round(initialData.areaSqFt / 10.7639) : ''));
     setYearBuilt(initialData?.features?.yearBuilt ?? '');
-    setAdditionalSpecs(initialData?.features?.additionalSpecs ?? []);
+    setAdditionalSpecs((initialData?.features?.additionalSpecs ?? []).map((spec) => ({
+      ...spec,
+      label: { ar: getLocalizedText(spec.label, 'ar'), en: getLocalizedText(spec.label, 'en') },
+      value: { ar: getLocalizedText(spec.value, 'ar'), en: getLocalizedText(spec.value, 'en') },
+    })));
     setHiddenFacts(initialData?.features?.hiddenFacts ?? []);
     setParkingSpaces(initialData?.features?.parkingSpaces ?? '');
     setFurnishingEn(initialData?.features?.furnishing?.en ?? '');

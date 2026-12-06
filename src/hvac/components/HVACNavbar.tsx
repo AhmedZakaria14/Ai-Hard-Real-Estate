@@ -52,7 +52,7 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-[var(--hard-sector-strip-height,0px)] z-40 transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80'
           : 'bg-white/90 backdrop-blur-md border-b border-slate-200/60'
@@ -65,12 +65,12 @@ export function HVACNavbar({ onNavigatePage }: HVACNavbarProps) {
             href="#hero"
             className="flex items-center focus:outline-none cursor-pointer"
             onClick={(e) => {
-              e.preventDefault();
-              if (window.location.hash) {
-                window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-              }
-              setActiveSection('');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              handleSemanticClick(e, () => {
+                window.history.pushState(window.history.state, '', window.location.pathname + window.location.search);
+                setActiveSection('');
+                setMobileMenuOpen(false);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              });
             }}
           >
             <BrandLogo sector="hvac" size="md" language={language} variant="dark" standardWordmark />

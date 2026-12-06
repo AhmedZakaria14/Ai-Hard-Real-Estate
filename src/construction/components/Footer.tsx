@@ -100,7 +100,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={openCostEstimator}
-                  className="text-amber-400 hover:text-amber-300 font-bold cursor-pointer"
+                  className="text-white hover:underline font-bold cursor-pointer"
                 >
                   <LocalizedValue value={t.nav.calculator} />
                 </button>

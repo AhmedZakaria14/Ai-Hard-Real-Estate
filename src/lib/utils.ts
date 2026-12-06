@@ -33,15 +33,13 @@ export function cn(...inputs: ClassValue[]) {
  * Safely extracts a localized string from an object, string, or undefined value.
  */
 export function getLocalizedText(
-  value: Record<string, any> | string | null | undefined,
+  value: { ar?: unknown; en?: unknown } | string | number | null | undefined,
   lang: Language = 'en'
 ): string {
-  if (!value) return '';
-  if (typeof value === 'string') return value;
-  if (typeof value === 'object') {
-    return value[lang] || value['en'] || value['ar'] || '';
-  }
-  return String(value);
+  if (value == null) return '';
+  const candidates = typeof value === 'object' ? [value[lang], value.en, value.ar] : [value];
+  const localized = candidates.find((item) => typeof item === 'number' || (typeof item === 'string' && item !== ''));
+  return localized === undefined ? '' : String(localized);
 }
 
 /**

@@ -1,3 +1,4 @@
+import SupabaseSectorSections from './catalog/SupabaseSectorSections';
 import OperationsWorkspace, { readOperationsSection, type OperationsSection } from './leads/SupabaseInbox';
 import { CMSBlogCategories } from './blog/CMSBlogCategories';
 import { useCatalogBlogCategories } from '../lib/blogCategories';
@@ -620,14 +621,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
 
       {/* FAQs */}
       {activeTab === "faqs" && (
-        <CMSFaqList
-          faqs={faqs}
-          onAddFaq={handleOpenAddFaq}
-          onEditFaq={handleOpenEditFaq}
-          onDeleteFaq={deleteFaq}
-          onResetToDefaults={resetFaqsToDefault}
-          language={language}
-        />
+        <SupabaseSectorSections onlyHvacFaq />
       )}
 
       {/* Offices & Locations */}

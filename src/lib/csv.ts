@@ -1,3 +1,9 @@
+const exportIdOrder = new Intl.Collator('en', { numeric: true });
+
+export function byExportId<T extends { id: string; exportReference?: string }>(left: T, right: T) {
+  return exportIdOrder.compare(left.exportReference ?? left.id, right.exportReference ?? right.id);
+}
+
 const exportPrice = new Intl.NumberFormat('en-US', { maximumFractionDigits: 20 });
 
 export function formatExportPrice(value: unknown): string {

@@ -36,12 +36,12 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
           <div className="lg:col-span-4 space-y-4">
             <HVACBrandLockup size="md" />
 
-            <p className="text-sm text-slate-600 leading-relaxed text-pretty pt-2">
+            <p className="text-sm text-black leading-relaxed text-pretty pt-2">
               <LocalizedValue value={pick(T.footer.aboutText, language)} />
             </p>
 
             <div className="pt-2">
-              <span className="text-xs font-semibold text-slate-800 block mb-2">
+              <span className="text-xs font-semibold text-black block mb-2">
                 <LocalizedValue value={pick(T.footer.followUs, language)} />
               </span>
 
@@ -81,7 +81,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
             <h4 className="font-semibold text-black text-sm">
               <LocalizedValue value={pick(T.footer.quickLinks, language)} />
             </h4>
-            <ul className="space-y-2 text-xs text-slate-600">
+            <ul className="space-y-2 text-xs text-black">
               {footerLinks.map((link) => (
                 <li key={link.id}>
                   <a
@@ -102,13 +102,13 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
             <h4 className="font-semibold text-black text-sm">
               <LocalizedValue value={pick(T.nav.contact, language)} />
             </h4>
-            <div className="space-y-2.5 text-xs text-slate-600">
+            <div className="space-y-2.5 text-xs text-black">
               <a
                 href={`tel:${operatingHours.emergencyPhone.replace(/\s/g, '')}`}
                 className="flex items-center gap-2 hover:text-[#0EA5E9] transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#F97316] shrink-0" />
-                <bdi dir="ltr" className="font-semibold text-slate-800">
+                <bdi dir="ltr" className="font-semibold text-black">
                   <LocalizedValue value={operatingHours.emergencyPhone} />
                 </bdi>
               </a>
@@ -132,7 +132,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-slate-200/80 text-center text-xs text-slate-500">
+        <div className="pt-8 border-t border-slate-200/80 text-center text-xs text-black">
           <p><LocalizedValue value={pick(T.footer.rights, language)} /></p>
 
         </div>

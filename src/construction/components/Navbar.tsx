@@ -99,7 +99,7 @@ export function Navbar({
     <>
       {/* Main Glassmorphic Sticky Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-[var(--hard-sector-strip-height,0px)] z-50 transition-all duration-300 ${
           isScrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm py-2.5'
             : 'bg-white/95 backdrop-blur-sm border-b border-slate-100 py-3.5'
@@ -136,7 +136,7 @@ export function Navbar({
                     isActive
                       ? 'bg-[#e8f4fc] text-[#009ee2] font-bold border border-[#d0e9fa]/80 shadow-2xs'
                       : link.isCalc
-                      ? 'text-amber-600 hover:text-amber-700 hover:bg-amber-50 font-bold inline-flex items-center gap-1'
+                      ? 'hover:text-[#009ee2] hover:bg-slate-50 font-bold inline-flex items-center gap-1'
                       : 'hover:text-[#009ee2] hover:bg-slate-50'
                   }`}
                 >
@@ -207,7 +207,7 @@ export function Navbar({
                   aria-current={activeSection === link.href ? 'location' : undefined}
                   onClick={(e) => handleLinkClick(e, link.href, link.isCalc)}
                   className={`px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 ${
-                    activeSection === link.href ? 'bg-blue-50 !text-blue-700 font-bold' : link.isCalc ? 'text-amber-600 font-bold' : ''
+                    activeSection === link.href ? 'bg-blue-50 !text-blue-700 font-bold' : ''
                   }`}
                 >
                   <LocalizedValue value={link.label} />

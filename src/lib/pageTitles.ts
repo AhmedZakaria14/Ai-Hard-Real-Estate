@@ -35,9 +35,7 @@ export function getPageTitle(options: PageTitleOptions): string {
         : 'HARD Group';
 
     case 'home':
-      return isAr
-        ? 'هارد للعقارات | الريادة في الوساطة والتسويق العقاري'
-        : 'HARD Real Estate | Premier Marketing & Brokerage';
+      return isAr ? 'هارد للعقارات' : 'HARD Real Estate';
 
     case 'properties':
       return isAr

@@ -105,6 +105,10 @@ export function ListPropertyModal({
       setContactError(isAr ? 'اختر نوع عقار من القائمة.' : 'Select a property type from the list.');
       return;
     }
+    if (userRole === 'owner' && !mapAddress.trim() && !shortAddress.trim()) {
+      setContactError(isAr ? 'حدد موقع العقار على الخريطة أو أدخل العنوان المختصر.' : 'Pin the property location or enter the short address.');
+      return;
+    }
     setSubmitting(true);
 
     const propTypeLabel = getPropTypeLabel(propertyType);
@@ -116,7 +120,7 @@ export function ListPropertyModal({
       inquiryTypeLead = 'property_listing';
       const offerLabel = ownerOfferType === 'sale' ? (isAr ? 'بيع' : 'Sale') : (isAr ? 'إيجار' : 'Rent');
       intentLabel = isAr ? `مالك - عرض عقار للـ${offerLabel}` : `Owner - Listing for ${offerLabel}`;
-      const addressValue = addressMethod === 'map' ? mapAddress : shortAddress;
+      const addressValue = [mapAddress.trim(), shortAddress.trim()].filter(Boolean).join(' | ');
 
       messagePayload = `[Property Listing Submission - Owner Intent]\nRole: Property Owner\nListing Type: ${offerLabel}\nProperty Type: ${propTypeLabel}\nAddress Method: ${addressMethod}\nAddress/Coordinates: ${addressValue || 'Not specified'}`;
     } else {
@@ -142,8 +146,8 @@ export function ListPropertyModal({
           intentLabel,
           propertyType,
           propertyTypeLabel: propTypeLabel,
-          mapAddress: userRole === 'owner' && addressMethod === 'map' ? mapAddress : '',
-          shortAddress: userRole === 'owner' && addressMethod === 'short' ? shortAddress : '',
+          mapAddress: userRole === 'owner' ? mapAddress.trim() : '',
+          shortAddress: userRole === 'owner' ? shortAddress.trim() : '',
           propertyDescription: userRole === 'seeker' ? propertyDescription : '',
           ownerOfferType: userRole === 'owner' ? ownerOfferType : undefined,
           seekerOfferType: userRole === 'seeker' ? seekerOfferType : undefined,

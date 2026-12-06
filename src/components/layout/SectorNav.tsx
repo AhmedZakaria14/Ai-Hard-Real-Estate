@@ -1,6 +1,6 @@
 import { LocalizedValue } from '../ui/LocalizedValue';
 import { ManagedA } from '../ui/ManagedElements';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Building2,
   Home,
@@ -45,11 +45,25 @@ export function SectorNav({
     explicitSector || (currentPage ? getActiveSector(currentPage) : 'portal');
 
   const isDark = variant === 'dark';
+  const strip = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = strip.current;
+    if (!nav) return;
+    const page = document.documentElement;
+    const syncHeight = () => page.style.setProperty('--hard-sector-strip-height', nav.offsetHeight + 'px');
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(nav);
+    syncHeight();
+    return () => {
+      observer.disconnect();
+      page.style.removeProperty('--hard-sector-strip-height');
+    };
+  }, []);
 
   return (
-    <nav
+    <nav ref={strip}
       aria-label={isAr ? 'قطاعات مجموعة هارد' : 'HARD Group Sectors'}
-      className={`w-full text-xs transition-colors border-b select-none ${
+      className={`sticky top-0 z-40 w-full text-xs transition-colors border-b select-none ${
         isDark
           ? 'bg-slate-950 text-slate-300 border-slate-900/90'
           : 'bg-slate-950 text-slate-200 border-blue-900'

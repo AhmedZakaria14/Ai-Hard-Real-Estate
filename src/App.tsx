@@ -336,6 +336,7 @@ function AppContent() {
     const pageConfig = seoConfigs[currentPage];
     if (pageConfig) {
       applyPageSeoToHead(pageConfig, language);
+      if (currentPage === 'home') updateDocumentTitle(getPageTitle({ page: 'home', language }));
     } else {
       const titleOptions = {
         page: currentPage,

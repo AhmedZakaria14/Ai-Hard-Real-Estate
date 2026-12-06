@@ -26,7 +26,7 @@ import { Button } from './Button';
 import { Badge } from './Badge';
 import { getPageHref, handleSemanticClick } from '../../lib/navigation';
 import { getNormalizedPropertyPrice, RentalPeriod } from '../../lib/priceNormalization';
-import { formatCurrency, formatPropertyArea } from '../../lib/utils';
+import { formatCurrency, formatPropertyArea, getLocalizedText } from '../../lib/utils';
 
 export function WhatsAppIcon() {
   return <svg viewBox="0 0 24 24" fill="currentColor" className="size-4 shrink-0" aria-hidden="true">
@@ -79,7 +79,7 @@ export function PropertyCard({
         const { Icon } = propertySpecificationIcons[spec.icon] ?? propertySpecificationIcons.check;
         return <span className="inline-flex items-center gap-1.5" key={index}>
           <Icon className="size-3.5 shrink-0 text-blue-600" aria-hidden="true" />
-          <LocalizedValue value={`${spec.label[language]}: ${spec.value[language]}`} />
+          <LocalizedValue value={`${getLocalizedText(spec.label, language)}: ${getLocalizedText(spec.value, language)}`} />
         </span>;
       })}
     </div>

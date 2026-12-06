@@ -133,7 +133,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
                 : <InterfaceText id="realestate.Footer.kvvujnq" source="At HARD Real Estate, we are shaping a new standard of excellence as your first choice for luxury real estate brokerage and marketing. We serve clients of every kind with the highest standards of professionalism." />}
             </p>
 
-            <p className="flex items-start gap-2 pt-2 text-sm font-normal text-slate-300">
+            <p className="flex items-start gap-2 pt-2 text-sm font-normal text-white">
               <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
               <span>{isAr ? <InterfaceText id="realestate.Footer.knc34ga" source="مؤسسة وساطة وتسويق عقاري مرخصة رسمياً" /> : <InterfaceText id="realestate.Footer.k1nswnpv" source="Officially licensed real estate brokerage and marketing firm" />}
                 <br />{isAr ? <InterfaceText id="realestate.Footer.k6pw5k1" source="(رخصة فال)" /> : <InterfaceText id="realestate.Footer.k1fl355w" source="(FAL License)" />} <bdi dir="ltr">{REAL_ESTATE_FAL_LICENSE}</bdi>
@@ -145,7 +145,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
               </p>
             )}
             <div className="space-y-2 pt-2">
-              <p className="text-xs font-semibold text-slate-300">{isAr ? <InterfaceText id="realestate.Footer.k1y0ocvc" source="تابعنا على:" /> : <InterfaceText id="realestate.Footer.khxrxml" source="Follow us on:" />}</p>
+              <p className="text-xs font-semibold text-white">{isAr ? <InterfaceText id="realestate.Footer.k1y0ocvc" source="تابعنا على:" /> : <InterfaceText id="realestate.Footer.khxrxml" source="Follow us on:" />}</p>
               <div className="flex items-center gap-2.5">
                 <ManagedA copyScope="realestate.Footer"
                   href={brand.socialLinks.instagram || 'https://www.instagram.com/hardgrp'}
@@ -188,7 +188,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
                     : undefined}
                   target={item.external && item.newTab ? '_blank' : undefined}
                   rel={item.external && item.newTab ? 'noopener noreferrer' : undefined}
-                  className="inline-block py-0.5 text-slate-300 hover:text-white focus-visible:underline"
+                  className="inline-block py-0.5 text-white hover:underline focus-visible:underline"
                 >
                   <LocalizedValue value={item.label} />
                 </a>
@@ -202,7 +202,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
               <LocalizedValue value={t.footer.contactInfo} />
             </h4>
 
-            <div className="space-y-2.5 text-xs text-slate-300 pb-2">
+            <div className="space-y-2.5 text-xs text-white pb-2">
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
                 <span className="leading-snug">

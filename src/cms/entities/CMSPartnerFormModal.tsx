@@ -1,4 +1,3 @@
-import { sectorOptions } from './sectorOptions';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import { PartnerBrand, SectorScope, PublicationStatus } from '../../types/businessEntities';
@@ -31,7 +30,6 @@ export const CMSPartnerFormModal: React.FC<CMSPartnerFormModalProps> = ({
   const [category, setCategory] = useState({ en: '', ar: '' });
   const [logoUrl, setLogoUrl] = useState('');
   const [websiteUrl, setWebsiteUrl] = useState('');
-  const [sector, setSector] = useState<SectorScope>('group');
   const [order, setOrder] = useState<number>(1);
   const [status, setStatus] = useState<PublicationStatus>('published');
 
@@ -41,7 +39,6 @@ export const CMSPartnerFormModal: React.FC<CMSPartnerFormModalProps> = ({
       setCategory(initialData.category || { en: '', ar: '' });
       setLogoUrl(initialData.logoUrl || '');
       setWebsiteUrl(initialData.websiteUrl || '');
-      setSector(initialData.sector || 'group');
       setOrder(initialData.order || 1);
       setStatus(initialData.status || 'published');
     } else {
@@ -49,7 +46,6 @@ export const CMSPartnerFormModal: React.FC<CMSPartnerFormModalProps> = ({
       setCategory({ en: '', ar: '' });
       setLogoUrl('');
       setWebsiteUrl('');
-      setSector('group');
       setOrder(1);
       setStatus('published');
     }
@@ -67,7 +63,7 @@ export const CMSPartnerFormModal: React.FC<CMSPartnerFormModalProps> = ({
         category,
         logoUrl,
         websiteUrl,
-        sector,
+        sector: 'realestate',
         order: Number(order) || 1,
         status,
       });
@@ -126,21 +122,6 @@ export const CMSPartnerFormModal: React.FC<CMSPartnerFormModalProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-black mb-1">
-              {isAr ? 'القطاع المخصص' : 'Sector Scope'}
-            </label>
-            <SearchableSelect
-              value={sector}
-              onChange={(e) => setSector(e.target.value as SectorScope)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-blue-500"
-            >
-              {sectorOptions.map(({ value, ar, en }) => (
-                <option key={value} value={value}>{isAr ? ar : en}</option>
-              ))}
-            </SearchableSelect>
-          </div>
-
           <div>
             <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'ترتيب العرض' : 'Display Order'}

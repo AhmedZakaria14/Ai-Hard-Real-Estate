@@ -126,7 +126,7 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
-        <span className={`truncate block ${!displayValue ? 'text-slate-400 font-normal' : 'text-slate-900 font-semibold'}`}>
+        <span className={`truncate block ${!displayValue && !showAllOption ? 'text-slate-400 font-normal' : 'text-slate-900 font-medium'}`}>
           <LocalizedValue value={displayValue || displayPlaceholder} />
         </span>
 

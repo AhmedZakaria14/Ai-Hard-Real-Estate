@@ -51,7 +51,7 @@ function HVACPageContent({ onNavigatePage }: HVACPageProps) {
           // Genuine section anchor (e.g. #services, #calculator, #why-us, etc.)
           const el = document.getElementById(hash);
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.scrollIntoView({ behavior: 'instant', block: 'start' });
           }
         }
       }
@@ -65,7 +65,7 @@ function HVACPageContent({ onNavigatePage }: HVACPageProps) {
       window.removeEventListener('popstate', handleUrlState);
       window.removeEventListener('hashchange', handleUrlState);
     };
-  }, [onNavigatePage]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-ui-sans selection:bg-[#0EA5E9] selection:text-white">

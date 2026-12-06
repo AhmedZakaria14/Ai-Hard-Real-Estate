@@ -101,8 +101,8 @@ export async function prepareMediaFile(file: File): Promise<File> {
   const extensions: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', svg: 'image/svg+xml', pdf: 'application/pdf' };
   if (!file.type) file = new File([file], file.name, { type: extensions[file.name.split('.').pop()?.toLowerCase() || ''] || '' });
   const isSvg = file.type === 'image/svg+xml';
-  const jpeg = file.type === 'image/jpeg';
-  if (!isSvg && !jpeg) return file;
+  const canOptimize = ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
+  if (!isSvg && !canOptimize) return file;
   // Rasterize SVGs and reduce the size of newly uploaded photos when possible.
   const image = await loadImageFile(file).catch((error) => {
     if (isSvg) throw error;
@@ -122,7 +122,7 @@ export async function prepareMediaFile(file: File): Promise<File> {
   const mime = isSvg ? 'image/png' : 'image/webp';
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, 0.84));
   if (!blob && isSvg) throw new Error('تعذرت معالجة الشعار.');
-  if (!blob || (jpeg && (blob.type !== mime || blob.size >= file.size))) return file;
+  if (!blob || (canOptimize && (blob.type !== mime || blob.size >= file.size))) return file;
   const name = file.name.replace(/\.[^.]+$/, '') + (isSvg ? '.png' : '.webp');
   return new File([blob], name, { type: mime });
 }

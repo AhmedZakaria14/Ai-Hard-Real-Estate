@@ -76,7 +76,8 @@ function invalidLink(data: Json, key = ''): boolean {
   return false;
 }
 
-export default function SupabaseSectorSections() {
+export default function SupabaseSectorSections({ onlyHvacFaq = false }: { onlyHvacFaq?: boolean } = {}) {
+  const availableSections = onlyHvacFaq ? sections.filter(({ target }) => target.sector === 'hvac' && target.key === 'faq') : sections;
   const [active, setActive] = useState(0);
   const [form, setForm] = useState<Json | undefined>();
   const [busy, setBusy] = useState(false);
@@ -84,7 +85,7 @@ export default function SupabaseSectorSections() {
   const [message, setMessage] = useState('');
   const [categories, setCategories] = useState(initialGalleryCategories);
   useEffect(() => { const c = new AbortController(); readSectorSection<typeof initialGalleryCategories>({sector: 'hvac', key: 'gallery_categories'}, c.signal).then((data) => { if (data) setCategories(data); }).catch(() => {}); return () => c.abort(); }, [active]);
-  const section = sections[active];
+  const section = availableSections[active];
   const editingRealEstateServices = section.target === realEstateServiceMediaSection;
   const editingTypes = section.target.key === 'property_types';
   const editingPortal = section.target.sector === 'portal';
@@ -232,7 +233,7 @@ export default function SupabaseSectorSections() {
   return <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
     <h2 className="text-lg font-extrabold tracking-tight text-slate-900">محتوى قطاعات هارد</h2>
     <label className="block">القسم <SearchableSelect disabled={busy} value={active} onChange={(event) => setActive(Number(event.target.value))} className={inputStyle}>
-      {sections.map((item, index) => <option value={index} key={item.title}>{item.title}</option>)}
+      {availableSections.map((item, index) => <option value={index} key={item.title}>{item.title}</option>)}
     </SearchableSelect></label>
     {section.target.sector === 'construction' && section.target.key === 'offices' && (
       <p className="text-sm text-slate-600">لتثبيت الدبوس، أدخل خط العرض والطول للمقر ثم اضغط «حفظ ونشر». إذا تركت القيمتين صفرًا، تبحث الخريطة باستخدام عنوان المقر.</p>
@@ -252,6 +253,20 @@ export default function SupabaseSectorSections() {
                   if (category) { edit([index, 'categoryId'], category.id); edit([index, 'categoryAr'], category.nameAr); edit([index, 'categoryEn'], category.nameEn); }
                 }}><option value="">اختر فئة</option>{categories.filter((item) => item.active).map((category) => <option key={category.id} value={category.id}>{category.nameAr} / {category.nameEn}</option>)}</SearchableSelect>
               </label>}
+              {editingCities && <div className="flex gap-2">
+                {[-1, 1].map((direction) => (
+                  <button key={direction} type="button" disabled={index + direction < 0 || index + direction >= form.length}
+                    className="rounded-lg border px-3 py-1 disabled:opacity-40"
+                    onClick={() => setForm((current) => {
+                      if (!Array.isArray(current)) return current;
+                      const target = index + direction;
+                      if (target < 0 || target >= current.length) return current;
+                      const next = [...current];
+                      [next[index], next[target]] = [next[target], next[index]];
+                      return next;
+                    })}>{direction < 0 ? '↑ تقديم المدينة' : '↓ تأخير المدينة'}</button>
+                ))}
+              </div>}
               {renderField(city, [index])}
               {!editingTypes && <button type="button" className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40 text-rose-700" onClick={() =>
                 setForm((current) => Array.isArray(current) ? current.filter((_, i) => i !== index) : current)

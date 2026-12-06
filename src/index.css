@@ -123,3 +123,6 @@ html[dir="rtl"] .font-ui-sans {
   background-color: #203049;
   color: #e2e8f0;
 }
+
+/* Keep incoming section links clear of the fixed sector strip and header. */
+#root main [id] { scroll-margin-top: calc(var(--hard-sector-strip-height, 0px) + 5rem); }

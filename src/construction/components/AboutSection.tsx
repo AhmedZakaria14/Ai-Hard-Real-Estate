@@ -4,6 +4,7 @@ import { ManagedImg } from '../../components/ui/ManagedElements';
 import { formatConstructionDigits } from '../utils/constructionFormatters';
 import { usePageMedia } from '../../lib/pageMedia';
 import { useTextOverride } from '../../context/TextOverrideContext';
+import { Eye, Target } from 'lucide-react';
 import React from 'react';
 import {
   HardHat,
@@ -52,6 +53,7 @@ export function AboutSection() {
           {/* Vision Card (Right in RTL) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#f8fafc] border border-sky-100 shadow-sm text-start space-y-4 hover:shadow-md transition-shadow">
             <div className="flex items-center gap-4">
+              <Eye aria-hidden="true" className="size-10 shrink-0 text-[#034DA2]" />
               <div>
                 <div className="text-[11px] font-bold text-[#009ee2] uppercase tracking-wider">
                   {isAr ? <InterfaceText id="construction.AboutSection.k1n2ce13" source="التطلعات المستقبلية" /> : <InterfaceText id="construction.AboutSection.k11ygrrf" source="Future Aspirations" />}
@@ -69,6 +71,7 @@ export function AboutSection() {
           {/* Mission Card (Left in RTL) */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[#f8fafc] border border-sky-100 shadow-sm text-start space-y-4 hover:shadow-md transition-shadow">
             <div className="flex items-center gap-4">
+              <Target aria-hidden="true" className="size-10 shrink-0 text-[#034DA2]" />
               <div>
                 <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   {isAr ? <InterfaceText id="construction.AboutSection.kv1bwtf" source="الالتزام والهدف" /> : <InterfaceText id="construction.AboutSection.k2xpw" source="Commitment & Purpose" />}

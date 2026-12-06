@@ -23,7 +23,7 @@ import {
   Percent,
 } from 'lucide-react';
 import { Language, Project, ProjectStatus } from '../../types';
-import { downloadCsv, formatExportPrice } from '../../lib/csv';
+import { byExportId, downloadCsv, formatExportPrice } from '../../lib/csv';
 import { getLocalizedText } from '../../lib/utils';
 
 interface CMSProjectsListProps {
@@ -117,7 +117,7 @@ export const CMSProjectsList: React.FC<CMSProjectsListProps> = ({
 
   const handleExportCSV = () => {
     const headers = ['ID', 'Title_EN', 'Title_AR', 'Developer EN', 'Developer AR', 'Location EN', 'Location AR', 'Starting Price SAR', 'UnitsTotal', 'UnitsAvailable', 'Progress%', 'Status'];
-    const rows = filteredProjects.map((p) => [
+    const rows = [...filteredProjects].sort(byExportId).map((p) => [
       p.exportReference ?? p.id,
       getLocalizedText(p.title, 'en'),
       getLocalizedText(p.title, 'ar'),

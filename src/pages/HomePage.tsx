@@ -367,6 +367,8 @@ export function HomePage({
               <ManagedImg copyScope="realestate.HomePage"
                 key={spotlightProject.id}
                 src={spotlightProject.image || spotlightProject.gallery?.[0]}
+                decoding="async"
+                fetchPriority="high"
                 alt={getLocalizedText(spotlightProject.title, language)}
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500"
@@ -398,35 +400,28 @@ export function HomePage({
                   <LocalizedValue value={getLocalizedText(spotlightProject.title, language)} />
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-white leading-relaxed">
                   <LocalizedValue value={getLocalizedText(spotlightProject.description, language)} />
                 </p>
 
-                {spotlightProject.financialMetric && !spotlightProject.financialMetric.isVerified && spotlightProject.financialMetric.statusNote && (
-                  <div className="p-3 bg-amber-950/40 border border-amber-500/30 rounded-2xl text-[11px] text-amber-200 leading-relaxed">
-                    <strong className="text-amber-400 block mb-0.5">{language === 'en' ? <InterfaceText id="realestate.HomePage.kdk6zv1" source="Financial Audit Notice:" /> : <InterfaceText id="realestate.HomePage.k1iwuaoc" source="إشعار التدقيق المالي:" />}</strong>
-                    <span><LocalizedValue value={spotlightProject.financialMetric.statusNote[language]} /></span>
-                  </div>
-                )}
-
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="p-3.5 bg-white/10 rounded-2xl border border-white/15">
-                    <span className="text-[11px] text-slate-400 block font-medium"><LocalizedValue value={t.projects.startingFrom} />:</span>
+                    <span className="text-[11px] text-white block font-medium"><LocalizedValue value={t.projects.startingFrom} />:</span>
                     <strong className="text-base sm:text-lg text-white font-display-serif">
                       <LocalizedValue value={spotlightProject.startingPriceSAR} />
                     </strong>
                   </div>
                   <div className="p-3.5 bg-white/10 rounded-2xl border border-white/15">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-slate-400 block font-medium"><LocalizedValue value={t.projects.handover} />:</span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-[11px] text-white block font-medium"><LocalizedValue value={t.projects.handover} />:</span>
+                      <span className="text-[10px] text-white font-mono">
                         <LocalizedValue value={spotlightProject.lastUpdated || '2026-10-09'} />
                       </span>
                     </div>
                     <strong className="text-base sm:text-lg text-slate-200 font-medium block">
                       <LocalizedValue value={getLocalizedText(spotlightProject.handoverDate, language)} />
                     </strong>
-                    <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="mt-1 flex items-center justify-between text-[10px] text-white">
                       <span><LocalizedValue value={t.projects.progress} />: <LocalizedValue value={spotlightProject.progressPercentage ?? 0} />%</span>
                       <span className="text-white font-semibold"><LocalizedValue value={t.projects.underConstruction} /></span>
                     </div>

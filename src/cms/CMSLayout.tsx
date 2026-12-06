@@ -258,11 +258,11 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
   const ThemeIcon = darkMode ? Sun : Moon;
 
   const navGroups: { ar: string; en: string; tabs: CMSTab[] }[] = [
-    { ar: 'العقارات', en: 'Real Estate', tabs: ['properties', 'projects', 'blog', 'subscribers', 'appointments'] },
-    { ar: 'المقاولات', en: 'Construction', tabs: ['construction_projects'] },
-    { ar: 'صيانة التكييف', en: 'HVAC Maintenance', tabs: ['hvac_services'] },
-    { ar: 'إدارة المجموعة', en: 'Group Administration', tabs: ['dashboard', 'content', 'forms', 'calculators', 'team',
-      'testimonials', 'faqs', 'offices', 'certifications', 'statistics', 'partners', 'leads', 'operations', 'settings'] },
+    { ar: 'العقارات', en: 'Real Estate', tabs: ['properties', 'projects', 'blog', 'subscribers', 'appointments', 'testimonials', 'team', 'partners'] },
+    { ar: 'المقاولات', en: 'Construction', tabs: ['construction_projects', 'calculators'] },
+    { ar: 'صيانة التكييف', en: 'HVAC Maintenance', tabs: ['hvac_services', 'faqs'] },
+    { ar: 'إدارة المجموعة', en: 'Group Administration', tabs: ['dashboard', 'content', 'forms',
+      'offices', 'certifications', 'statistics', 'leads', 'operations', 'settings'] },
   ];
   const navItems = allNavItems.filter(
     (item) => !item.roleGuard || item.roleGuard(userRole),

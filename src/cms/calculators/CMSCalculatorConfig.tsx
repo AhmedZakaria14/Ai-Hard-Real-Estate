@@ -116,7 +116,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
 
   if (isLoading || draftConfig?.calculatorType !== activeType || publishedConfig?.calculatorType !== activeType) {
     return (
-      <div className="p-12 text-center text-slate-400">
+      <div className="p-12 text-center text-white">
         <div className="animate-spin w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full mx-auto mb-3"></div>
         <span role={errorMsg ? 'alert' : 'status'}>{errorMsg || (isAr ? 'جاري تحميل إعدادات الحاسبة…' : 'Loading calculator settings…')}</span>
       </div>
@@ -269,14 +269,14 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
       {/* Top Header & Sector Selector */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-blue-600/20 text-blue-400 rounded-xl border border-blue-500/30">
+          <div className="p-3 bg-blue-600/20 text-white rounded-xl border border-blue-500/30">
             <Sliders className="w-6 h-6" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-white font-display-serif">
               {isAr ? 'إدارة حاسبات التكلفة والوفر' : 'Calculator Configuration & Versioning'}
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-white">
               {isAr
                 ? 'تعديل المعاملات والأسعار المعتمدة مع إمكانية المعاينة التجريبية والسجل التاريخي للإصدارات'
                 : 'Manage approved rate coefficients with test preview and explicit database version snapshots.'}
@@ -292,30 +292,18 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
             className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
               activeType === 'construction'
                 ? 'bg-blue-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
+                : 'text-white hover:text-white'
             }`}
           >
             <Building2 className="w-4 h-4" />
             <span>{isAr ? 'حاسبة البناء' : 'Construction Estimator'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveType('hvac')}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
-              activeType === 'hvac'
-                ? 'bg-sky-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Zap className="w-4 h-4" />
-            <span>{isAr ? 'حاسبة التكييف' : 'HVAC Efficiency'}</span>
           </button>
         </div>
       </div>
 
       {/* Status Bar */}
       <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-4 text-slate-300">
+        <div className="flex items-center gap-4 text-white">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>
@@ -324,17 +312,17 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                 : `Published Version: v${publishedConfig.version}`}
             </span>
           </div>
-          <div className="text-slate-400">
+          <div className="text-white">
             {isAr ? 'تاريخ النشر:' : 'Published:'}{' '}
-            <span className="text-slate-200 font-mono">
+            <span className="text-white font-mono">
               {publishedConfig.publishedAt
                 ? new Date(publishedConfig.publishedAt).toLocaleDateString()
                 : 'System Default'}
             </span>
           </div>
-          <div className="text-slate-400">
+          <div className="text-white">
             {isAr ? 'بواسطة:' : 'By:'}{' '}
-            <span className="text-slate-200 font-mono">{publishedConfig.publishedBy || 'System'}</span>
+            <span className="text-white font-mono">{publishedConfig.publishedBy || 'System'}</span>
           </div>
         </div>
 
@@ -343,7 +331,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
             type="button"
             onClick={handleSaveDraft}
             disabled={isSaving || isPublishing}
-            className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{isSaving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ مسودة' : 'Save Draft'}</span>
@@ -390,13 +378,13 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
         <div className="lg:col-span-7 space-y-6">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
             <h2 className="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-blue-400" />
+              <Calculator className="w-4 h-4 text-white" />
               <span>{isAr ? 'العناوين والوصف المعتمد' : 'Descriptions & Descriptive Information'}</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-white mb-1">
                   {isAr ? 'العنوان بالعربية' : 'Arabic Title'}
                 </label>
                 <input
@@ -408,7 +396,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-white mb-1">
                   {isAr ? 'العنوان بالإنجليزية' : 'English Title'}
                 </label>
                 <input
@@ -420,7 +408,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-white mb-1">
                   {isAr ? 'الافتراضات والهوامش (عربي)' : 'Assumptions & Legal Notes (Arabic)'}
                 </label>
                 <textarea
@@ -438,7 +426,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
               <h2 className="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-blue-400" />
+                  <Building2 className="w-4 h-4 text-white" />
                   <span>{isAr ? 'معاملات وأسعار البناء (ر.س / م²)' : 'Approved Construction Coefficients'}</span>
                 </div>
                 <span className="text-[10px] text-white font-mono bg-blue-500/10 px-2 py-0.5 rounded">
@@ -449,7 +437,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
               {/* Base Structural & MEP */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-white mb-1">
                     {isAr ? 'تكلفة الهيكل الخرساني الأساسي (ر.س/م²)' : 'Base Structural Rate (SAR/m²)'}
                   </label>
                   <input
@@ -465,11 +453,11 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     }
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono focus:border-blue-500 focus:outline-none"
                   />
-                  <span className="text-[10px] text-slate-500">Default: 620 SAR/m²</span>
+                  <span className="text-[10px] text-white">Default: 620 SAR/m²</span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-white mb-1">
                     {isAr ? 'تكلفة تأسيس السباكة والكهرباء MEP (ر.س/م²)' : 'Base MEP Rough-In Rate (SAR/m²)'}
                   </label>
                   <input
@@ -485,13 +473,13 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     }
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono focus:border-blue-500 focus:outline-none"
                   />
-                  <span className="text-[10px] text-slate-500">Default: 280 SAR/m²</span>
+                  <span className="text-[10px] text-white">Default: 280 SAR/m²</span>
                 </div>
               </div>
 
               {/* Finishing Levels */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
                   {isAr ? 'مستويات التشطيب (متر مربع)' : 'Finishing Level Rates'}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -547,12 +535,12 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
 
               {/* Addons & Multipliers */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
                   {isAr ? 'تكاليف الإضافات والمعاملات' : 'Addons & Structural Factors'}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
-                    <span className="block text-[10px] text-slate-400">Basement Rate (SAR/m²)</span>
+                    <span className="block text-[10px] text-white">Basement Rate (SAR/m²)</span>
                     <input
                       type="number"
                       value={constDraft.coefficients.addons.basementCostPerM2}
@@ -567,7 +555,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                   </div>
 
                   <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
-                    <span className="block text-[10px] text-slate-400">Pool Cost (Flat SAR)</span>
+                    <span className="block text-[10px] text-white">Pool Cost (Flat SAR)</span>
                     <input
                       type="number"
                       value={constDraft.coefficients.addons.poolFlatCost}
@@ -582,7 +570,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                   </div>
 
                   <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl">
-                    <span className="block text-[10px] text-slate-400">Elevator Base Cost (SAR)</span>
+                    <span className="block text-[10px] text-white">Elevator Base Cost (SAR)</span>
                     <input
                       type="number"
                       value={constDraft.coefficients.addons.elevatorBaseCost}
@@ -605,7 +593,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
               <h2 className="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-sky-400" />
+                  <Zap className="w-4 h-4 text-white" />
                   <span>{isAr ? 'معاملات وكفاءة التكييف (SASO/SEEC)' : 'HVAC Efficiency Parameters'}</span>
                 </div>
                 <span className="text-[10px] text-white font-mono bg-sky-500/10 px-2 py-0.5 rounded">
@@ -615,7 +603,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-white mb-1">
                     {isAr ? 'مساحة المتر المربع لكل طن تبريد (م²/TR)' : 'Area per Ton (m²/TR)'}
                   </label>
                   <input
@@ -629,11 +617,11 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     }
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono focus:border-sky-500 focus:outline-none"
                   />
-                  <span className="text-[10px] text-slate-500">Saudi Standard: 20 m²/TR</span>
+                  <span className="text-[10px] text-white">Saudi Standard: 20 m²/TR</span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-white mb-1">
                     {isAr ? 'تعرفة الكهرباء القياسية (ر.س / ك.و.س)' : 'SEC Tariff Rate (SAR/kWh)'}
                   </label>
                   <input
@@ -648,13 +636,13 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     }
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono focus:border-sky-500 focus:outline-none"
                   />
-                  <span className="text-[10px] text-slate-500">Standard Tier: 0.18 SAR/kWh</span>
+                  <span className="text-[10px] text-white">Standard Tier: 0.18 SAR/kWh</span>
                 </div>
               </div>
 
               {/* SEER Ratings for Tiers */}
               <div className="space-y-3 pt-2">
-                <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
                   {isAr ? 'تقييمات كفاءة الأنظمة (SEER Ratings)' : 'System Tier SEER Ratings'}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -709,14 +697,14 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
 
             {/* Test Inputs Section */}
             <div className="p-4 bg-slate-950 rounded-xl border border-slate-800/80 space-y-3">
-              <span className="text-xs font-bold text-slate-300 block">
+              <span className="text-xs font-bold text-white block">
                 {isAr ? 'مدخلات التجربة (المعاينة):' : 'Sandbox Test Inputs:'}
               </span>
 
               {isConstruction ? (
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="text-slate-400 block mb-1">Built-Up Area (m²)</label>
+                    <label className="text-white block mb-1">Built-Up Area (m²)</label>
                     <input
                       type="number"
                       value={testArea}
@@ -725,7 +713,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1">Project Type</label>
+                    <label className="text-white block mb-1">Project Type</label>
                     <SearchableSelect
                       value={testProjectType}
                       onChange={(e) => setTestProjectType(e.target.value as any)}
@@ -737,7 +725,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                       <option value="warehouse">Warehouse (🏭)</option>
                     </SearchableSelect>
                   </div>
-                  <div className="flex items-center justify-between text-slate-300 pt-1">
+                  <div className="flex items-center justify-between text-white pt-1">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
@@ -759,7 +747,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
               ) : (
                 <div className="space-y-3 text-xs">
                   <div>
-                    <label className="text-slate-400 block mb-1">Covered Area (m²)</label>
+                    <label className="text-white block mb-1">Covered Area (m²)</label>
                     <input
                       type="number"
                       value={testHvacArea}
@@ -768,7 +756,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1">Baseline System SEER</label>
+                    <label className="text-white block mb-1">Baseline System SEER</label>
                     <input
                       type="number"
                       step="0.5"
@@ -791,28 +779,28 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                 </div>
 
                 {isConstruction && draftConstResult && (
-                  <div className="space-y-1 text-xs text-slate-200">
+                  <div className="space-y-1 text-xs text-white">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Avg Total Cost:</span>
+                      <span className="text-white">Avg Total Cost:</span>
                       <span className="font-bold text-white font-mono">{Number(draftConstResult.avgTotalSAR || 0).toLocaleString()} SAR</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Price / m²:</span>
+                      <span className="text-white">Price / m²:</span>
                       <span className="font-mono text-white">{Number(draftConstResult.pricePerM2SAR || 0).toLocaleString()} SAR/m²</span>
                     </div>
                   </div>
                 )}
 
                 {!isConstruction && draftHvacResult && (
-                  <div className="space-y-1 text-xs text-slate-200">
+                  <div className="space-y-1 text-xs text-white">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Annual Savings:</span>
+                      <span className="text-white">Annual Savings:</span>
                       <span className="font-bold text-emerald-400 font-mono">
                         {Math.round(draftHvacResult.totalFinancialSavingsSAR || 0).toLocaleString()} SAR
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Total KWh Saved:</span>
+                      <span className="text-white">Total KWh Saved:</span>
                       <span className="font-mono text-white">{Math.round(draftHvacResult.totalKWhSaved || 0).toLocaleString()} kWh</span>
                     </div>
                   </div>
@@ -827,22 +815,22 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
                 </div>
 
                 {isConstruction && pubConstResult && (
-                  <div className="space-y-1 text-xs text-slate-300">
+                  <div className="space-y-1 text-xs text-white">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Avg Total Cost:</span>
+                      <span className="text-white">Avg Total Cost:</span>
                       <span className="font-bold font-mono">{Number(pubConstResult.avgTotalSAR || 0).toLocaleString()} SAR</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Price / m²:</span>
-                      <span className="font-mono text-slate-300">{Number(pubConstResult.pricePerM2SAR || 0).toLocaleString()} SAR/m²</span>
+                      <span className="text-white">Price / m²:</span>
+                      <span className="font-mono text-white">{Number(pubConstResult.pricePerM2SAR || 0).toLocaleString()} SAR/m²</span>
                     </div>
                   </div>
                 )}
 
                 {!isConstruction && pubHvacResult && (
-                  <div className="space-y-1 text-xs text-slate-300">
+                  <div className="space-y-1 text-xs text-white">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Annual Savings:</span>
+                      <span className="text-white">Annual Savings:</span>
                       <span className="font-bold font-mono">
                         {Math.round(pubHvacResult.totalFinancialSavingsSAR || 0).toLocaleString()} SAR
                       </span>

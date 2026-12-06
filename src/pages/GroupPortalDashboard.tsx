@@ -94,7 +94,7 @@ export function GroupPortalDashboard({
       />
 
       {/* Top Corporate Nav Bar matching Real Estate palette */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-xs">
+      <header className="sticky top-[var(--hard-sector-strip-height,0px)] z-40 bg-white border-b border-slate-100 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* HARD Group Logo and Title with Corporate Group Portal underneath */}
           <BrandLogo

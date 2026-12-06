@@ -4,7 +4,7 @@ import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg, ManagedA } from '../components/ui/ManagedElements';
 import { usePageMedia } from '../lib/pageMedia';
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Link, Send } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Link, Send, Facebook } from 'lucide-react';
 import type { Language, BlogPost } from '../types';
 import { useTextOverride } from '../context/TextOverrideContext';
 import { blogCategories, blogCategoryKey, useCatalogBlogCategories } from '../lib/blogCategories';
@@ -62,7 +62,7 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
   const date = (post: BlogPost) => formatPublicationDate(post.date || post.publishedAt, language);
 
   const shareUrl = article ? new URL(href(article), window.location.origin).href : '';
-  const shareButton = "inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-blue-600";
+  const shareButton = "inline-flex size-10 items-center justify-center rounded-full text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-blue-600";
   const shareLabel = (post: BlogPost) => getLocalizedText(post.title, language) + ' ' + shareUrl;
 
   return <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
@@ -76,20 +76,20 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
       <ManagedImg copyScope="realestate.BlogPage" src={article.image || propertyPlaceholderImage} alt={getLocalizedText(article.title, language)} className="aspect-video w-full rounded-2xl object-cover" />
       <p className="text-lg text-black"><LocalizedValue value={getLocalizedText(article.excerpt, language)} /></p>
       <div role="group" className="flex flex-wrap items-center gap-2" aria-label={ar ? 'مشاركة المقال' : 'Share article'}>
-        <a className={shareButton} href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer">
-          {ar ? 'فيسبوك' : 'Facebook'}
+        <a aria-label={ar ? 'فيسبوك' : 'Facebook'} className={shareButton + " bg-[#1877F2]"} href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer">
+          <Facebook className="size-4" aria-hidden="true" />
         </a>
-        <a className={shareButton}
+        <a aria-label={ar ? 'واتساب' : 'WhatsApp'} className={shareButton + " bg-emerald-700"}
           href={`https://wa.me/?text=${encodeURIComponent(shareLabel(article))}`} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon className="size-4" aria-hidden="true" /> {ar ? 'واتساب' : 'WhatsApp'}
+          <WhatsAppIcon className="size-4" aria-hidden="true" />
         </a>
-        <a className={shareButton}
+        <a className={shareButton + " bg-black"}
           href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(getLocalizedText(article.title, language))}`}
-          target="_blank" rel="noopener noreferrer" aria-label={ar ? 'مشاركة عبر إكس' : 'Share on X'}>X</a>
-        <a className={shareButton} href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(getLocalizedText(article.title, language))}`} target="_blank" rel="noopener noreferrer">
-          <Send className="size-4" aria-hidden="true" /> {ar ? 'تيليجرام' : 'Telegram'}
+          target="_blank" rel="noopener noreferrer" aria-label={ar ? 'مشاركة عبر إكس' : 'Share on X'}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.5L5.4 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.9L18.9 2ZM17.8 20h1.8L7.3 3.9H5.4L17.8 20Z" /></svg></a>
+        <a aria-label={ar ? 'تيليجرام' : 'Telegram'} className={shareButton + " bg-[#0879B4]"} href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(getLocalizedText(article.title, language))}`} target="_blank" rel="noopener noreferrer">
+          <Send className="size-4" aria-hidden="true" />
         </a>
-        <button type="button" className={shareButton}
+        <button type="button" aria-label={ar ? 'نسخ الرابط' : 'Copy link'} className={shareButton + " bg-slate-700"}
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(shareUrl);
@@ -97,7 +97,6 @@ export function BlogPage({ language, articleId }: { language: Language; articleI
             } catch { setCopiedArticle(undefined); }
           }}>
           <Link className="size-4" aria-hidden="true" />
-          {ar ? 'نسخ الرابط' : 'Copy link'}
         </button>
         {copiedArticle === article.id && <span role="status" className="text-sm text-slate-600">{ar ? 'تم النسخ' : 'Copied'}</span>}
       </div>

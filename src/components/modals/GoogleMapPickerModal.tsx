@@ -35,24 +35,6 @@ interface GoogleMapPickerModalProps {
   initialCoords?: string;
 }
 
-interface QuickCity {
-  nameAr: string;
-  nameEn: string;
-  lat: number;
-  lng: number;
-  zoom: number;
-}
-
-const SAUDI_CITIES: QuickCity[] = [
-  { nameAr: 'الخبر', nameEn: 'Al Khobar', lat: 26.2884, lng: 50.2105, zoom: 14 },
-  { nameAr: 'الدمام', nameEn: 'Dammam', lat: 26.4344, lng: 50.1033, zoom: 13 },
-  { nameAr: 'الظهران', nameEn: 'Dhahran', lat: 26.2714, lng: 50.1504, zoom: 13 },
-  { nameAr: 'الرياض', nameEn: 'Riyadh', lat: 24.7136, lng: 46.6753, zoom: 12 },
-  { nameAr: 'جدة', nameEn: 'Jeddah', lat: 21.5433, lng: 39.1728, zoom: 12 },
-  { nameAr: 'الجبيل', nameEn: 'Jubail', lat: 27.0046, lng: 49.6595, zoom: 13 },
-  { nameAr: 'الأحساء', nameEn: 'Al Ahsa', lat: 25.3835, lng: 49.5863, zoom: 13 },
-];
-
 export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
   isOpen,
   onClose,
@@ -244,15 +226,6 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
     }
   };
 
-  // Jump to quick city
-  const jumpToCity = (city: QuickCity) => {
-    if (!mapInstanceRef.current || !markerRef.current) return;
-    mapInstanceRef.current.flyTo([city.lat, city.lng], city.zoom, { duration: 1 });
-    markerRef.current.setLatLng([city.lat, city.lng]);
-    setCoords({ lat: city.lat, lng: city.lng });
-    reverseGeocode(city.lat, city.lng);
-  };
-
   function selectResult(result: (typeof searchResults)[number]) {
     const lat = Number(result.lat);
     const lng = Number(result.lon);
@@ -379,8 +352,8 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
               type="text"
               placeholder={
                 isAr
-                  ? 'ابحث عن اسم الحي، الشارع أو المدينة (مثل: الكورنيش، العليا، الحزام الذهبي...)'
-                  : 'Search district, street, or city (e.g. Corniche, Olaya, Golden Belt...)'
+                  ? 'ابحث عن موقع'
+                  : 'Search for a location'
               }
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -413,22 +386,6 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
             )}
           </form>
 
-          {/* Quick Cities Navigator */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 no-scrollbar shrink-0">
-            <span className="text-[11px] font-bold text-slate-500 shrink-0 me-1">
-              {isAr ? <InterfaceText id="realestate.GoogleMapPickerModal.kd64hr2" source="انتقال سريع:" /> : <InterfaceText id="realestate.GoogleMapPickerModal.knt7l4j" source="Quick Cities:" />}
-            </span>
-            {SAUDI_CITIES.map((city) => (
-              <button
-                key={city.nameEn}
-                type="button"
-                onClick={() => jumpToCity(city)}
-                className="px-2.5 py-1 bg-white hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 whitespace-nowrap transition-colors cursor-pointer shadow-2xs"
-              >
-                <LocalizedValue value={isAr ? city.nameAr : city.nameEn} />
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Map Canvas Workspace */}

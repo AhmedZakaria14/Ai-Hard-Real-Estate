@@ -1,4 +1,4 @@
-import { formatCsv, formatExportPrice } from '../../lib/csv';
+import { byExportId, formatCsv, formatExportPrice } from '../../lib/csv';
 import type { Property } from '../../types';
 import { getLocalizedText, getPropertyAreaSqM } from '../../lib/utils';
 
@@ -22,6 +22,6 @@ const columns: [string, (property: Property) => string | number][] = [
 export function propertiesCSV(properties: Property[]): string {
   return formatCsv([
     columns.map(([name]) => name),
-    ...properties.map((property) => columns.map(([, value]) => value(property))),
+    ...[...properties].sort(byExportId).map((property) => columns.map(([, value]) => value(property))),
   ]);
 }

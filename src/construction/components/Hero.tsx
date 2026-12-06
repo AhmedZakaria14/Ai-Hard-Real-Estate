@@ -110,13 +110,13 @@ export function Hero() {
             {/* Trust Guarantees Row */}
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3 text-xs font-semibold text-[#009ee2]">
               <div className="flex items-center gap-1.5">
-                <span className="text-black">{isAr ? <InterfaceText id="construction.Hero.k10iu1e0" source="ضمان شامل حتى 10 سنوات" /> : <InterfaceText id="construction.Hero.kauzbtw" source="Up to 10-Year Warranty" />}</span>
+                <ShieldCheck aria-hidden="true" className="size-4 shrink-0" /><span className="text-black">{isAr ? <InterfaceText id="construction.Hero.k10iu1e0" source="ضمان شامل حتى 10 سنوات" /> : <InterfaceText id="construction.Hero.kauzbtw" source="Up to 10-Year Warranty" />}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-black">{isAr ? <InterfaceText id="construction.Hero.ks86jpd" source="الالتزام صارم بالجداول الزمنية" /> : <InterfaceText id="construction.Hero.kebgn0w" source="Strict Schedule Compliance" />}</span>
+                <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" /><span className="text-black">{isAr ? <InterfaceText id="construction.Hero.ks86jpd" source="الالتزام صارم بالجداول الزمنية" /> : <InterfaceText id="construction.Hero.kebgn0w" source="Strict Schedule Compliance" />}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-black">{isAr ? <InterfaceText id="construction.Hero.ku4555x" source="مهندسون مقيمون معتمدون" /> : <InterfaceText id="construction.Hero.k4gloy0" source="Certified Resident Engineers" />}</span>
+                <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" /><span className="text-black">{isAr ? <InterfaceText id="construction.Hero.ku4555x" source="مهندسون مقيمون معتمدون" /> : <InterfaceText id="construction.Hero.k4gloy0" source="Certified Resident Engineers" />}</span>
               </div>
             </div>
           </div>

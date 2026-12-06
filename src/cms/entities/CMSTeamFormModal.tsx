@@ -1,4 +1,3 @@
-import { sectorOptions } from './sectorOptions';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import React, { useState, useEffect } from 'react';
 import { TeamMember, SectorScope, PublicationStatus } from '../../types/businessEntities';
@@ -33,7 +32,6 @@ export const CMSTeamFormModal: React.FC<CMSTeamFormModalProps> = ({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [avatar, setAvatar] = useState('');
-  const [sector, setSector] = useState<SectorScope>('realestate');
   const [order, setOrder] = useState<number>(1);
   const [status, setStatus] = useState<PublicationStatus>('published');
 
@@ -52,7 +50,6 @@ export const CMSTeamFormModal: React.FC<CMSTeamFormModalProps> = ({
       setEmail(initialData.email || '');
       setPhone(initialData.phone || '');
       setAvatar(initialData.avatar || '');
-      setSector(initialData.sector || 'realestate');
       setOrder(initialData.order || 1);
       setStatus(initialData.status || 'published');
 
@@ -70,7 +67,6 @@ export const CMSTeamFormModal: React.FC<CMSTeamFormModalProps> = ({
       setEmail('');
       setPhone('');
       setAvatar('');
-      setSector('realestate');
       setOrder(1);
       setStatus('published');
       setIsVerified(true);
@@ -95,7 +91,7 @@ export const CMSTeamFormModal: React.FC<CMSTeamFormModalProps> = ({
         email,
         phone,
         avatar,
-        sector,
+        sector: 'realestate',
         order: Number(order) || 1,
         status,
         verification: {
@@ -162,21 +158,6 @@ export const CMSTeamFormModal: React.FC<CMSTeamFormModalProps> = ({
 
         {/* Sector, Order & Status */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-black mb-1">
-              {isAr ? 'القطاع المخصص' : 'Assigned Sector'}
-            </label>
-            <SearchableSelect
-              value={sector}
-              onChange={(e) => setSector(e.target.value as SectorScope)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-blue-500"
-            >
-              {sectorOptions.map(({ value, ar, en }) => (
-                <option key={value} value={value}>{isAr ? ar : en}</option>
-              ))}
-            </SearchableSelect>
-          </div>
-
           <div>
             <label className="block text-xs font-bold text-black mb-1">
               {isAr ? 'ترتيب العرض' : 'Display Order'}
