@@ -19,7 +19,6 @@ import {
   ChevronRight,
   Menu,
   X,
-  ShieldCheck,
   FileEdit,
   Award,
   MailCheck,
@@ -280,9 +279,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       {/* Mobile Top Bar */}
       <div className="lg:hidden bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-800 z-30">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-xs">
-            <Building className="w-4 h-4" />
-          </div>
+          <img src="/logo.svg?v=20261212" alt="HARD" className="w-8 h-8 shrink-0 rounded-lg bg-white p-1 object-contain" />
           <div>
             <span className="font-bold text-sm text-white font-display-serif block">
               HARD Real Estate
@@ -343,9 +340,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
           <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
             {!sidebarCollapsed && (
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-500 flex items-center justify-center font-bold text-white shadow-md shadow-blue-900/30">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
+                <img src="/logo.svg?v=20261212" alt="HARD" className="w-9 h-9 shrink-0 rounded-lg bg-white p-1 object-contain" />
                 <div>
                   <div className="font-extrabold text-white text-sm font-display-serif tracking-tight flex items-center gap-1.5">
                     <span>HARD Real Estate</span>
@@ -358,9 +353,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
             )}
 
             {sidebarCollapsed && (
-              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center mx-auto text-white">
-                <Building className="w-5 h-5" />
-              </div>
+              <img src="/logo.svg?v=20261212" alt="HARD" className="w-9 h-9 shrink-0 rounded-lg bg-white p-1 object-contain" />
             )}
 
             <button

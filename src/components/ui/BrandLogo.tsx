@@ -1,5 +1,4 @@
 import { LocalizedValue } from './LocalizedValue';
-import { ManagedImg } from './ManagedElements';
 import React from 'react';
 import { Language } from '../../types';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
@@ -53,9 +52,9 @@ export function BrandLogo({
 
   const logoSrc = settings
     ? variant === 'light'
-      ? settings.logoUrlLight || '/hard-official.png'
-      : settings.logoUrlDark || '/hard-official.png'
-    : '/hard-official.png';
+      ? settings.logoUrlLight || '/logo.svg?v=20261212'
+      : settings.logoUrlDark || '/logo.svg?v=20261212'
+    : '/logo.svg?v=20261212';
 
   const brandName = settings
     ? isAr
@@ -79,13 +78,13 @@ export function BrandLogo({
     <div className={`flex items-center gap-3 select-none ${className}`}>
       {/* Official Emblem */}
       <div className={`relative shrink-0 ${currentSize.h} flex items-center justify-center px-1.5 py-1.5 ${variant === 'light' ? 'rounded-lg bg-white' : ''} transition-transform duration-200 group-hover:scale-105`}>
-        <ManagedImg copyScope="realestate.BrandLogo"
+        <img
           src={logoSrc}
           alt={nameOverride ?? brandName}
           className={`block h-full w-auto object-contain object-center max-w-[min(10rem,32vw)] shrink-0 drop-shadow-xs`}
           loading="eager"
           decoding="async"
-          onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/hard-official.png')) currentTarget.src = '/hard-official.png'; }}
+          onError={({ currentTarget }) => { if (!currentTarget.src.endsWith('/logo.svg?v=20261212')) currentTarget.src = '/logo.svg?v=20261212'; }}
         />
       </div>
 

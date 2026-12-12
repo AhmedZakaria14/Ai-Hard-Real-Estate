@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Lock, Mail, ArrowRight, Eye, EyeOff, Building2, Sparkles, KeyRound, CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Lock, Mail, ArrowRight, Eye, EyeOff, Building2, Sparkles, KeyRound, CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
 import { Language } from '../types';
 import { hardAdminClient, toHardAdmin } from '../lib/db/hardAdminClient';
 
@@ -110,8 +110,8 @@ export const CMSAuth: React.FC<CMSAuthProps> = ({
       <div className="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl relative z-10 space-y-6">
         {/* Header Branding */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 bg-gradient-to-tr from-blue-700 to-sky-500 rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-blue-900/40 border border-blue-400/30">
-            {isResetMode ? <KeyRound className="w-7 h-7 text-white" /> : <ShieldCheck className="w-7 h-7 text-white" />}
+          <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-blue-900/40 border border-blue-400/30">
+            {isResetMode ? <KeyRound className="w-7 h-7 text-blue-700" /> : <img src="/logo.svg?v=20261212" alt="HARD" className="w-12 h-12 object-contain" />}
           </div>
           <div className="pt-2">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 text-white text-[11px] font-bold tracking-wider uppercase border border-blue-500/20 mb-2">

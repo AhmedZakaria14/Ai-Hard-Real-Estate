@@ -65,9 +65,9 @@ export const DEFAULT_PORTAL_SETTINGS: PublicBrandingSettings = {
   publicationStatus: 'published',
   updatedAt: '1970-01-01T00:00:00.000Z',
 
-  logoUrlLight: '/hard-official.png',
-  logoUrlDark: '/hard-official.png',
-  faviconUrl: '/hard-official.png',
+  logoUrlLight: '/logo.svg?v=20261212',
+  logoUrlDark: '/logo.svg?v=20261212',
+  faviconUrl: '/logo.svg?v=20261212',
   siteName: {
     ar: 'مجموعة هارد',
     en: 'HARD Group',
@@ -293,8 +293,8 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
    */
   const normalizeBrandAssets = (settings: PublicBrandingSettings): PublicBrandingSettings => ({
     ...settings,
-    logoUrlLight: settings.logoUrlLight === '/logo.svg' ? '/hard-official.png' : settings.logoUrlLight,
-    logoUrlDark: settings.logoUrlDark === '/logo.svg' ? '/hard-official.png' : settings.logoUrlDark,
+    logoUrlLight: ['/logo.svg', '/hard-official.png'].includes(settings.logoUrlLight) ? '/logo.svg?v=20261212' : settings.logoUrlLight,
+    logoUrlDark: ['/logo.svg', '/hard-official.png'].includes(settings.logoUrlDark) ? '/logo.svg?v=20261212' : settings.logoUrlDark,
   });
 
   const getEffectiveSettings = useCallback(

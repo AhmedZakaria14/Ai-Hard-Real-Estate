@@ -799,10 +799,10 @@ export const CMSBrandingSettings: React.FC<CMSBrandingSettingsProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <img
-                      src={formData.logoUrlLight || '/hard-official.png'}
+                      src={formData.logoUrlLight || '/logo.svg?v=20261212'}
                       alt="Logo"
                       className="h-7 w-auto object-contain"
-                      onError={(e: any) => { e.target.src = '/hard-official.png'; }}
+                      onError={(e: any) => { e.target.src = '/logo.svg?v=20261212'; }}
                     />
                     <div>
                       <h4 className="text-xs font-bold text-white">{isAr ? (formData.siteName?.ar || formData.siteName?.en || '') : (formData.siteName?.en || formData.siteName?.ar || '')}</h4>
