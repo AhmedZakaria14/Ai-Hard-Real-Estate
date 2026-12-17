@@ -20,6 +20,13 @@ if (legacyAdminPaths.has(currentPath) || legacyAdminHashes.has(currentHash)) {
   window.location.replace('/admin' + window.location.search);
 }
 
+// Dashboard-issued emails can return to the site root. Route before loading the auth client.
+const authFragment = new URLSearchParams(currentHash);
+const flow = authFragment.get('type');
+if (currentPath === '/' && authFragment.has('access_token') && (flow === 'recovery' || flow === 'invite')) {
+  window.history.replaceState(null, '', '/admin/password-reset' + (flow === 'invite' ? '?flow=invite' : '') + window.location.hash);
+}
+
 const Page = /^\/admin\/password-reset\/?$/.test(window.location.pathname)
   ? lazy(() => import('./cms/CMSPasswordReset'))
   : lazy(() => import('./App'));

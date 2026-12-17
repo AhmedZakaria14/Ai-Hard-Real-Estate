@@ -40,13 +40,14 @@ export default function CMSPasswordReset() {
   }
 
   return <main dir="rtl" className="mx-auto max-w-lg space-y-4 p-6">
+    <img src="/apple-touch-icon.png?v=20261212" alt="مجموعة هارد" className="mx-auto h-20 w-20 object-contain" />
     <h1 className="text-xl font-bold">استعادة كلمة مرور إدارة هارد</h1>
     {message && <p role="alert">{message}</p>}
     {done ? <p>تم تغيير كلمة المرور.</p> : ready ? <form onSubmit={save} className="grid gap-3">
-      <label>كلمة المرور الجديدة<input className="block w-full rounded border p-2" type="password" name="password" minLength={12} autoComplete="new-password" required /></label>
+      <label>كلمة المرور الجديدة (12 حرفًا على الأقل)<input className="block w-full rounded border p-2" type="password" name="password" minLength={12} autoComplete="new-password" required /></label>
       <label>تأكيد كلمة المرور<input className="block w-full rounded border p-2" type="password" name="confirm" minLength={12} autoComplete="new-password" required /></label>
       <button disabled={busy} className="rounded bg-slate-900 p-2 text-white">حفظ كلمة المرور</button>
-    </form> : <p>افتح الرابط الصالح من رسالة استعادة كلمة المرور.</p>}
-    <a className="underline" href="/realestate/admin">العودة إلى تسجيل الدخول</a>
+    </form> : <p>افتح الرابط من رسالة هارد. إذا انتهت صلاحيته، ارجع إلى تسجيل الدخول واختر «نسيت كلمة المرور؟».</p>}
+    <a className="underline" href="/admin">العودة إلى تسجيل الدخول</a>
   </main>;
 }

@@ -64,8 +64,8 @@ export const CMSAuth: React.FC<CMSAuthProps> = ({
       if (error) throw error;
       setResetSuccess(
         isAr
-          ? `تم إرسال رابط إعادة تعيين كلمة المرور بنجاح إلى ${resetEmail}. يرجى فحص صندوق الوارد.`
-          : `Password reset instructions sent successfully to ${resetEmail}. Please check your inbox.`
+          ? 'إذا كان البريد مسجلاً، ستصلك تعليمات إعادة التعيين. راجع البريد الوارد والرسائل غير المرغوب فيها.'
+          : 'If the account exists, check your inbox and spam folder for reset instructions.'
       );
     } catch (err: any) {
       setResetError(
