@@ -1,3 +1,4 @@
+import { SectorOffices } from '../components/ui/OfficeDirectory';
 import React, { useState, useEffect } from 'react';
 import { Language, PageId } from '../types';
 import { ConstructionProvider, useConstruction } from '../construction/context/ConstructionContext';
@@ -104,6 +105,7 @@ function ConstructionPageInner({
         <ProjectsSection />
         <ServicesSection />
         <ContactSection />
+        <SectorOffices sector="construction" language={language} />
       </main>
 
       {/* Detailed Corporate Footer */}

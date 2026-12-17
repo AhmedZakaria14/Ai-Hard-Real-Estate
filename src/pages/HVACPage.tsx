@@ -1,3 +1,4 @@
+import { SectorOffices } from '../components/ui/OfficeDirectory';
 import React, { useEffect } from 'react';
 import { HVACProvider, useHVAC } from '../hvac/context/HVACContext';
 import { HVACNavbar } from '../hvac/components/HVACNavbar';
@@ -103,6 +104,7 @@ function HVACPageContent({ onNavigatePage }: HVACPageProps) {
 
         {/* 11. Contact Section (form + map + hours) */}
         <HVACContactSection />
+        <SectorOffices sector="hvac" language={language} />
 
         {/* 12. Emergency CTA Banner */}
         <HVACEmergencyBanner />

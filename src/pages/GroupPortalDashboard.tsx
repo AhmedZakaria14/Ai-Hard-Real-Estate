@@ -1,3 +1,4 @@
+import { SectorOffices } from '../components/ui/OfficeDirectory';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
 import { ManagedImg, ManagedButton, ManagedA } from '../components/ui/ManagedElements';
@@ -172,6 +173,7 @@ export function GroupPortalDashboard({
             );
           })}
         </div>
+        <SectorOffices sector="group" language={language} />
       </main>
 
       {/* Corporate Group Footer matching Real Estate palette */}
