@@ -126,3 +126,6 @@ html[dir="rtl"] .font-ui-sans {
 
 /* Keep incoming section links clear of the fixed sector strip and header. */
 #root main [id] { scroll-margin-top: calc(var(--hard-sector-strip-height, 0px) + 5rem); }
+
+[data-article-editor] [lang="ar"] { font-family: 'Cairo', sans-serif; }
+[data-article-editor] [lang="en"] { font-family: 'Inter', sans-serif; }

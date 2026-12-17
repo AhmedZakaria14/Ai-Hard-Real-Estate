@@ -265,8 +265,8 @@ export const CMSBrandingSettings: React.FC<CMSBrandingSettingsProps> = ({
       <details className="rounded-xl border bg-white p-4 text-sm">
         <summary className="cursor-pointer font-semibold">{isAr ? 'أين تظهر إعدادات الهوية؟' : 'Where do branding settings appear?'}</summary>
         <p className="mt-2">{isAr
-          ? 'يظهر الشعار واسم العلامة والوصف القصير في رأس موقع العقارات وتذييله. اختر خلفية الشعار المناسبة، ثم انشر الإعدادات للقطاع. تعرض المعاينة بقية الحقول، ويمكن مراجعتها قبل النشر.'
-          : 'The logo, brand name and tagline appear in the real estate header and footer. Choose the matching background and publish the sector settings. The preview shows the remaining fields for review.'}</p>
+          ? 'اختر المجموعة أو القطاع المطلوب، ثم عدّل الاسم والوصف في «الشعارات والهوية» ورقم السجل في «الفوتر والتراخيص». اضغط «نشر مباشر للموقع». يظهر الاسم والوصف بجوار الشعار في الرأس، ورقم السجل أسفل صفحة الجهة المختارة عند تعبئته.'
+          : 'Choose a sector or the group, edit the name and tagline under Logos & Identity and the registration number under Footer & Licenses, then publish. The name and tagline appear in the header and the registration number in the selected footer.'}</p>
       </details>
       {/* Main Settings Grid (Form + Live Preview) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

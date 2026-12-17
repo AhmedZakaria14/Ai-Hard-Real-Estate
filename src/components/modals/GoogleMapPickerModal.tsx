@@ -48,21 +48,18 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
   const markerRef = useRef<L.Marker | null>(null);
   const tileLayerRef = useRef<L.TileLayer | null>(null);
 
-  // Parse initial coordinates if provided
-  const parseInitial = () => {
-    if (initialCoords) {
-      const match = initialCoords.match(/([0-9]+\.[0-9]+)[,\s]+([0-9]+\.[0-9]+)/);
-      if (match) {
-        return {
-          lat: parseFloat(match[1]),
-          lng: parseFloat(match[2]),
-        };
-      }
-    }
-    // Default to Al Khobar
-    return { lat: 26.288412, lng: 50.210543 };
-  };
+  function readCoordinates(value: string) {
+    const normalized = value.trim().replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632))
+      .replace(/٫/g, '.').replace(/،/g, ',').replace(/[\u200e\u200f]/g, '');
+    const match = normalized.match(/^(-?\d{1,3}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    if (!match) return null;
+    const lat = Number(match[1]);
+    const lng = Number(match[2]);
+    return Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+  }
 
+  const parseInitial = () => readCoordinates(initialCoords) ?? { lat: 26.288412, lng: 50.210543 };
+  const [selected, setSelected] = useState(false);
   const [coords, setCoords] = useState<{ lat: number; lng: number }>(parseInitial());
   const [addressText, setAddressText] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -110,6 +107,12 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
   useEffect(() => {
     if (!isOpen) {
       reverseLookup.current?.abort();
+      setSelected(false);
+      setMapLayer('streets');
+      setSearchQuery('');
+      setSearchResults([]);
+      setSearchMessage('');
+      setAddressText('');
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
@@ -122,6 +125,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
       if (!mapContainerRef.current) return;
 
       const initial = parseInitial();
+      setSelected(Boolean(readCoordinates(initialCoords)));
       setCoords(initial);
 
       // Clean up previous map instance if any
@@ -157,6 +161,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
       // Drag handler
       marker.on('dragend', (e) => {
         const latlng = e.target.getLatLng();
+        setSelected(true);
         setCoords({ lat: latlng.lat, lng: latlng.lng });
         reverseGeocode(latlng.lat, latlng.lng);
       });
@@ -164,6 +169,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
       // Click on map to place/move marker
       map.on('click', (e: L.LeafletMouseEvent) => {
         const { lat, lng } = e.latlng;
+        setSelected(true);
         setCoords({ lat, lng });
         marker.setLatLng([lat, lng]);
         reverseGeocode(lat, lng);
@@ -178,7 +184,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
         }
       }, 150);
 
-      reverseGeocode(initial.lat, initial.lng);
+      if (readCoordinates(initialCoords)) reverseGeocode(initial.lat, initial.lng);
     }, 100);
 
     return () => {
@@ -233,6 +239,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
     reverseLookup.current?.abort();
     markerRef.current?.setLatLng([lat, lng]);
     mapInstanceRef.current?.flyTo([lat, lng], 16);
+    setSelected(true);
     setCoords({ lat, lng });
     setAddressText(result.display_name);
     setSearchResults([]);
@@ -243,6 +250,18 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
     event.stopPropagation();
     const query = searchQuery.trim();
     if (!query || searching) return;
+    const pin = readCoordinates(query);
+    if (pin) {
+      selectResult({ lat: String(pin.lat), lon: String(pin.lng), display_name: '' });
+      setSearchMessage('');
+      reverseGeocode(pin.lat, pin.lng);
+      return;
+    }
+    if (/^[\d٠-٩.,،٫\s+-]+$/.test(query)) {
+      setSearchResults([]);
+      setSearchMessage(isAr ? 'تحقق من خط العرض ثم خط الطول، مثال 26.2886, 50.2185' : 'Check latitude, then longitude, e.g. 26.2886, 50.2185');
+      return;
+    }
     setSearching(true);
     setSearchResults([]);
     setSearchMessage('');
@@ -269,6 +288,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
+        setSelected(true);
         setCoords({ lat: latitude, lng: longitude });
         if (mapInstanceRef.current && markerRef.current) {
           mapInstanceRef.current.flyTo([latitude, longitude], 16, { duration: 1 });
@@ -287,6 +307,7 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
 
   // Confirm selection
   const handleConfirm = () => {
+    if (!selected) return;
     const formatted = `${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`;
     onSelectLocation(formatted, {
       lat: coords.lat,
@@ -352,8 +373,8 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
               type="text"
               placeholder={
                 isAr
-                  ? 'ابحث عن موقع'
-                  : 'Search for a location'
+                  ? 'اسم المكان أو إحداثيات Google'
+                  : 'Place or Google coordinates'
               }
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -423,6 +444,15 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
               </button>
             </div>
 
+            <a target="_blank" rel="noopener noreferrer" className="text-center text-xs font-bold text-blue-800 underline"
+              href={`https://www.google.com/maps/search/?api=1&query=${coords.lat}%2C${coords.lng}`}>
+              {isAr ? 'مراجعة في خرائط Google' : 'Check in Google Maps'}
+            </a>
+            <a target="_blank" rel="noopener noreferrer" className="text-center text-xs font-bold text-blue-800 underline"
+              href={`https://www.google.com/maps/@?api=1&map_action=map&center=${coords.lat}%2C${coords.lng}&zoom=15&basemap=terrain`}>
+              {isAr ? 'التضاريس في Google' : 'Google terrain'}
+            </a>
+
             {/* Locate My Current GPS Button */}
             <ManagedButton copyScope="realestate.GoogleMapPickerModal"
               type="button"
@@ -460,16 +490,16 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
               <span>{isAr ? <InterfaceText id="realestate.GoogleMapPickerModal.k5bkzrw" source="الموقع والإحداثيات المختارة:" /> : <InterfaceText id="realestate.GoogleMapPickerModal.ky70e74" source="Selected Coordinates & Area:" />}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-xl font-mono text-xs sm:text-sm font-bold text-blue-700 shadow-2xs">
+              {selected && <div dir="ltr" className="px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-xl font-mono text-xs sm:text-sm font-bold text-blue-700 shadow-2xs">
                 <LocalizedValue value={coords.lat.toFixed(6)} />, <LocalizedValue value={coords.lng.toFixed(6)} />
-              </div>
-              {addressText ? (
+              </div>}
+              {selected && addressText ? (
                 <div className="px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 truncate max-w-[280px] sm:max-w-md">
                   📍 <LocalizedValue value={addressText} />
                 </div>
               ) : (
                 <span className="text-xs text-slate-400 italic">
-                  {isAr ? <InterfaceText id="realestate.GoogleMapPickerModal.k152ekc9" source="(جارٍ استخراج اسم الحي تلقائياً...)" /> : <InterfaceText id="realestate.GoogleMapPickerModal.k1d8vrin" source="(Extracting district...)" />}
+                  {selected ? (isAr ? 'راجع الدبوس قبل التأكيد' : 'Verify the pin before confirming') : (isAr ? 'حدّد نقطة أو الصق الإحداثيات في البحث' : 'Select a point or paste coordinates in search')}
                 </span>
               )}
             </div>
@@ -486,8 +516,9 @@ export const GoogleMapPickerModal: React.FC<GoogleMapPickerModalProps> = ({
             </button>
             <button
               type="button"
+              disabled={!selected}
               onClick={handleConfirm}
-              className="flex items-center justify-center gap-2 px-7 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-blue-600/30 hover:shadow-blue-600/50 cursor-pointer w-1/2 sm:w-auto"
+              className="disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 px-7 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-blue-600/30 hover:shadow-blue-600/50 cursor-pointer w-1/2 sm:w-auto"
             >
               <Check className="w-4 h-4" />
               <span>{isAr ? <InterfaceText id="realestate.GoogleMapPickerModal.kxibcyj" source="تأكيد الموقع" /> : <InterfaceText id="realestate.GoogleMapPickerModal.k1tzip66" source="Confirm Location" />}</span>

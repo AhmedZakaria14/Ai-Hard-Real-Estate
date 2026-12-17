@@ -303,7 +303,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
           </button>
           <button
             onClick={() => onLanguageChange(isAr ? "en" : "ar")}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white/10 text-slate-200"
+            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white/10 text-white"
           >
             {isAr ? "EN" : "عربي"}
           </button>
@@ -313,7 +313,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
             aria-label={isAr ? "فتح القائمة" : "Open menu"}
             aria-expanded={mobileSidebarOpen}
             aria-controls="cms-sidebar"
-            className="grid size-11 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+            className="grid size-11 place-items-center rounded-lg text-white hover:bg-white/10 hover:text-white"
           >
             <Menu aria-hidden="true" className="size-5" />
           </button>
@@ -331,7 +331,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       {/* SIDEBAR NAVIGATION (Desktop & Mobile Drawer) */}
       <aside
         id="cms-sidebar"
-        className={`fixed inset-y-0 start-0 z-40 flex w-72 max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto overscroll-contain border-e border-slate-800/80 bg-slate-950 text-slate-300 shadow-2xl transition-[translate,visibility] duration-200 ease-out lg:visible lg:static lg:max-w-none lg:shrink-0 lg:overflow-visible lg:shadow-none lg:transition-[width] lg:ltr:translate-x-0 lg:rtl:translate-x-0 motion-reduce:transition-none ${
+        className={`fixed inset-y-0 start-0 z-40 flex w-72 max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto overscroll-contain border-e border-slate-800/80 bg-slate-950 text-white shadow-2xl transition-[translate,visibility] duration-200 ease-out lg:visible lg:static lg:max-w-none lg:shrink-0 lg:overflow-visible lg:shadow-none lg:transition-[width] lg:ltr:translate-x-0 lg:rtl:translate-x-0 motion-reduce:transition-none ${
           sidebarCollapsed ? "lg:w-20" : "lg:w-72"
         } ${mobileSidebarOpen ? "visible translate-x-0" : "invisible ltr:-translate-x-full rtl:translate-x-full"}`}
       >
@@ -360,14 +360,14 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
               aria-label={isAr ? "إغلاق القائمة" : "Close menu"}
-              className="grid size-11 shrink-0 place-items-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white lg:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-lg text-white hover:bg-white/10 hover:text-white lg:hidden"
             >
               <X aria-hidden="true" className="size-5" />
             </button>
 
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="hidden lg:flex p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="hidden lg:flex p-1.5 text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
               title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             >
               {sidebarCollapsed ? (
@@ -390,7 +390,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
               const items = navItems.filter((item) => group.tabs.includes(item.id));
               if (!items.length) return null;
               return <div role="group" aria-label={isAr ? group.ar : group.en} key={group.en} className="space-y-1 border-b border-slate-800/80 pb-2">
-                {!sidebarCollapsed && <p className="px-3 pt-3 text-xs font-semibold text-slate-300">{isAr ? group.ar : group.en}</p>}
+                {!sidebarCollapsed && <p className="px-3 pt-3 text-xs font-semibold text-white">{isAr ? group.ar : group.en}</p>}
                 {items.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -404,12 +404,12 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
                   className={`w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     isActive
                       ? "bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-lg shadow-blue-900/30"
-                      : "text-slate-400 hover:text-white hover:bg-slate-900/80"
+                      : "text-white hover:bg-slate-900/80"
                   } ${sidebarCollapsed ? "justify-center px-2" : ""}`}
                   title={isAr ? item.labelAr : item.labelEn}
                 >
                   <Icon
-                    className={`w-5 h-5 shrink-0 ${isActive ? "text-white" : "text-slate-400"}`}
+                    className={`w-5 h-5 shrink-0 text-white`}
                   />
                   {!sidebarCollapsed && (
                     <span className="truncate">
@@ -427,14 +427,14 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
         {/* Sidebar Bottom: Admin Profile + Return to Site & Logout */}
         <div className="p-4 border-t border-slate-800/80 space-y-3">
           <button type="button" onClick={toggleTheme} aria-label={themeLabel} aria-pressed={darkMode} title={themeLabel}
-            className="flex w-full items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 text-xs font-semibold text-slate-200">
+            className="flex w-full items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 text-xs font-semibold text-white">
             <ThemeIcon className="size-4 shrink-0" />
             {!sidebarCollapsed && themeLabel}
           </button>
           {/* View Live Site Quick Action */}
           <button
             onClick={onViewLiveSite}
-            className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold transition-colors cursor-pointer border border-slate-800 ${
+            className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer border border-slate-800 ${
               sidebarCollapsed ? "justify-center px-2" : ""
             }`}
           >
@@ -454,7 +454,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
                 <span className="text-xs font-bold text-white block truncate">
                   {adminUser.name}
                 </span>
-                <span className="text-[10px] text-slate-400 block truncate">
+                <span className="text-[10px] text-white block truncate">
                   {adminUser.role}
                 </span>
               </div>

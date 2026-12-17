@@ -460,11 +460,14 @@ export const CMSNavigationManager: React.FC<CMSNavigationManagerProps> = ({ lang
 
                     {/* Visibility Toggle */}
                     <button
+                      aria-pressed={item.isVisible}
+                      aria-label={(isAr ? 'إظهار في الموقع ' : 'Visible on site ') + getLocalizedText(item.label, language)}
                       onClick={() => handleToggleVisibility(item.id)}
-                      className={`p-1.5 rounded-lg border cursor-pointer ${
+                      className={`inline-flex items-center gap-1 p-1.5 text-xs rounded-lg border cursor-pointer ${
                         item.isVisible ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-200 border-slate-300 text-slate-500'
                       }`}
                     >
+                      <span>{item.isVisible ? (isAr ? 'ظاهر' : 'Visible') : (isAr ? 'مخفي' : 'Hidden')}</span>
                       {item.isVisible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                     </button>
 

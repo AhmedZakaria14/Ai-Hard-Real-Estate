@@ -120,7 +120,7 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
         id={id}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`w-full ps-3.5 pe-8 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between text-start cursor-pointer hover:bg-slate-100/80 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white ${
+        className={`w-full ps-3.5 pe-3 gap-2 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between text-start cursor-pointer hover:bg-slate-100/80 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white ${
           isOpen ? 'ring-2 ring-blue-500 bg-white border-blue-500 shadow-xs' : ''
         }`}
         aria-haspopup="listbox"
@@ -130,7 +130,7 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
           <LocalizedValue value={displayValue || displayPlaceholder} />
         </span>
 
-        <div className="absolute top-3 end-3 flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           {displayValue && (
             <span
               role="button"
@@ -143,7 +143,7 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
             </span>
           )}
           <ChevronDown
-            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+            className={`size-4 shrink-0 text-slate-900 transition-transform duration-200 ${
               isOpen ? 'rotate-180 text-blue-600' : ''
             }`}
           />

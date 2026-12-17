@@ -259,10 +259,10 @@ export function AboutPage({ onNavigate, language }: AboutPageProps) {
               {language === 'ar' ? 'شركاؤنا' : 'Our Partners'}
             </h3>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-2">
             {publishedPartners.map((partner) => {
               const content = (
-                <div className="flex h-28 items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+                <div className="flex h-24 items-center justify-center rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
                   {partner.logoUrl ? (
                     <ManagedImg copyScope="realestate.AboutPage" src={partner.logoUrl}
                       alt={partner.name[language]} referrerPolicy="no-referrer" className="max-h-full max-w-full object-contain" />

@@ -330,7 +330,7 @@ export function ListPropertyModal({
                     <span
                       className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
                         userRole === 'owner'
-                          ? 'bg-blue-500/30 text-blue-300 border border-blue-400/30'
+                          ? 'bg-blue-500/30 text-white border border-blue-400/30'
                           : 'bg-slate-200/80 text-slate-600'
                       }`}
                     >
@@ -344,7 +344,7 @@ export function ListPropertyModal({
                     </h4>
                     <p
                       className={`text-xs mt-1 leading-relaxed ${
-                        userRole === 'owner' ? 'text-slate-300' : 'text-slate-500'
+                        userRole === 'owner' ? 'text-white' : 'text-slate-500'
                       }`}
                     >
                       {isAr
@@ -377,7 +377,7 @@ export function ListPropertyModal({
                     <span
                       className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
                         userRole === 'seeker'
-                          ? 'bg-blue-500/30 text-blue-300 border border-blue-400/30'
+                          ? 'bg-blue-500/30 text-white border border-blue-400/30'
                           : 'bg-slate-200/80 text-slate-600'
                       }`}
                     >
@@ -391,7 +391,7 @@ export function ListPropertyModal({
                     </h4>
                     <p
                       className={`text-xs mt-1 leading-relaxed ${
-                        userRole === 'seeker' ? 'text-slate-300' : 'text-slate-500'
+                        userRole === 'seeker' ? 'text-white' : 'text-slate-500'
                       }`}
                     >
                       {isAr

@@ -136,7 +136,7 @@ export function Navbar({
                     isActive
                       ? 'bg-[#e8f4fc] text-[#009ee2] font-bold border border-[#d0e9fa]/80 shadow-2xs'
                       : link.isCalc
-                      ? 'hover:text-[#009ee2] hover:bg-slate-50 font-bold inline-flex items-center gap-1'
+                      ? 'hover:text-[#009ee2] hover:bg-slate-50 inline-flex items-center gap-1'
                       : 'hover:text-[#009ee2] hover:bg-slate-50'
                   }`}
                 >

@@ -26,7 +26,7 @@ interface FooterProps {
 export function Footer({ onNavigate }: FooterProps) {
   const { language, openCostEstimator } = useConstruction();
   const { getEffectiveSettings } = useSiteSettings();
-  const { socialLinks } = getEffectiveSettings('construction');
+  const { socialLinks, footerContent } = getEffectiveSettings('construction');
   const { construction: constructionTranslations } = useTextOverride();
   const t = constructionTranslations[language];
   const isAr = language === 'ar';
@@ -100,13 +100,13 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={openCostEstimator}
-                  className="text-white hover:underline font-bold cursor-pointer"
+                  className="text-white hover:underline font-normal cursor-pointer"
                 >
                   <LocalizedValue value={t.nav.calculator} />
                 </button>
               </li>
               <li>
-                <a href="#contact" className="font-bold text-white transition-colors hover:text-white">
+                <a href="#contact" className="font-normal text-white transition-colors hover:text-white">
                   {isAr ? 'اتصل بنا' : 'Contact us'}
                 </a>
               </li>
@@ -168,6 +168,7 @@ export function Footer({ onNavigate }: FooterProps) {
       {/* Sub-Footer Copyright */}
       <div className="border-t border-white/20 py-6 bg-[#034DA2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-white">
+          {footerContent.crNumber && <p>{isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{footerContent.crNumber}</bdi></p>}
           <div>
             {isAr ? <InterfaceText id="construction.Footer.k1nnp6oa" source="جميع الحقوق محفوظة. هارد للمقاولات@٢٠٢٦" /> : <InterfaceText id="construction.Footer.ko2a357" source="Copyright. HARD Contracting@2026" />}
           </div>

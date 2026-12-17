@@ -73,8 +73,8 @@ export const DEFAULT_PORTAL_SETTINGS: PublicBrandingSettings = {
     en: 'HARD Group',
   },
   tagline: {
-    ar: 'الرائدة في العقارات، الإنشاءات، وحلول التكييف بالمملكة',
-    en: 'Leading Real Estate, Construction & HVAC Solutions in Saudi Arabia',
+    ar: 'بوابة المجموعة',
+    en: 'Group Portal',
   },
   aboutSummary: {
     ar: 'مجموعة استثمارية وتطويرية سعودية متكاملة تقدم أرفع معايير الجودة والابتكار في شتى القطاعات الحيوية.',
@@ -146,7 +146,7 @@ export const DEFAULT_SECTOR_SETTINGS: Record<SectorId, Partial<PublicBrandingSet
   construction: {
     sector: 'construction',
     siteName: { ar: 'هارد للمقاولات', en: 'HARD Contracting' },
-    tagline: { ar: 'مقاولات عامة وإنشائية', en: 'Contracting & Construction' },
+    tagline: { ar: 'مقاولات وتشييد', en: 'Contracting & Construction' },
     designTokens: {
       primaryAccent: '#0284c7',
       secondaryAccent: '#0369a1',

@@ -40,13 +40,8 @@ export function GroupPortalDashboard({
   const content = { ...defaultGroupPortal, ...portal };
   const { getEffectiveSettings } = useSiteSettings();
   const brand = getEffectiveSettings('portal');
-  const hasPublishedBrand = Date.parse(brand.updatedAt) > 0;
-  const publishedName = hasPublishedBrand ? brand.siteName[language] : language === 'ar' ? content.titleAr : content.titleEn;
-  const publishedSubtitle = hasPublishedBrand ? brand.tagline[language] : language === 'ar' ? content.subtitleAr : content.subtitleEn;
-  const portalName = language === 'en' && /^hard group$/i.test(publishedName.trim()) ? 'HARD Group' : publishedName;
-  const portalSubtitle = language === 'en' && /^(group portal|leading real estate, construction & hvac solutions in saudi arabia)$/i.test(publishedSubtitle.trim())
-    ? 'Group Portal'
-    : publishedSubtitle;
+  const portalName = brand.siteName[language];
+  const portalSubtitle = brand.tagline[language];
   const isAr = language === 'ar';
   const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
@@ -182,6 +177,9 @@ export function GroupPortalDashboard({
       {/* Corporate Group Footer matching Real Estate palette */}
       <footer className="bg-white border-t border-slate-200/80 px-4 py-8 mt-auto text-center text-xs text-slate-600">
         <p><LocalizedValue value={isAr ? content.footerAr : content.footerEn} /></p>
+        {brand.footerContent.crNumber && (
+          <p className="mt-2">{isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{brand.footerContent.crNumber}</bdi></p>
+        )}
       </footer>
 
       {/* Interactive Modals */}

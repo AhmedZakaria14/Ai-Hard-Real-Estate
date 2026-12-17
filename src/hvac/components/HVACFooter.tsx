@@ -1,3 +1,4 @@
+import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { ManagedA } from '../../components/ui/ManagedElements';
 import { useTextOverride } from '../../context/TextOverrideContext';
@@ -26,6 +27,8 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
   const { hvac: T } = useTextOverride();
   const { language, isAr, operatingHours } = useHVAC();
 
+  const { getEffectiveSettings } = useSiteSettings();
+  const { footerContent } = getEffectiveSettings('hvac');
   const { footerLinks } = useHVACNavigation();
 
   return (
@@ -133,6 +136,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-slate-200/80 text-center text-xs text-black">
+          {footerContent.crNumber && <p>{isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{footerContent.crNumber}</bdi></p>}
           <p><LocalizedValue value={pick(T.footer.rights, language)} /></p>
 
         </div>

@@ -237,13 +237,13 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:space-y-6 sm:p-6 sm:pb-6">
+        <form data-article-editor onSubmit={handleSubmit} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:space-y-6 sm:p-6 sm:pb-6">
           <details className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-700">
             <summary className="cursor-pointer font-semibold text-blue-900">{isAr ? 'أين تُحفظ المقالات والنماذج الجاهزة وكيف أعدلها؟' : 'Where are articles and starter content stored and edited?'}</summary>
             <div className="mt-2 space-y-2 leading-6">
               <p>{isAr
-                ? 'لا توجد مكتبة قوالب منفصلة مخفية: عند إنشاء مقال جديد يبدأ المحرر بمحتوى إرشادي قابل للاستبدال بالكامل. بعد الحفظ يصبح المقال سجلًا في كتالوج المدونة بقاعدة البيانات.'
-                : 'There is no separate hidden template library. A new article opens with editable starter content; after saving it becomes a database-backed blog catalog record.'}</p>
+                ? 'الخيارات الجاهزة في تبويب «الكاتب والوسوم» هي صور مقترحة للكاتب. اختر صورة أو ارفع بديلًا ثم احفظ المقال. يُحفظ رابط الصورة ضمن بيانات المقال.'
+                : 'The presets under Author & Metadata are suggested author photos. Choose one or upload a replacement, then save the article to store its photo link.'}</p>
               <p>{isAr
                 ? 'عدّل العنوان والتصنيف والتاريخ من «تفاصيل المقال»، النص الكامل من «محتوى المقال»، وصورة الغلاف من «الغلاف والوسائط». صورة الغلاف التي تختارها هنا هي الصورة الرئيسية التي تظهر في بطاقة المقال وصفحته.'
                 : 'Edit title/category/date under Article Details, the full body under Content, and the main cover under Featured Image. The selected cover is used on the public article card and article page.'}</p>
@@ -264,7 +264,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                   <input
                     type="text"
                     required
-                    value={titleEn}
+                    lang="en" dir="ltr" value={titleEn}
                     onChange={(e) => setTitleEn(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500"
                     placeholder="e.g. Eastern Province Real Estate Outlook 2026"
@@ -279,7 +279,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                     type="text"
                     required
                     dir="rtl"
-                    value={titleAr}
+                    lang="ar" value={titleAr}
                     onChange={(e) => setTitleAr(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500"
                     placeholder="مثال: آفاق السوق العقاري بالمنطقة الشرقية 2026"
@@ -335,7 +335,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                 </label>
                 <textarea
                   rows={2}
-                  value={excerptEn}
+                  lang="en" dir="ltr" value={excerptEn}
                   onChange={(e) => setExcerptEn(e.target.value)}
                   className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
                   placeholder="Summary of the article..."
@@ -349,7 +349,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                 <textarea
                   rows={2}
                   dir="rtl"
-                  value={excerptAr}
+                  lang="ar" value={excerptAr}
                   onChange={(e) => setExcerptAr(e.target.value)}
                   className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
                   placeholder="ملخص المقال ومحاوره الأساسية..."
@@ -402,13 +402,13 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 max-h-96 overflow-y-auto">
                   <div className="space-y-2">
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">English Preview</span>
-                    <div className="prose prose-sm text-slate-800 whitespace-pre-line text-xs font-sans">
+                    <div lang="en" dir="ltr" className="prose prose-sm text-slate-800 whitespace-pre-line text-xs">
                       {contentEn}
                     </div>
                   </div>
                   <div className="space-y-2 border-t md:border-t-0 md:border-s md:ps-4 border-slate-200" dir="rtl">
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">المعاينة بالعربية</span>
-                    <div className="prose prose-sm text-slate-800 whitespace-pre-line text-xs font-sans">
+                    <div lang="ar" dir="rtl" className="prose prose-sm text-slate-800 whitespace-pre-line text-xs">
                       {contentAr}
                     </div>
                   </div>
@@ -422,9 +422,9 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                     <textarea
                       rows={8}
                       required
-                      value={contentEn}
+                      lang="en" dir="ltr" value={contentEn}
                       onChange={(e) => setContentEn(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 leading-relaxed"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 leading-relaxed"
                       placeholder="Write full article body in English..."
                     />
                   </div>
@@ -437,9 +437,9 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                       rows={8}
                       required
                       dir="rtl"
-                      value={contentAr}
+                      lang="ar" value={contentAr}
                       onChange={(e) => setContentAr(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 leading-relaxed"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 leading-relaxed"
                       placeholder="اكتب نص المقال والتحليل الكامل بالعربية..."
                     />
                   </div>
@@ -458,7 +458,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                   </label>
                   <input
                     type="text"
-                    value={authorEn}
+                    lang="en" dir="ltr" value={authorEn}
                     onChange={(e) => setAuthorEn(e.target.value)}
                     className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
                     placeholder="e.g. Faisal Al-Otaibi"
@@ -472,7 +472,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                   <input
                     type="text"
                     dir="rtl"
-                    value={authorAr}
+                    lang="ar" value={authorAr}
                     onChange={(e) => setAuthorAr(e.target.value)}
                     className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
                     placeholder="مثال: فيصل العتيبي"
@@ -487,7 +487,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                   </label>
                   <input
                     type="text"
-                    value={authorRoleEn}
+                    lang="en" dir="ltr" value={authorRoleEn}
                     onChange={(e) => setAuthorRoleEn(e.target.value)}
                     className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
                     placeholder="Chief Investment Officer"
@@ -500,7 +500,7 @@ export const CMSBlogFormModal: React.FC<CMSBlogFormModalProps> = ({
                   </label>
                   <input
                     type="text"
-                    value={readTimeEn}
+                    lang="en" dir="ltr" value={readTimeEn}
                     onChange={(e) => {
                       setReadTimeEn(e.target.value);
                       if (!readTimeAr) setReadTimeAr(e.target.value);
