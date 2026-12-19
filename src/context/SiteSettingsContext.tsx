@@ -331,6 +331,8 @@ export const SiteSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ 
         footerContent: {
           ...portalSettings.footerContent,
           ...(sectorSettings.footerContent || {}),
+          crNumber: sectorSettings.footerContent?.crNumber?.trim() || portalSettings.footerContent?.crNumber,
+          taxNumber: sectorSettings.footerContent?.taxNumber?.trim() || portalSettings.footerContent?.taxNumber,
         },
       });
     },

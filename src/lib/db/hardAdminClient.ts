@@ -2,7 +2,7 @@ import { createClient, type User } from '@supabase/supabase-js';
 import { hardPublishableKey, hardSupabaseUrl } from './hardCatalog';
 
 export const hardAdminClient = createClient(hardSupabaseUrl, hardPublishableKey, {
-  auth: { storageKey: 'hard-admin-supabase-session' },
+  auth: { detectSessionInUrl: false, storageKey: 'hard-admin-supabase-session' },
 });
 
 export function toHardAdmin(user: User | null) {

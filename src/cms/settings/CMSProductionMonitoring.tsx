@@ -72,7 +72,7 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
     if (categoryFilter !== 'all' && l.category !== categoryFilter) return false;
     if (statusFilter !== 'all' && l.statusClassification !== statusFilter) return false;
     if (search.trim()) {
-      const q = search.toLowerCase();
+      const q = search.trim().toLowerCase();
       const corrMatch = (l.correlationId || '').toLowerCase().includes(q);
       const msgMatch = (l.message || '').toLowerCase().includes(q);
       const errMatch = (l.errorCode || '').toLowerCase().includes(q);
@@ -194,6 +194,12 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
         </div>
       </div>
 
+      <p className="text-sm" dir={isAr ? 'rtl' : 'ltr'}>
+        {isAr ? 'ابحث برمز الخطأ أو معرّف التتبع، ثم اضغط على صف النتيجة لعرض التفاصيل. يشمل البحث السجلات المحمّلة فقط.' : 'Search loaded records by error code or tracking ID, then open a row for details.'}
+      </p>
+      {search.trim().toUpperCase() === 'ERR_REACT_RUNTIME_CAUGHT' && <p role="status" className="text-sm">
+        {isAr ? 'تعذّر عرض جزء من الصفحة. أعد تحميلها. إذا تكرر الخطأ، أرسل للدعم معرّف التتبع ووقت الخطأ واسم الصفحة. قد لا تُسجّل أخطاء الزوار في اللوحة.' : 'A page failed to render. Reload and report recurring errors with the tracking ID, time and page. Visitor errors may not be logged.'}
+      </p>}
       {/* Filter Controls */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
         <div className="relative flex-1">

@@ -27,8 +27,19 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     return { hasError: true, error, errorInfo: null };
   }
 
+  private trackingId = '';
   public override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('Uncaught React ErrorBoundary Exception:', error, errorInfo);
+    this.trackingId = 'ui_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    const correlationId = this.trackingId;
+    const number = error.message?.match(/Minified React error #(\d+)/)?.[1];
+    void import('../../lib/monitoring/productionLogger').then(({ logProductionEvent }) =>
+      logProductionEvent({
+        correlationId, level: 'ERROR', category: 'backend_failure',
+        component: 'ErrorBoundary', errorCode: 'ERR_REACT_RUNTIME_CAUGHT',
+        message: number ? 'React #' + number : 'Page render failed',
+        statusClassification: 'DEFINITIVE_FAILURE',
+      })
+    ).catch(() => { /* The reference remains visible if logging is offline. */ });
     this.setState({ error, errorInfo });
   }
 
@@ -53,6 +64,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <div className="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
             <div className="absolute top-0 end-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
+            <p dir="ltr" className="text-xs break-all select-all">ERR_REACT_RUNTIME_CAUGHT {this.trackingId}</p>
             <div className="flex items-center gap-4 border-b border-slate-800 pb-5">
               <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 shadow-lg">
                 <AlertTriangle className="w-7 h-7" />

@@ -133,9 +133,16 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       roleGuard: canEditContent,
     },
     {
+      id: "leads",
+      labelEn: "Inquiries & Leads",
+      labelAr: "الطلبات واستفسارات العملاء",
+      icon: Users,
+      roleGuard: canManageLeads,
+    },
+    {
       id: "forms",
       labelEn: "Customer Form Builder",
-      labelAr: "بناء ونماذج الخدمة",
+      labelAr: "بناء نماذج الخدمة",
       icon: FileText,
       roleGuard: canEditContent,
     },
@@ -210,13 +217,6 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       roleGuard: canManageLeads,
     },
     {
-      id: "leads",
-      labelEn: "Inquiries & Leads",
-      labelAr: "الطلبات واستفسارات العملاء",
-      icon: Users,
-      roleGuard: canManageLeads,
-    },
-    {
       id: "appointments",
       labelEn: "Viewings & Appointments",
       labelAr: "المعاينة والمواعيد الميدانية",
@@ -260,8 +260,8 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
     { ar: 'العقارات', en: 'Real Estate', tabs: ['properties', 'projects', 'blog', 'subscribers', 'appointments', 'testimonials', 'team', 'partners'] },
     { ar: 'المقاولات', en: 'Construction', tabs: ['construction_projects', 'calculators'] },
     { ar: 'صيانة التكييف', en: 'HVAC Maintenance', tabs: ['hvac_services', 'faqs'] },
-    { ar: 'إدارة المجموعة', en: 'Group Administration', tabs: ['dashboard', 'content', 'forms',
-      'offices', 'certifications', 'statistics', 'leads', 'operations', 'settings'] },
+    { ar: 'إدارة المجموعة', en: 'Group Administration', tabs: ['dashboard', 'content', 'leads', 'forms',
+      'offices', 'certifications', 'statistics', 'operations', 'settings'] },
   ];
   const navItems = allNavItems.filter(
     (item) => !item.roleGuard || item.roleGuard(userRole),

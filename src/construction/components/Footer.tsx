@@ -1,3 +1,4 @@
+import { RegistrationDetails } from '../../components/ui/RegistrationDetails';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { InterfaceText } from '../../components/ui/InterfaceText';
@@ -50,6 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <span className="block">for today and tomorrow with a clear engineering vision.</span>
             </>}
           </p>
+          <RegistrationDetails footer={footerContent} isAr={isAr} />
           <div className="space-y-2">
             <p className="font-semibold text-white">{isAr ? 'تابعنا على' : 'Follow us on'}</p>
             <div className="flex gap-2.5">
@@ -168,7 +170,7 @@ export function Footer({ onNavigate }: FooterProps) {
       {/* Sub-Footer Copyright */}
       <div className="border-t border-white/20 py-6 bg-[#034DA2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-white">
-          {footerContent.crNumber && <p>{isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{footerContent.crNumber}</bdi></p>}
+
           <div>
             {isAr ? <InterfaceText id="construction.Footer.k1nnp6oa" source="جميع الحقوق محفوظة. هارد للمقاولات@٢٠٢٦" /> : <InterfaceText id="construction.Footer.ko2a357" source="Copyright. HARD Contracting@2026" />}
           </div>

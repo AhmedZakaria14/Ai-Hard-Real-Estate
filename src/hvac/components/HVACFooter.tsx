@@ -1,3 +1,4 @@
+import { RegistrationDetails } from '../../components/ui/RegistrationDetails';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { LocalizedValue } from '../../components/ui/LocalizedValue';
 import { ManagedA } from '../../components/ui/ManagedElements';
@@ -43,6 +44,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
               <LocalizedValue value={pick(T.footer.aboutText, language)} />
             </p>
 
+          <RegistrationDetails footer={footerContent} isAr={isAr} />
             <div className="pt-2">
               <span className="text-xs font-semibold text-black block mb-2">
                 <LocalizedValue value={pick(T.footer.followUs, language)} />
@@ -136,7 +138,7 @@ export function HVACFooter({ onNavigatePage }: HVACFooterProps) {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-slate-200/80 text-center text-xs text-black">
-          {footerContent.crNumber && <p>{isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{footerContent.crNumber}</bdi></p>}
+
           <p><LocalizedValue value={pick(T.footer.rights, language)} /></p>
 
         </div>

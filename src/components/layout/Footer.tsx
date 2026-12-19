@@ -1,3 +1,4 @@
+import { RegistrationDetails } from '../ui/RegistrationDetails';
 import { REAL_ESTATE_FAL_LICENSE } from '../../lib/sectors';
 import { LocalizedValue } from '../ui/LocalizedValue';
 import { InterfaceText } from '../ui/InterfaceText';
@@ -139,11 +140,7 @@ export function Footer({ onNavigate, language }: FooterProps) {
                 <br />{isAr ? <InterfaceText id="realestate.Footer.k6pw5k1" source="(رخصة فال)" /> : <InterfaceText id="realestate.Footer.k1fl355w" source="(FAL License)" />} <bdi dir="ltr">{REAL_ESTATE_FAL_LICENSE}</bdi>
               </span>
             </p>
-            {brand.footerContent.crNumber && (
-              <p className="text-xs text-white">
-                {isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{brand.footerContent.crNumber}</bdi>
-              </p>
-            )}
+            <RegistrationDetails footer={brand.footerContent} isAr={isAr} />
             <div className="space-y-2 pt-2">
               <p className="text-xs font-semibold text-white">{isAr ? <InterfaceText id="realestate.Footer.k1y0ocvc" source="تابعنا على:" /> : <InterfaceText id="realestate.Footer.khxrxml" source="Follow us on:" />}</p>
               <div className="flex items-center gap-2.5">
