@@ -1,3 +1,4 @@
+import {AdminHistory} from './AdminHistory';
 import { CMSListingStatuses } from '../properties/CMSListingStatuses';
 import type { Language } from '../../types';
 import { CMSAdminManagement } from './CMSAdminManagement';
@@ -83,6 +84,7 @@ export function CMSSettings({ language, onExportData, onResetToDefaults, current
     <p className="rounded-xl border bg-white p-5 text-sm text-slate-600">{ar
       ? 'لتشخيص خطأ مسجّل، افتح سجل مراقبة الإنتاج أدناه وابحث بمعرّف التتبّع أو رمز الخطأ. افتح السجل لمعرفة العملية والتفاصيل. إذا لم تجد سجلًا، سجّل وقت الخطأ والصفحة والخطوة التي سبقت ظهوره.'
       : 'To diagnose a recorded error, search the production log below by correlation ID or error code and open the entry for details. If no entry is available, capture the time, page, and action that preceded the error.'}</p>
+    {currentAdminUser?.role === 'superadmin' && <AdminHistory ar={ar}/>}
     <CMSProductionMonitoring language={language} />
   </div>;
 }

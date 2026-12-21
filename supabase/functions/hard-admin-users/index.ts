@@ -30,6 +30,14 @@ Deno.serve(async (request) => {
     const { data, error } = await admin.auth.getUser(token);
     if (error || !data.user) return reply({ error: 'invalid_session' }, 401);
     if (data.user.app_metadata.hard_role !== 'superadmin') return reply({ error: 'forbidden' }, 403);
+    const actor = data.user;
+    async function record(action:string,id:string,before:unknown,after:unknown){
+      const {error}=await admin.from('hard_admin_audit').insert({
+        actor_id:actor.id,actor_email:actor.email??'',actor_name:actor.user_metadata?.name,
+        entity:'admin_users',record_key:id,action,old_value:before,new_value:after
+      });
+      if(error) throw new Error('audit_write_failed');
+    }
     const input = await request.json().catch(() => null);
     if (!input || typeof input !== 'object') return reply({ error: 'invalid_request' }, 400);
 
@@ -64,6 +72,7 @@ Deno.serve(async (request) => {
         app_metadata: { hard_role: 'superadmin' },
       });
       if (role.error) return reply({ error: 'role_assignment_failed' }, 502);
+      await record('INSERT',invited.data.user.id,null,{name,email});
       return reply({ ok: true });
     }
 
@@ -83,12 +92,14 @@ Deno.serve(async (request) => {
         return reply({ error: 'owner_unavailable' }, 409);
       const removed = await admin.auth.admin.deleteUser(user.id, true);
       if (removed.error) return reply({ error: 'delete_failed' }, 409);
+      await record("DELETE",user.id,{name:user.user_metadata?.name,email:user.email},null);
       console.info(JSON.stringify({ action: 'admin_removed', actor: data.user.id, target: user.id }));
       return reply({ ok: true });
     }
     if (input.action === 'rename') {
       if (!name || name.length > 100) return reply({ error: 'invalid_fields' }, 400);
       const { error } = await admin.auth.admin.updateUserById(user.id, { user_metadata: { name } });
+      if(!error) await record("UPDATE",user.id,{name:user.user_metadata?.name??""},{name});
       return error ? reply({ error: 'update_failed' }, 502) : reply({ ok: true });
     }
     const reset = await mailClient.auth.resetPasswordForEmail(user.email, { redirectTo: site + '/admin/password-reset' });
