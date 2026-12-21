@@ -7,22 +7,31 @@ function diff(a:any,b:any,path='',out:Delta[]=[]):Delta[]{
  if(a===b)return out;
  if(a && b && typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b)){
    for(const key of new Set([...Object.keys(a),...Object.keys(b)])){
-     const label=Array.isArray(a)?'['+(Number(key)+1)+']':key;
+     const label=Array.isArray(a)?(a[key]?.ar && typeof a[key].ar==='string'?a[key].ar:'['+(Number(key)+1)+']'):key;
      diff(a[key],b[key],path?path+' / '+label:label,out);
    }
  }else out.push([path||'—',a,b]);
  return out;
 }
+const sections:Record<string,string>={hard_catalog:'المحتوى العقاري',hard_sector_catalog:'محتوى القطاعات',hard_form_submissions:'الطلبات',hard_listing_statuses:'حالات العقارات',hard_media_assets:'الوسائط',hard_sector_sections:'أقسام الموقع',hard_site_branding:'هوية الموقع',hard_navigation:'القوائم',hard_blog_categories:'تصنيفات المدونة',hard_company_content:'محتوى الشركة',hard_cms_workspaces:'المسودات والنشر',admin_users:'حسابات الإدارة',hard_runtime_config:'الإعدادات',hard_redirect_rules:'إعادة التوجيه',hard_public_form_templates:'النماذج',hard_web_page_sections:'الصفحات'};
 const value=(v:unknown)=>v===undefined?'—':typeof v==='string'?(v||'""'):JSON.stringify(v,null,2);
-function Changes({id,ar}:{id:number;ar:boolean}){
+function Changes({id,ar,city}:{id:number;ar:boolean;city:boolean}){
  const [items,set]=useState<Delta[]|null>(null);
  useEffect(()=>{
    let live=true;
    db.from('hard_admin_audit').select('old_value,new_value').eq('id',id).single().then(({data,error})=>{
-     if(live)set(error?[]:diff(data.old_value,data.new_value));
+     if(!live)return;
+     if(error){set([]);return}
+     const display=(v:any)=>{
+       if(!city||!Array.isArray(v?.body))return v;
+       return {[ar?'المدن':'Cities']:v.body.map((c:any)=>({
+         ar:c.ar,en:c.en,[ar?'حالة العرض':'Visibility']:c.hidden?(ar?'مخفية':'Hidden'):(ar?'ظاهرة':'Visible')
+       }))};
+     };
+     set(diff(display(data.old_value),display(data.new_value)));
    });
    return ()=>{live=false};
- },[id]);
+ },[id,ar,city]);
  if(!items)return <p>…</p>;
  if(!items.length)return <p>{ar?'لا توجد تفاصيل متاحة':'No details available'}</p>;
  return <div className="max-h-96 overflow-auto p-3">{items.map(([key,a,b],i)=><div key={i} className="mb-3">
@@ -73,9 +82,9 @@ export function AdminHistory({ar}:{ar:boolean}){
     <button type="button" aria-expanded={selected===r.id} className="grid w-full gap-2 break-words py-3 text-start hover:bg-slate-50 sm:grid-cols-3" onClick={()=>show(selected===r.id?undefined:r.id)}>
      <span className="break-all">{r.actor_name} <bdi>{r.actor_email||r.actor_id}</bdi></span>
      <time dir="ltr">{new Date(r.occurred_at).toLocaleString('en-GB',{hour12:false})}</time>
-     <span><b className="text-blue-800">{labels[r.action]}</b> · {r.record_key.includes('property_cities')?t('مدن العقارات','Property cities'):r.entity.replace(/^hard_/,'')+' · '+r.record_key} ▾</span>
+     <span><b className="text-blue-800">{labels[r.action]}</b> · {r.record_key.includes('property_cities')?t('مدن العقارات','Property cities'):(ar&&sections[r.entity]||r.entity.replace(/^hard_/,''))+' · '+r.record_key} ▾</span>
     </button>
-    {selected===r.id&&<Changes id={r.id} ar={ar}/>}
+    {selected===r.id&&<Changes id={r.id} ar={ar} city={r.record_key.includes("property_cities")}/>}
    </div>)}
    <div className="flex items-center justify-between"><button type="button" className={field} disabled={!page||busy} onClick={()=>go(page-1)}>{t('السابق','Previous')}</button>{page+1}<button type="button" className={field} disabled={rows.length<=20||busy} onClick={()=>go(page+1)}>{t('التالي','Next')}</button></div>
  </details>
