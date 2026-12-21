@@ -35,7 +35,7 @@ import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { PropertyCard } from '../components/ui/PropertyCard';
 import { useData } from '../context/DataContext';
-import { SAUDI_CITIES } from '../data/cities';
+import {matches} from '../lib/cityModel';
 import { CitySearchDropdown } from '../components/ui/CitySearchDropdown';
 import {
   parsePropertyQueryParams,
@@ -80,7 +80,7 @@ export function PropertiesPage({
   const { translations } = useTextOverride();
   const numberLocale = language === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US';
   const t = translations[language];
-  const { properties: liveProperties, propertyLoadStatus, refreshProperties } = useData();
+  const { cityDirectory:{all:SAUDI_CITIES}, properties: liveProperties, propertyLoadStatus, refreshProperties } = useData();
 
   const { statuses } = useListingStatuses();
   const offeredStatuses = listingStatusFilters(statuses, liveProperties);
@@ -235,7 +235,7 @@ export function PropertiesPage({
 
       if (locationFilter !== 'all') {
         const selected = normalizePropertySearch(locationFilter);
-        const city = SAUDI_CITIES.find((entry) => localizedNames(entry).includes(selected));
+        const city = SAUDI_CITIES.find((entry) => matches(entry,selected));
         const names = city ? localizedNames(city) : [selected];
         if (!locationNames.some((name) => names.includes(name))) return false;
       }
@@ -259,7 +259,7 @@ export function PropertiesPage({
 
       return true;
     });
-  }, [liveProperties, searchQuery, statusFilter, locationFilter, bedroomFilter, rentalPeriod, minPrice, maxPrice]);
+  }, [SAUDI_CITIES, liveProperties, searchQuery, statusFilter, locationFilter, bedroomFilter, rentalPeriod, minPrice, maxPrice]);
 
   // 2. Compute faceted counts for Property Types based on non-type filtered subset
   const typeCounts = useMemo(() => {

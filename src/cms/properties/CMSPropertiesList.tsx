@@ -26,7 +26,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { Property, PropertyType, ListingStatus, Language } from '../../types';
-import { SAUDI_CITIES } from '../../data/cities';
+import {useData} from '../../context/DataContext';
 import { getPropertyAreaSqM, getLocalizedText } from '../../lib/utils';
 import { normalizePropertySearch } from '../../lib/propertySearch';
 import { PropertyCatalogStats } from './PropertyCatalogStats';
@@ -81,6 +81,7 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
   onViewLive,
   language,
 }) => {
+  const {cityDirectory:{all:SAUDI_CITIES}}=useData();
   const propertyTypes = usePropertyTypes();
   const { statuses } = useListingStatuses();
   const isAr = language === 'ar';

@@ -19,7 +19,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { Property, PropertyType, ListingStatus, Language, PropertyFactKey, PropertySpecification } from '../../types';
-import { SAUDI_CITIES } from '../../data/cities';
+import {useData} from '../../context/DataContext';
 import { CMSImageUpload, CMSMultiImageGallery } from '../components/CMSImageUpload';
 import { propertyFactIcons, propertySpecificationIcons } from '../../components/properties/propertySpecificationIcons';
 import { BilingualFormField } from '../components/BilingualFormField';
@@ -39,6 +39,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   initialData,
   language,
 }) => {
+  const {cityDirectory:{active:SAUDI_CITIES}}=useData();
   const propertyTypes = usePropertyTypes();
   const { statuses } = useListingStatuses();
   const isAr = language === 'ar';
@@ -561,6 +562,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                 >
                   <option value="" disabled>{isAr ? '-- اختر المدينة --' : '-- Select City --'}</option>
+                  {cityAr && !SAUDI_CITIES.some(c=>c.ar===cityAr) && <option value={cityAr}>{cityAr} - {cityEn}</option>}
                   {SAUDI_CITIES.map((c) => (
                     <option key={c.en} value={c.ar}>
                       {c.ar} - {c.en}

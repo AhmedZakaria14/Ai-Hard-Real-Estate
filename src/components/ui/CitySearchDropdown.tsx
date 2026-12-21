@@ -4,7 +4,8 @@ import { ManagedInput } from './ManagedElements';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Search, ChevronDown, X, Check } from 'lucide-react';
 import { normalizePropertySearch } from '../../lib/propertySearch';
-import { SAUDI_CITIES } from '../../data/cities';
+import {useData} from '../../context/DataContext';
+import {matches,names} from '../../lib/cityModel';
 import { Language } from '../../types';
 
 interface CitySearchDropdownProps {
@@ -32,6 +33,7 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
   id = 'city-search-dropdown',
   variant = 'hero',
 }) => {
+  const {cityDirectory:{active:SAUDI_CITIES}}=useData();
   const isAr = language === 'ar';
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -50,11 +52,9 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
 
     const q = normalizePropertySearch(searchTerm);
     return SAUDI_CITIES.filter((c) => {
-      const ar = normalizePropertySearch(c.ar);
-      const en = normalizePropertySearch(c.en);
-      return ar.includes(q) || en.includes(q);
+      return names(c).some(n=>normalizePropertySearch(n).includes(q));
     });
-  }, [searchTerm]);
+  }, [searchTerm,SAUDI_CITIES]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -92,12 +92,8 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
   // Find currently selected city object for language label
   const selectedCityObj = useMemo(() => {
     if (!value || value === 'all') return null;
-    return SAUDI_CITIES.find(
-      (c) =>
-        normalizePropertySearch(c.ar) === normalizePropertySearch(value) ||
-        normalizePropertySearch(c.en) === normalizePropertySearch(value)
-    );
-  }, [value]);
+    return SAUDI_CITIES.find(c=>matches(c,value));
+  }, [value,SAUDI_CITIES]);
 
   const displayValue = useMemo(() => {
     if (!value || value === 'all') return '';
@@ -246,7 +242,7 @@ export const CitySearchDropdown: React.FC<CitySearchDropdownProps> = ({
                   onClick={() => setSearchTerm('')}
                   className="mt-2 text-xs font-bold text-blue-600 hover:underline cursor-pointer"
                 >
-                  {isAr ? <InterfaceText id="realestate.CitySearchDropdown.k17n9uay" source="عرض جميع المدن الـ 50" /> : <InterfaceText id="realestate.CitySearchDropdown.kwyd4w3" source="View all 50 cities" />}
+                  {isAr ? `عرض جميع المدن (${SAUDI_CITIES.length})` : `View all cities (${SAUDI_CITIES.length})`}
                 </button>
               </div>
             )}

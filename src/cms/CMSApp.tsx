@@ -1,3 +1,4 @@
+import { CityManager } from './properties/CityManager';
 import SupabaseSectorSections from './catalog/SupabaseSectorSections';
 import OperationsWorkspace, { readOperationsSection, type OperationsSection } from './leads/SupabaseInbox';
 import { CMSBlogCategories } from './blog/CMSBlogCategories';
@@ -560,6 +561,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
       )}
 
       {/* 2. Properties Catalog */}
+      {activeTab === "properties" && <CityManager ar={isAr} />}
       {activeTab === "properties" && propertyLoadStatus === 'ready' && (
         <CMSPropertiesList
           properties={properties}

@@ -1,3 +1,5 @@
+import {useCityDirectory} from '../lib/useCityDirectory';
+import {findCity} from '../lib/cityModel';
 import { archiveSubscriber, changeSubscriber, findSubscriber, readSubscribers } from '../lib/db/hardNewsletter';
 import { submitCustomerForm } from '../lib/forms/formSubmissionService';
 import { hardAdminClient } from '../lib/db/hardAdminClient';
@@ -20,6 +22,7 @@ import { SECTOR_CONTACT_DETAILS } from '../lib/sectors';
 import { useSiteSettings } from './SiteSettingsContext';
 
 interface DataContextType {
+  cityDirectory: ReturnType<typeof useCityDirectory>;
   properties: Property[];
   projects: Project[];
   blogPosts: BlogPost[];
@@ -137,7 +140,13 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     email: realEstateBrand.contactEmail || SECTOR_CONTACT_DETAILS.realestate.email,
   }), [realEstateBrand.supportPhone, realEstateBrand.whatsappNumber, realEstateBrand.contactEmail]);
 
-  const [properties, setProperties] = useState<Property[]>([]);
+  const [rawProperties, setProperties] = useState<Property[]>([]);
+  const cityDirectory=useCityDirectory();
+  const properties=React.useMemo(()=>rawProperties.map(p=>{
+    const city=findCity(cityDirectory.all,p.location?.city);
+    if(!city || !city.aliases?.length)return p;
+    return {...p,location:{...p.location,city:{ar:city.ar,en:city.en}}};
+  }),[rawProperties,cityDirectory.all]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -562,6 +571,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   return (
     <DataContext.Provider
       value={{
+        cityDirectory,
         properties,
         projects,
         blogPosts,
