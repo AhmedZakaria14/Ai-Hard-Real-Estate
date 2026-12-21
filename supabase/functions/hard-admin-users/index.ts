@@ -1,5 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 
+// Protect the original project administrator from removal by delegated managers.
+const ownerId = '9035d0b5-b17e-41a5-87e3-15a394eaa98e';
 const site = 'https://ai-hard-real-estate.vercel.app';
 const headers = {
   'Access-Control-Allow-Origin': site,
@@ -38,13 +40,13 @@ Deno.serve(async (request) => {
         const result = await admin.auth.admin.listUsers({ page, perPage });
         if (result.error) return reply({ error: 'list_failed' }, 502);
         for (const user of result.data.users) {
-          if (user.app_metadata.hard_role === 'superadmin') {
+          if (!user.deleted_at && user.app_metadata.hard_role === 'superadmin') {
             users.push({ id: user.id, email: user.email, name: user.user_metadata?.name ?? '', confirmed: Boolean(user.email_confirmed_at) });
           }
         }
         if (!result.data.nextPage || result.data.users.length < perPage) break;
       }
-      return reply({ users });
+      return reply({ users: users.map(u => ({ ...u, canRemove: u.id !== ownerId && u.id !== data.user.id })) });
     }
 
     const name = typeof input.name === 'string' ? input.name.trim() : '';
@@ -65,13 +67,24 @@ Deno.serve(async (request) => {
       return reply({ ok: true });
     }
 
-    if (!['rename', 'reset'].includes(input.action) || typeof input.id !== 'string' || !idPattern.test(input.id)) {
+    if (!['rename', 'reset', 'delete'].includes(input.action) || typeof input.id !== 'string' || !idPattern.test(input.id)) {
       return reply({ error: 'invalid_request' }, 400);
     }
     const target = await admin.auth.admin.getUserById(input.id);
     const user = target.data?.user;
     if (target.error || user?.app_metadata.hard_role !== 'superadmin' || !user.email) {
       return reply({ error: 'admin_not_found' }, 404);
+    }
+    if (input.action === 'delete') {
+      if (user.id === ownerId || user.id === data.user.id || input.confirmEmail !== user.email)
+        return reply({ error: 'protected_or_changed' }, 403);
+      const owner = await admin.auth.admin.getUserById(ownerId);
+      if (owner.error || owner.data.user?.app_metadata.hard_role !== 'superadmin' || !owner.data.user.email_confirmed_at)
+        return reply({ error: 'owner_unavailable' }, 409);
+      const removed = await admin.auth.admin.deleteUser(user.id, true);
+      if (removed.error) return reply({ error: 'delete_failed' }, 409);
+      console.info(JSON.stringify({ action: 'admin_removed', actor: data.user.id, target: user.id }));
+      return reply({ ok: true });
     }
     if (input.action === 'rename') {
       if (!name || name.length > 100) return reply({ error: 'invalid_fields' }, 400);

@@ -63,7 +63,7 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
       setLogs(updatedLogs);
       setMetrics(updatedMetrics);
       setLoading(false);
-    });
+    }, 250);
 
     return () => unsub();
   }, []);
@@ -195,10 +195,10 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
       </div>
 
       <p className="text-sm" dir={isAr ? 'rtl' : 'ltr'}>
-        {isAr ? 'ابحث برمز الخطأ أو معرّف التتبع، ثم اضغط على صف النتيجة لعرض التفاصيل. يشمل البحث السجلات المحمّلة فقط.' : 'Search loaded records by error code or tracking ID, then open a row for details.'}
+        {isAr ? 'ابحث برمز الخطأ أو معرّف التتبع، ثم اضغط على صف النتيجة لعرض التفاصيل. يشمل البحث آخر 250 سجلًا.' : 'Search loaded records by error code or tracking ID, then open a row for details.'}
       </p>
       {search.trim().toUpperCase() === 'ERR_REACT_RUNTIME_CAUGHT' && <p role="status" className="text-sm">
-        {isAr ? 'تعذّر عرض جزء من الصفحة. أعد تحميلها. إذا تكرر الخطأ، أرسل للدعم معرّف التتبع ووقت الخطأ واسم الصفحة. قد لا تُسجّل أخطاء الزوار في اللوحة.' : 'A page failed to render. Reload and report recurring errors with the tracking ID, time and page. Visitor errors may not be logged.'}
+        {isAr ? 'هذا رمز عام لتعذّر عرض الصفحة، وقد يظهر الشرح دون وجود سجل محفوظ للواقعة. أعد تحميلها. إذا تكرر الخطأ، أرسل للدعم معرّف التتبع ووقت الخطأ واسم الصفحة. قد لا تُسجّل أخطاء الزوار في اللوحة.' : 'A page failed to render. Reload and report recurring errors with the tracking ID, time and page. Visitor errors may not be logged.'}
       </p>}
       {/* Filter Controls */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
@@ -252,7 +252,7 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
         ) : filteredLogs.length === 0 ? (
           <div className="p-12 text-center text-slate-400 text-xs space-y-2">
             <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto" />
-            <p className="font-bold text-slate-700">{isAr ? 'لا توجد أخطاء مسجلة مطابقة' : 'No matching diagnostic logs'}</p>
+            <p className="font-bold text-slate-700">{isAr ? 'لا يوجد سجل مطابق ضمن آخر 250 عملية. راجع المرشحات أو جرّب معرّف التتبع.' : 'No matching diagnostic logs'}</p>
             <p className="text-[11px]">{isAr ? 'النظام يعمل بكفاءة وبدون أخطاء قائمة' : 'System is operating cleanly.'}</p>
           </div>
         ) : (
@@ -265,7 +265,8 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
                   <th className="py-3 px-3 text-start">{isAr ? 'المكون' : 'Component'}</th>
                   <th className="py-3 px-3 text-start">{isAr ? 'الرسالة التشخيصية' : 'Message'}</th>
                   <th className="py-3 px-3 text-center">{isAr ? 'تصنيف الحالة' : 'Status Class'}</th>
-                  <th className="py-3 px-4 text-end">{isAr ? 'الوقت' : 'Timestamp'}</th>
+                  <th className="py-3 px-4 text-end">{isAr ? 'التاريخ' : 'Date'}</th>
+                  <th className="py-3 px-4 text-end">{isAr ? 'الوقت' : 'Time'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-sans text-slate-700">
@@ -309,7 +310,10 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
                     </td>
 
                     <td className="py-3 px-4 text-end font-mono text-[11px] text-slate-400 whitespace-nowrap">
-                      {new Date(log.timestamp).toLocaleTimeString()}
+                      {new Date(log.timestamp).toLocaleDateString('en-GB')}
+                    </td>
+                    <td className="py-3 px-4 text-end font-mono text-xs whitespace-nowrap" dir="ltr">
+                      {new Date(log.timestamp).toLocaleTimeString('en-GB')}
                     </td>
                   </tr>
                 ))}
@@ -322,14 +326,15 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
       {/* Structured Log Detail Modal */}
       {selectedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-slate-900 text-white rounded-3xl border border-slate-800 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div role="dialog" aria-modal="true" aria-label={isAr ? "تفاصيل السجل" : "Log details"} className="hard-log-detail bg-slate-900 text-white rounded-3xl border border-slate-800 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <style>{'.hard-log-detail.hard-log-detail, .hard-log-detail.hard-log-detail *:not(svg):not(path){color:#fff!important;background-color:#10223c!important;overflow-wrap:anywhere;font-size:14px!important;line-height:1.65!important}.hard-log-detail.hard-log-detail span.block{color:#bde5ff!important;font-weight:700}.hard-log-detail.hard-log-detail pre{white-space:pre-wrap}'}</style>
             <div className="p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Terminal className="w-5 h-5 text-sky-400" />
                 <h4 className="text-sm font-bold font-mono text-sky-300">{selectedLog.correlationId}</h4>
               </div>
               <button
-                onClick={() => setSelectedLog(null)}
+                aria-label={isAr ? "إغلاق" : "Close"} onClick={() => setSelectedLog(null)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -337,7 +342,8 @@ export const CMSProductionMonitoring: React.FC<CMSProductionMonitoringProps> = (
             </div>
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs font-mono">
-              <div className="grid grid-cols-2 gap-3 text-[11px]">
+              <p>{isAr ? 'التاريخ والوقت' : 'Date and time'} <bdi dir="ltr">{new Date(selectedLog.timestamp).toLocaleString('en-GB')}</bdi></p>
+              <div className="grid sm:grid-cols-2 gap-3 text-[11px]">
                 <div className="p-3 rounded-xl bg-slate-800/80 space-y-1">
                   <span className="text-slate-400 block">{isAr ? 'كود الخطأ' : 'Error Code'}</span>
                   <span className="text-rose-400 font-bold">{selectedLog.errorCode}</span>

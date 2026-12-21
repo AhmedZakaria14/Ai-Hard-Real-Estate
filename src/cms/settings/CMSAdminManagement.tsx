@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { hardAdminClient } from '../../lib/db/hardAdminClient';
 import type { Language } from '../../types';
 
-type Admin = { id: string; email: string; name: string; confirmed: boolean };
+type Admin = { id: string; email: string; name: string; confirmed: boolean; canRemove?: boolean };
 
 export function CMSAdminManagement({ language }: { language: Language }) {
   const ar = language === 'ar';
@@ -70,6 +70,11 @@ export function CMSAdminManagement({ language }: { language: Language }) {
             void change({ action: 'reset', id: user.id }, ar ? 'أُرسل رابط الاستعادة.' : 'Recovery link sent.');
           }
         }}>{ar ? 'استعادة كلمة المرور' : 'Send password recovery'}</button>
+        {user.canRemove && <button type="button" disabled={busy} className="rounded border border-red-700 px-3 py-1 text-red-800" onClick={() => {
+          if (window.confirm(ar ? 'حذف حساب المدير ' + user.email + '؟ سيفقد إمكانية تسجيل الدخول. لا يمكن التراجع من اللوحة.' : 'Remove administrator ' + user.email + '? They will lose login access. This cannot be undone from the dashboard.')) {
+            void change({ action: 'delete', id: user.id, confirmEmail: user.email }, ar ? 'تم حذف حساب المدير.' : 'Administrator removed.');
+          }
+        }}>{ar ? 'حذف' : 'Delete'}</button>}
       </li>)}
     </ul>
     <form key={editing?.id ?? 'new'} onSubmit={save} className="grid gap-3 sm:max-w-md">
