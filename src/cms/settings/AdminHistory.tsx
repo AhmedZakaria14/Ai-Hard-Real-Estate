@@ -47,7 +47,6 @@ function Changes({id,ar,city}:{id:number;ar:boolean;city:boolean}){
 export function AdminHistory({ar}:{ar:boolean}){
  const t=(a:string,b:string)=>ar?a:b;
  const labels:Record<string,string>={INSERT:t('إضافة','Create'),UPDATE:t('تعديل','Update'),DELETE:t('حذف','Delete')};
- const [qa,setQA]=useState<any[]>([]);
  const [open,toggle]=useState(false),[rows,set]=useState<Entry[]>([]),[error,fail]=useState(false),[busy,wait]=useState(false);
  const [email,search]=useState(''),[day,date]=useState(''),[action,filter]=useState(''),[page,go]=useState(0),[rev,refresh]=useState(0);
  const [selected,show]=useState<number>();
@@ -72,8 +71,6 @@ export function AdminHistory({ar}:{ar:boolean}){
  return <details onToggle={e=>toggle(e.currentTarget.open)} className="rounded-xl border bg-white p-4 text-sm text-slate-900">
    <summary className="cursor-pointer text-base font-bold text-blue-900">{t('سجل تعديلات المستخدمين','User change history')}</summary>
    <p className="my-3">{t('التوقيت حسب جهازك. اضغط على العملية لعرض القيم قبل التعديل وبعده.','Local time. Select an entry to compare values.')}</p>
-   <button type="button" className="p-2 border" onClick={async()=>{const {data,error}=await db.rpc('hard_audit_qa_2212');setQA(error?[{table:error.code}]:data)}}>اختبار معزول لسجل التعديلات</button>
-   {qa.map(r=><div dir="ltr" key={r.table}>QA {r.table} {r.count===3&&r.identity&&r.insert&&r.update&&r.delete?'INSERT UPDATE DELETE PASS':JSON.stringify(r)}</div>)}
    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
     <input className={field} type="search" placeholder={t('بحث ببريد المستخدم','Search by email')} value={email} onChange={e=>{search(e.target.value);go(0)}}/>
     <input className={field} type="date" aria-label={t('تاريخ التعديل','Change date')} value={day} onChange={e=>{date(e.target.value);go(0)}}/>
