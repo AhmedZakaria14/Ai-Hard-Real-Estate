@@ -1,3 +1,4 @@
+import { findCity } from '../../lib/cityModel';
 import { getLocalizedText } from '../../lib/utils';
 import { listingStatusLabel, useListingStatuses } from '../../lib/listingStatuses';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
@@ -39,7 +40,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   initialData,
   language,
 }) => {
-  const {cityDirectory:{active:SAUDI_CITIES}}=useData();
+  const { cityDirectory: { active, all, ready } } = useData();
   const propertyTypes = usePropertyTypes();
   const { statuses } = useListingStatuses();
   const isAr = language === 'ar';
@@ -64,8 +65,12 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
   const [wafiPermitNumber, setWafiPermitNumber] = useState('');
 
   // Location
-  const [cityEn, setCityEn] = useState('');
-  const [cityAr, setCityAr] = useState('');
+  const [cityKey, setCityKey] = useState<string | null>(null);
+  const originalCity = ready ? findCity(all, initialData?.location?.city) : undefined;
+  const city = cityKey === null ? originalCity : ready ? findCity(active, cityKey) : undefined;
+  const cityAr = city?.ar ?? '';
+  const cityEn = city?.en ?? '';
+
   const [areaEn, setAreaEn] = useState('');
   const [areaAr, setAreaAr] = useState('');
   const [addressEn, setAddressEn] = useState('');
@@ -120,8 +125,8 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
     setAdLicenseNumber(initialData?.adLicenseNumber ?? '');
     setWafiPermitNumber(initialData?.wafiPermitNumber ?? '');
     setFeatured(Boolean(initialData?.featured));
-    setCityEn(initialData?.location?.city?.en ?? '');
-    setCityAr(initialData?.location?.city?.ar ?? '');
+      setCityKey(null);
+
     setAreaEn(initialData?.location?.area?.en ?? '');
     setAreaAr(initialData?.location?.area?.ar ?? '');
     setAddressEn(initialData?.location?.address?.en ?? '');
@@ -176,6 +181,11 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!city) {
+      setActiveTab('location');
+      setSaveError(isAr ? 'اختر مدينة من القائمة قبل الحفظ.' : 'Choose a city from the list before saving.');
+      return;
+    }
     if (!propertyTypes.some((item) => item.id === type && item.active) && type !== initialData?.type) {
       setSaveError(isAr ? 'اختر نوع عقار مفعّلًا.' : 'Select an active property type.');
       setActiveTab('basic');
@@ -250,7 +260,7 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
         areaSqM: Number(areaSqM),
         areaSqFt,
         location: {
-          city: { en: cityEn, ar: cityAr },
+          city: { en: city.en, ar: city.ar },
           area: { en: areaEn, ar: areaAr },
           country: { en: 'Saudi Arabia', ar: 'المملكة العربية السعودية' },
           address: { en: addressEn, ar: addressAr },
@@ -543,27 +553,27 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
           {/* TAB 2: LOCATION & ADDRESS */}
           {activeTab === 'location' && (
             <div className="space-y-4 animate-in fade-in">
-              {/* Quick City Dropdown Selector */}
+
               <div>
-                <label className="block text-xs font-bold text-black mb-1 text-start">
+                <label htmlFor="property-city" className="block text-xs font-bold text-black mb-1 text-start">
                   {isAr ? 'اختر المدينة من القائمة' : 'Select City from list'}
                 </label>
                 <SearchableSelect
+                  id="property-city"
+                  disabled={!ready}
                   value={cityAr}
                   onChange={(e) => {
-                    const match = SAUDI_CITIES.find((c) => c.ar === e.target.value || c.en === e.target.value);
-                    if (match) {
-                      setCityAr(match.ar);
-                      setCityEn(match.en);
-                    } else {
-                      setCityAr(e.target.value);
+                    if (active.some(c => c.ar === e.target.value)) {
+                      setCityKey(e.target.value);
+                      setSaveError('');
                     }
                   }}
+
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                 >
                   <option value="" disabled>{isAr ? '-- اختر المدينة --' : '-- Select City --'}</option>
-                  {cityAr && !SAUDI_CITIES.some(c=>c.ar===cityAr) && <option value={cityAr}>{cityAr} - {cityEn}</option>}
-                  {SAUDI_CITIES.map((c) => (
+                  {city?.hidden && <option disabled value={city.ar}>{city.ar} - {city.en}</option>}
+                  {ready && active.map((c) => (
                     <option key={c.en} value={c.ar}>
                       {c.ar} - {c.en}
                     </option>
@@ -571,31 +581,9 @@ export const CMSPropertyFormModal: React.FC<CMSPropertyFormModalProps> = ({
                 </SearchableSelect>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-black mb-1 text-start">
-                    City (English)
-                  </label>
-                  <input
-                    type="text"
-                    value={cityEn}
-                    onChange={(e) => setCityEn(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-black mb-1 text-start">
-                    المدينة (بالعربية)
-                  </label>
-                  <input
-                    type="text"
-                    value={cityAr}
-                    onChange={(e) => setCityAr(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-start"
-                  />
-                </div>
-              </div>
-
+              <p className="text-sm text-slate-600">
+                {isAr ? 'يُحفظ اسم المدينة بالعربية والإنجليزية تلقائيًا حسب اختيارك.' : 'Both Arabic and English city names are saved automatically.'}
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-black mb-1 text-start">
