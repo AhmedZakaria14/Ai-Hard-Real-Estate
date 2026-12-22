@@ -196,6 +196,7 @@ export function ValuationWizard({ language, onSuccess, isModal = false }: Valuat
           bathrooms,
           areaSqFt: Number(areaSqFt) || 0,
           condition,
+          furnishing, goal, notes,
           selectedFeatures,
           ownerRole,
           timeline,
