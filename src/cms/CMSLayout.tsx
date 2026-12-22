@@ -96,7 +96,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
   const logoutText = isSigningOut
     ? (isAr ? "جاري تسجيل الخروج…" : "Signing out…")
     : logoutLabel;
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [collapsedDesktop, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const userRole = (adminUser.role || "superadmin") as AdminRole;
@@ -272,6 +272,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
 
   const [small,resize]=React.useState(()=>innerWidth<1024);
   React.useEffect(()=>{const fn=()=>resize(innerWidth<1024);window.addEventListener('resize',fn);return ()=>window.removeEventListener('resize',fn)},[]);
+  const sidebarCollapsed=collapsedDesktop&&!small;
   const center=<LiveCenter ar={isAr} jump={onJump} allowed={navItems.some(x=>x.id==='operations')} items={[
   ...navItems.map(x=>({kind:'tab',ref:x.id,label:isAr?x.labelAr:x.labelEn,hint:isAr?'قسم لوحة التحكم':'Workspace'})),
   ...(navItems.some(x=>x.id==='content')?PAGES_CATALOG.map(x=>({kind:'draft',ref:x.id,label:isAr?x.nameAr:x.nameEn,hint:(isAr?'مسودات · ':'Drafts · ')+x.slug})):[])
@@ -330,6 +331,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       {/* SIDEBAR NAVIGATION (Desktop & Mobile Drawer) */}
       <aside
         id="cms-sidebar"
+        data-collapsed={sidebarCollapsed}
         className={`fixed inset-y-0 start-0 z-40 flex w-72 max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto overscroll-contain border-e border-slate-800/80 bg-slate-950 text-white shadow-2xl transition-[translate,visibility] duration-200 ease-out lg:visible lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:max-w-none lg:shrink-0 lg:overflow-y-auto lg:shadow-none lg:transition-[width] lg:ltr:translate-x-0 lg:rtl:translate-x-0 motion-reduce:transition-none ${
           sidebarCollapsed ? "lg:w-20" : "lg:w-72"
         } ${mobileSidebarOpen ? "visible translate-x-0" : "invisible ltr:-translate-x-full rtl:translate-x-full"}`}
@@ -367,6 +369,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
               className="hidden lg:flex p-1.5 text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              aria-expanded={!sidebarCollapsed} aria-controls="hard-side-links"
               title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             >
               {sidebarCollapsed ? (
@@ -384,7 +387,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
           </div>
 
           {/* Nav Items List */}
-          <nav className="p-4 space-y-1.5">
+          <nav id="hard-side-links" className="p-4 space-y-1.5">
             {navGroups.map((group) => {
               const items = navItems.filter((item) => group.tabs.includes(item.id));
               if (!items.length) return null;
@@ -396,6 +399,8 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
               return (
                 <button
                   key={item.id}
+                  aria-label={isAr ? item.labelAr : item.labelEn}
+                  aria-current={isActive?"page":undefined}
                   onClick={() => {
                     onSelectTab(item.id);
                     setMobileSidebarOpen(false);
