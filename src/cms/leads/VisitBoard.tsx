@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,type ReactNode,type FormEvent} from 'react';
+import {useMemo,useEffect,useRef,useState,type ReactNode,type FormEvent} from 'react';
 import {CalendarDays, Clock, CircleCheck, Flag, Plus, List, LayoutGrid, Search, SlidersHorizontal, RefreshCw, Download, Phone, MessageCircle, X, ChevronLeft, ChevronRight, Building2, Home, Users, Settings, MapPin, Snowflake, MoreHorizontal} from 'lucide-react';
 import {useData} from '../../context/DataContext';
 import {hardAdminClient as db} from '../../lib/db/hardAdminClient';
@@ -7,6 +7,7 @@ import type {Submission} from './SupabaseInbox';
 import type {CMSTab} from '../CMSLayout';
 import './visits.css';
 
+const riyadhDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh'});
 const dateKey=(d:Date)=>d.toISOString().slice(0,10);
 const add=(day:string,n:number)=>dateKey(new Date(Date.parse(day+'T00:00:00Z')+86400000*n));
 const startWeek=(d:string)=>add(d,-((new Date(d).getUTCDay()+1)%7));
@@ -18,7 +19,7 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  const {properties}=useData();
  const t=(a:string,b:string)=>ar?a:b;
  const local=(x:any)=>str(x)||str(x?.[ar?'ar':'en'])||str(x?.ar)||str(x?.en);
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Riyadh'}).format(new Date());
+ const today=riyadhDay.format(new Date());
  const fmt=(s:string,opts:Intl.DateTimeFormatOptions={day:'numeric',month:'short',year:'numeric'})=>s?new Date(s).toLocaleDateString(t('ar-EG-u-nu-latn','en-GB'),{...opts,timeZone:'UTC'}):'—';
  const labels=t('بانتظار التأكيد|مؤكد|أعيدت الجدولة|مكتمل|لم يحضر|ملغي','Pending|Confirmed|Rescheduled|Completed|No show|Cancelled').split('|');
  const slot=(s:string)=>({morning:t('صباحًا','Morning'),evening:t('مساءً','Evening'),afternoon:t('بعد الظهر','Afternoon')} as Record<string,string>)[s]||s||'—';
@@ -27,15 +28,15 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  const [limit,more]=useState(25),[selected,open]=useState(''),[saving,wait]=useState(false),[err,fail]=useState(''),[notice,say]=useState('');
  const [history,logs]=useState<any[]>([]),[draft,set]=useState<Record<string,string>>({});
  const dialog=useRef<HTMLDialogElement>(null);
- const catalog=new Map(properties.map(p=>[p.id,p] as const));
- const visits=rows.map(row=>{
+ const catalog=useMemo(()=>new Map(properties.map(p=>[p.id,p] as const)),[properties]);
+ const visits=useMemo(()=>rows.map(row=>{
    const p=row.payload,d=(p.details||{}) as Record<string,unknown>,plan=row.visit_plan;
    const id=str(p.entityId),prop=catalog.get(id),hvac=row.form_type==='hvac_service';
    const raw=plan?.date||str(d.preferredDate)||str(d.date);
    return {row,id,prop,hvac,name:str(p.name)||row.tracking_code,tel:str(p.phone),title:local(prop?.title)||local(p.entityTitle)||local(d.service)||t(hvac?'صيانة تكييف':'معاينة عقار',hvac?'AC service':'Viewing'),
    city:local(prop?.location?.city)||local(d.city),day:/^\d{4}-\d\d-\d\d$/.test(raw)&&Number.isFinite(Date.parse(raw))?raw:'',
    time:plan?.time||str(d.preferredTime)||str(d.slot),state:plan?.state||'pending',agent:plan?.agent??str(d.agentAssigned),notes:plan?.notes||''};
- });
+ }),[rows,catalog,ar]);
  type Visit=typeof visits[number];
  const current=visits.find(v=>v.row.id===selected);
  useEffect(()=>{if(!busy&&!error&&selected&&selected!=='new'&&!current)open('')},[busy,error,selected,current]);
@@ -56,6 +57,12 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  const reset=()=>{search('');filter('');date('');assign('');region('');more(25)};
  const matches=visits.filter(v=>(!state||state===v.state)&&(!city||city===v.city)&&(!agent||agent===v.agent)&&(!day||day===v.day)&&[v.title,v.name,v.tel,v.id,v.city,v.agent,v.row.tracking_code,str(v.row.payload.email)].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
  const days=Array.from({length:period==='week'?7:42},(_,i)=>add(startWeek(period==='week'?focus:focus.slice(0,8)+'01'),i));
+ const byDay=new Map<string,Visit[]>();
+ if(mode==='calendar')for(const visit of matches){
+   const group=byDay.get(visit.day)??[];
+   group.push(visit);
+   byDay.set(visit.day,group);
+ }
  const shown=mode==='calendar'?matches.filter(v=>days.includes(v.day)):matches;
  const change=(k:string)=>({target}:{target:{value:string}})=>set(prev=>({...prev,[k]:target.value}));
  const conflict=visits.some(v=>v.row.id!==selected&&v.day===draft.date&&v.time===draft.time&&!['cancelled','done','missed'].includes(v.state)&&((draft.property&&draft.property===v.id)||(draft.agent&&draft.agent===v.agent)));
@@ -103,12 +110,12 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  <button onClick={()=>{date(today);onDay(today)}}>{t('اليوم','Today')}</button><button onClick={()=>{date(add(today,1));onDay(add(today,1))}}>{t('غدًا','Tomorrow')}</button></div>}
  {(day||state||q||agent||city)&&<button className="clear" onClick={reset}><X/>{t('مسح التصفية','Reset')} · {shown.length} {day}</button>}
  {notice&&<p role="status">{notice}</p>}
- {busy?<p role="status">{t('جارٍ التحميل…','Loading…')}</p>:mode==='calendar'?<>
+ {busy&&!rows.length?<p role="status">{t('جارٍ التحميل…','Loading…')}</p>:mode==='calendar'?<>
  <div className="vb-bar">{[-1,1].map(n=><button key={n} aria-label={n===1?t('الفترة التالية','Next period'):t('الفترة السابقة','Previous period')} onClick={()=>{date('');onDay(period==='week'?add(focus,7*n):dateKey(new Date(Date.UTC(+focus.slice(0,4),+focus.slice(5,7)-1+n,1))))}}>{(n===1)===ar?<ChevronLeft/>:<ChevronRight/>}</button>)}
  <b>{period==='week'?fmt(days[0])+' – '+fmt(days[6]):fmt(focus,{month:'long',year:'numeric'})}</b>
  <button onClick={()=>{onDay(today);date('')}}>{t('اليوم','Today')}</button>
  <button onClick={()=>range(period==='week'?'month':'week')}>{period==='week'?t('عرض الشهر','Month view'):t('عرض الأسبوع','Week view')}</button></div>
- <div className={'vb-days '+period}>{days.map(d=><div key={d} className={d===today?'today':''}><button onClick={()=>{date(d);view('cards')}}>{fmt(d,{weekday:'short',day:'numeric'})}</button>{matches.filter(v=>v.day===d).sort((a,b)=>a.time.localeCompare(b.time)).map(v=><button className={'vb-event '+v.state} key={v.row.id} onClick={()=>edit(v)}>{slot(v.time)} · {v.name}</button>)}</div>)}</div>
+ <div className={'vb-days '+period}>{days.map(d=><div key={d} className={d===today?'today':''}><button onClick={()=>{date(d);view('cards')}}>{fmt(d,{weekday:'short',day:'numeric'})}</button>{(byDay.get(d)??[]).sort((a,b)=>a.time.localeCompare(b.time)).map(v=><button className={'vb-event '+v.state} key={v.row.id} onClick={()=>edit(v)}>{slot(v.time)} · {v.name}</button>)}</div>)}</div>
  {!shown.length&&<p>{t('لا توجد مواعيد في هذه الفترة','No visits in this period')}</p>}</>:<>
  <div className="vb-strip">{Array.from({length:5},(_,i)=>add(day||today,i-2)).map(d=><button key={d} aria-pressed={day===d} onClick={()=>date(day===d?'':d)}>{fmt(d,{weekday:'short'})}<b>{+d.slice(-2)}</b></button>)}</div>
  <div className={'vb-results '+mode}>

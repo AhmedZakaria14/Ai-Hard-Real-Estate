@@ -155,12 +155,27 @@ export const CMSApp: React.FC<CMSAppProps> = ({
   }, []);
 
   const requestedSection = readOperationsSection(new URLSearchParams(window.location.search).get('section'));
-  const [activeTab, setActiveTab] = useState<CMSTab>(() => requestedSection ? 'operations' : 'properties');
+  const [activeTab, setActiveTab] = useState<CMSTab>(() => requestedSection === 'appointments' ? 'appointments' : requestedSection ? 'operations' : 'properties');
   const [operationsSection, setOperationsSection] = useState<OperationsSection>(requestedSection ?? 'requests');
   function openOperations(section: OperationsSection) {
     setOperationsSection(section);
-    setActiveTab('operations');
+    setActiveTab(section === 'appointments' ? 'appointments' : 'operations');
   }
+  function selectTab(tab: CMSTab) {
+    if (tab === 'operations') openOperations('requests');
+    else setActiveTab(tab);
+  }
+  React.useLayoutEffect(() => {
+    const section = activeTab === 'operations' ? operationsSection
+      : activeTab === 'appointments' ? 'appointments' : activeTab === 'leads' ? 'requests'
+      : activeTab === 'construction_projects' || activeTab === 'hvac_services' ? activeTab : null;
+    const url = new URL(window.location.href);
+    if (section) url.searchParams.set('section', section);
+    else url.searchParams.delete('section');
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+    document.querySelector('main')?.scrollTo({top:0,behavior:'instant'});
+    window.scrollTo({top:0,behavior:'instant'});
+  }, [activeTab, operationsSection]);
 
   // Modals state
   const [isPropertyModalOpen, setIsPropertyModalOpen] = useState(false);
@@ -532,7 +547,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
   return (
     <CMSLayout
       activeTab={activeTab}
-      onSelectTab={setActiveTab}
+      onSelectTab={selectTab}
       onOpenCatalog={() => openOperations('properties')}
       onLogout={handleLogout}
       isSigningOut={isSigningOut}
@@ -714,7 +729,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
 
       {(activeTab === 'operations' || activeTab === 'leads' || activeTab === 'appointments' || activeTab === 'construction_projects' || activeTab === 'hvac_services') && (() => {
         const section = activeTab === 'leads' ? 'requests' : activeTab === 'operations' ? operationsSection : activeTab;
-        return <OperationsWorkspace navigate={setActiveTab} key={activeTab + section} initialSection={section} language={language} adminEmail={adminUser.email} />;
+        return <OperationsWorkspace navigate={selectTab} key={adminUser.email + (section==='archive'?':archive':':active')} view={section} switchSection={openOperations} language={language} adminEmail={adminUser.email} />;
       })()}
 
       {/* 9. System Settings */}

@@ -7,7 +7,7 @@ import SupabaseDataExport from '../catalog/SupabaseDataExport';
 import SupabaseOperations from './SupabaseOperations';
 import { CMSCalculatorConfig } from '../calculators/CMSCalculatorConfig';
 import SupabaseSectorSections from '../catalog/SupabaseSectorSections';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import type { Language } from '../../types';
 
 import { CMSMediaLibrary } from '../components/CMSMediaLibrary';
@@ -72,8 +72,9 @@ export function readOperationsSection(value: string | null): OperationsSection |
   return value && Object.hasOwn(sections, value) ? value as OperationsSection : null;
 }
 
-export default function OperationsWorkspace({ initialSection, adminEmail, language, navigate }: {
-  initialSection: OperationsSection;
+export default function OperationsWorkspace({ view, switchSection, adminEmail, language, navigate }: {
+  view: OperationsSection;
+  switchSection: (section: OperationsSection) => void;
   navigate?: (tab: CMSTab) => void;
   adminEmail: string;
   language: Language;
@@ -82,27 +83,34 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState('');
   const [rows, setRows] = useState<Submission[]>([]);
-  const [view, setView] = useState(initialSection);
-  const switchSection=(next: OperationsSection)=>{
-    if(view===next)return;
-    setRows([]);setError('');setView(next);
-  };
+  const lastRead = useRef(0);
   const [refresh, setRefresh] = useState(0);
   const isAppointments = view === 'appointments';
   const isArchive = view === 'archive';
   const isIntake = view === 'requests' || isAppointments || isArchive;
-  function intakeQuery() {
+  // Both views read the same live inbox. Keep a single in-flight read across switches.
+  const visits = useMemo(() => rows.filter(row => row.form_type === 'book_viewing' ||
+    (row.form_type === 'hvac_service' && (row.payload.details as {date?:unknown}|undefined)?.date != null)), [rows]);
+  useEffect(() => {
+    if (isIntake && !isArchive && lastRead.current && Date.now()-lastRead.current > 15000) {
+      lastRead.current = 0;
+      setRefresh(value=>value+1);
+    }
+  },[view]);
+  function intakeQuery(appointmentsOnly=false) {
     const query = client.from('hard_form_submissions')
       .select('id,tracking_code,sector,form_type,received_at,payload,status,status_history,archived_at,visit_plan')
       .neq('form_type', 'newsletter_signup');
     if (isArchive) query.not('archived_at', 'is', null);
     else query.is('archived_at', null);
-    if (isAppointments) query.or('form_type.eq.book_viewing,and(form_type.eq.hvac_service,payload->details->>date.not.is.null)');
+    if (appointmentsOnly) query.or('form_type.eq.book_viewing,and(form_type.eq.hvac_service,payload->details->>date.not.is.null)');
     return query.order('received_at', { ascending: false }).order('id');
   }
 
   useEffect(() => {
     if (!isIntake) {
+      lastRead.current=0;
+      setError('');
       setBusy(false);
       setRows([]);
       return;
@@ -110,7 +118,11 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
     const controller = new AbortController();
     setBusy(true);
     setError('');
-    setRows([]);
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+      setBusy(false);
+      setError('استغرق التحميل وقتًا طويلًا. اضغط تحديث لإعادة المحاولة.');
+    }, 20000);
     const load = async () => {
       try {
         const size = 100;
@@ -122,16 +134,18 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
           batch.push(...(data ?? []));
           if (!data || data.length < size) break;
         }
+        lastRead.current = Date.now();
         setRows(batch);
       } catch {
         if (!controller.signal.aborted) setError('تعذر تحميل الطلبات. حاول مرة أخرى.');
       } finally {
+        clearTimeout(timeout);
         if (!controller.signal.aborted) setBusy(false);
       }
     };
     void load();
-    return () => controller.abort();
-  }, [isAppointments, isArchive, isIntake, refresh]);
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [isArchive, isIntake, refresh]);
 
   async function exportRequests() {
     if (exporting || !isIntake) return;
@@ -143,7 +157,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
       const entries: Submission[] = [];
       const limit = 100;
       for (let offset = 0; ; offset += limit) {
-        const { data, error: readError } = await intakeQuery().range(offset, offset + limit - 1);
+        const { data, error: readError } = await intakeQuery(isAppointments).range(offset, offset + limit - 1);
         if (readError) throw readError;
         entries.push(...(data ?? []));
         if ((data?.length ?? 0) < limit) break;
@@ -189,6 +203,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         .update({ archived_at: archive ? new Date().toISOString() : null })
         .eq('id', id).select('id').single();
       if (archiveError) throw archiveError;
+      setRows(current=>current.filter(row=>row.id!==id));
       setRefresh((value) => value + 1);
     } catch {
       setError('تعذر تغيير حالة الأرشفة.');
@@ -241,7 +256,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
     {(isIntake||view==='reports'||view==='notifications')&&<button disabled={busy} onClick={()=>setRefresh(v=>v+1)}><RefreshCw size={16}/>تحديث</button>}
     </header>}
     {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{error}</p>}
-    {isAppointments && <VisitBoard rows={rows} busy={busy} ar={language==='ar'} refresh={()=>setRefresh(v=>v+1)} renderRequest={renderRequest} navigate={navigate} error={error} />}
+    {isAppointments && <VisitBoard rows={visits} busy={busy} ar={language==='ar'} refresh={()=>setRefresh(v=>v+1)} renderRequest={renderRequest} navigate={navigate} error={error} />}
     <details className="op-navigation" key={'operations-nav-' + view} open={!isAppointments&&window.innerWidth>=768}>
       <summary className="cursor-pointer text-sm font-semibold py-2">{language==='ar'?'أقسام العمليات':'Operations'}</summary>
     <nav aria-label="أقسام العمليات" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
