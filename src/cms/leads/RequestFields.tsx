@@ -7,6 +7,7 @@ type Dict=Record<string,unknown>;
 const obj=(x:unknown):Dict=>x&&typeof x==='object'&&!Array.isArray(x)?x as Dict:{};
 const text=(x:unknown)=>typeof x==='string'?x.trim():'';
 const titles:Record<string,string>={
+ requestFloorplan:'طلب مخطط العقار',pricingTerms:'السعر وشروط الدفع',highFloor:'طابق مرتفع',maidRoom:'غرفة خادمة أو سائق',cornerPlot:'موقع زاوية',upgradedKitchen:'مطبخ مجهز',investment_unit_request:'طلب حجز وحدة استثمارية',masterplan_floorplan:'طلب المخططات',new:'جديد',good:'جيد',renovation:'يحتاج إلى ترميم',
  scheduleTour:'طلب حجز معاينة',pool:'مسبح',seaView:'إطلالة بحرية',smartHome:'منزل ذكي',garden:'حديقة',parking:'موقف سيارات',elevator:'مصعد',gym:'صالة رياضية',security:'حراسة',balcony:'شرفة',moreInfo:'معلومات إضافية',pricing:'الأسعار',
  realestate:'العقارات',construction:'المقاولات',hvac:'صيانة التكييف',group:'المجموعة',portal:'المجموعة',
  list_property:'عرض عقار',property_inquiry:'استفسار أو طلب عقار',book_viewing:'حجز معاينة',project_inquiry:'استفسار عن مشروع',construction_quote:'طلب عرض سعر',general_contact:'تواصل عام',hvac_service:'طلب خدمة تكييف',valuation_request:'تقييم عقار',newsletter_signup:'الاشتراك بالنشرة',
@@ -43,7 +44,7 @@ export function RequestFields({row,ar}:{row:Submission;ar:boolean}){
  }
  const note=message.match(/^(?:Client Note|Notes):[ \t]*([\s\S]*)$/m)?.[1]?.trim();
  if(!text(d.notes)&&!text(d.notesLabel)){
-   const body=row.form_type==='general_contact'?message:
+   const body=row.form_type==='general_contact'?message.replace(/^Inquiry Type:[^\n]*\r?\nSubject:[^\n]*\r?\n\r?\n/,''):
      row.form_type==='property_inquiry'?message.split(/\r?\n\r?\n/).slice(1).join('\n\n'):'';
    add(t('رسالة العميل','Customer message'),d.clientNote||note||body);
  }
