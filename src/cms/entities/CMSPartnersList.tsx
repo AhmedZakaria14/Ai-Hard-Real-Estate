@@ -28,6 +28,7 @@ export const CMSPartnersList: React.FC<CMSPartnersListProps> = ({
   onDeletePartner,
   language,
 }) => {
+  const [badLogos,setBadLogos] = useState<Set<string>>(()=>new Set());
   const isAr = language === 'ar';
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSector, setSelectedSector] = useState<SectorScope | 'all_filter'>('all_filter');
@@ -125,11 +126,11 @@ export const CMSPartnersList: React.FC<CMSPartnersListProps> = ({
                 </div>
 
                 <div className="h-20 flex items-center justify-center p-2 rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden">
-                  <img
-                    src={partner.logoUrl}
-                    alt={getLocalizedText(partner.name, language)}
-                    className="max-h-full max-w-full object-contain"
-                  />
+                  {partner.logoUrl?.trim() && !badLogos.has(partner.logoUrl) ?
+                  <img src={partner.logoUrl} alt={getLocalizedText(partner.name, language)}
+                    onError={()=>setBadLogos(prev=>new Set(prev).add(partner.logoUrl!))}
+                    className="max-h-full max-w-full object-contain" /> :
+                  <span className="flex items-center gap-2 text-xs text-slate-500"><Building2 size={20}/>{isAr?'الشعار غير متاح':'Logo unavailable'}</span>}
                 </div>
 
                 <h3 className="text-sm font-bold text-slate-900 truncate">

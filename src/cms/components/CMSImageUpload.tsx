@@ -111,6 +111,7 @@ export const CMSImageUpload: React.FC<SingleImageUploadProps> = ({
     }
   };
 
+  const [failedPreview,setFailedPreview] = React.useState('');
   const getAspectClass = () => {
     switch (aspectRatio) {
       case 'square':
@@ -306,29 +307,22 @@ export const CMSImageUpload: React.FC<SingleImageUploadProps> = ({
       {/* Image Preview Card */}
       {value && (
         <div className="pt-1">
-          <div className="flex items-start gap-3 p-3 bg-slate-50/80 rounded-2xl border border-slate-200">
+          <div className="flex flex-wrap items-start gap-3 p-3 bg-slate-50/80 rounded-2xl border border-slate-200">
             <div
-              className={`relative overflow-hidden border border-slate-200/80 bg-slate-900 shrink-0 ${getAspectClass()} ${
+              className={`relative overflow-hidden border border-slate-200/80 bg-slate-900 shrink-0 ${getAspectClass()} ${aspectRatio === "avatar" ? "" : "w-28"} ${
                 aspectRatio === 'avatar' ? 'rounded-full' : 'rounded-xl'
               }`}
             >
-              <img
-                src={value}
-                alt="Preview"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src =
-                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80';
-                }}
-              />
+              {failedPreview===value ? <span className="block p-2 text-xs text-white">{isAr?'تعذر عرض الصورة':'Preview unavailable'}</span> :
+              <img key={value} src={value} alt={isAr?'معاينة الصورة':'Preview'} className="absolute inset-0 w-full h-full object-contain" onError={()=>setFailedPreview(value)} />}
             </div>
 
-            <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+            <div className="flex-1 basis-36 min-w-0 flex flex-col justify-between self-stretch py-0.5">
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
-                    <Check className="w-3 h-3" />
-                    <span>{isAr ? 'تم تحديد الصورة' : 'Image Ready'}</span>
+                    {failedPreview!==value&&<Check className="w-3 h-3" />}
+                    <span>{failedPreview===value ? (isAr?'راجع رابط الصورة':'Check image link') : isAr ? 'تم تحديد الصورة' : 'Image Ready'}</span>
                   </span>
                   {fileName && (
                     <span className="text-[11px] text-slate-500 font-mono truncate max-w-[150px]">
@@ -336,7 +330,7 @@ export const CMSImageUpload: React.FC<SingleImageUploadProps> = ({
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-400 truncate max-w-xs dir-ltr text-start">
+                <p className="text-[11px] text-slate-400 truncate max-w-full dir-ltr text-start">
                   {value.startsWith('data:') ? 'Local file uploaded (Data URL)' : value}
                 </p>
               </div>
