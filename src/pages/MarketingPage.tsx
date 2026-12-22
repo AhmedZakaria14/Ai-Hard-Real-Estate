@@ -1,3 +1,4 @@
+import { ValuationWizard } from '../components/forms/ValuationWizard';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import React from 'react';
 import {
@@ -72,6 +73,7 @@ export function MarketingPage({
         })}
       </div>
 
+      {new URLSearchParams(window.location.search).get('preview')==='hdq722val' && <ValuationWizard language={language} />}
       {/* Valuation & Listing CTA Box */}
       <div className="bg-hard-gradient text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="relative z-10 max-w-2xl space-y-4">
