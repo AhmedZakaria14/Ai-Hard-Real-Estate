@@ -130,8 +130,8 @@ export function ValuationWizard({ language, onSuccess, isModal = false }: Valuat
     if (step === 1) {
       if (!cityArea.trim()) {
         newErrors.location = isAr
-          ? 'يرجى إدخال اسم المنطقة أو العنوان'
-          : 'Please provide location or neighborhood';
+          ? 'يرجى اختيار المدينة من القائمة'
+          : 'Please select a city';
       }
       if (!areaSqFt || Number(areaSqFt) <= 0) {
         newErrors.area = isAr ? 'يرجى إدخال المساحة التقريبية' : 'Please enter built-up area';
@@ -419,6 +419,7 @@ export function ValuationWizard({ language, onSuccess, isModal = false }: Valuat
                       showAllOption={false}
                       id="valuation-city-search"
                     />
+                    {errors.location && !cityArea && <p role="alert" className="mt-1 text-sm text-rose-600">{errors.location}</p>}
                   </div>
 
                   <div>
