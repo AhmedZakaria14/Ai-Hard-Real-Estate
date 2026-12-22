@@ -85,7 +85,6 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  const stats=[t('مواعيد اليوم','Today'),labels[0],labels[1],labels[3]];
  const exportShown=()=>downloadCsv('HARD_Visits_'+today+'.csv',[[t('المرجع','Reference'),t('العقار أو الخدمة','Property or service'),t('العميل','Client'),t('الهاتف','Phone'),t('المدينة','City'),t('التاريخ','Date'),t('الوقت','Time'),t('الحالة','Status'),t('المسؤول','Agent')],...shown.map(v=>[v.row.tracking_code,v.title,v.name,v.tel,v.city,v.day,slot(v.time),labels[states.indexOf(v.state)],v.agent])]);
  return <div className="vb" dir={ar?'rtl':'ltr'}>
- {window.self===window.top&&<details><summary>معاينة الهاتف المؤقتة</summary><iframe title="معاينة الهاتف" style={{width:390,height:800}} src="/admin?section=appointments"/></details>}
  <header><h2>{t('المعاينة والمواعيد الميدانية','Field visits & appointments')}</h2><button className="primary" onClick={()=>edit()}><Plus/>{t('موعد جديد','New visit')}</button></header>
  <div className="vb-stats">{[CalendarDays,Clock,CircleCheck,Flag].map((Icon,i)=>{
  const key=['','pending','confirmed','done'][i];
