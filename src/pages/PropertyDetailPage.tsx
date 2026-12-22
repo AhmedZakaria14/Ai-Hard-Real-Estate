@@ -31,7 +31,7 @@ import { getPageHref, handleSemanticClick } from '../lib/navigation';
 import { getPropertyTypeLabel } from '../lib/propertyTaxonomy';
 
 interface PropertyDetailPageProps {
-  property: Property;
+  property: Property | undefined;
   onBack: () => void;
   onNavigate: (page: PageId) => void;
   onSelectProperty: (property: Property) => void;
@@ -49,7 +49,7 @@ export function PropertyDetailPage({
 }: PropertyDetailPageProps) {
   const propertyTypes = usePropertyTypes();
   const { statuses } = useListingStatuses();
-  const coordinates = property.location?.coordinates;
+  const coordinates = property?.location?.coordinates;
   const hasMapPin = coordinates && Number.isFinite(coordinates.lat) && Number.isFinite(coordinates.lng) &&
     Math.abs(coordinates.lat) <= 90 && Math.abs(coordinates.lng) <= 180 && (coordinates.lat !== 0 || coordinates.lng !== 0);
   const { propertyPlaceholderImage } = usePageMedia();
