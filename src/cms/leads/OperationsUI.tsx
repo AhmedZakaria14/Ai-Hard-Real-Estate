@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {X, Search, List, LayoutGrid, Mail, Phone, Paperclip, ChevronLeft, CalendarDays, CheckCircle2, Inbox, Clock, Archive, Bell, BarChart3} from 'lucide-react';
+import {X, Search, List, LayoutGrid, Phone, Paperclip, ChevronLeft, CalendarDays, CheckCircle2, Inbox, Clock, Archive, Bell, BarChart3} from 'lucide-react';
 import type {Submission,OperationsSection} from './SupabaseInbox';
 import './operations.css';
 
@@ -48,7 +48,6 @@ export function Requests({rows,busy,render,archive,error}:{rows:Submission[];bus
  </div>
  {active&&<Sheet title={active.tracking_code} busy={busy} close={()=>select('')}>
  {error&&<p role="alert">{error}</p>}
- <div className="op-links">{typeof active.payload.phone==='string'&&active.payload.phone&&<a href={'tel:'+active.payload.phone.replace(/[^+0-9]/g,'')}><Phone size={16}/>اتصال</a>}{typeof active.payload.email==='string'&&active.payload.email&&<a href={'mailto:'+encodeURIComponent(active.payload.email)}><Mail size={16}/>بريد إلكتروني</a>}</div>
  {render(active)}</Sheet>}
  </>
 }

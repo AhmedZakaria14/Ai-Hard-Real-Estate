@@ -1,0 +1,24 @@
+.rq-card{--rq-line:#dbe5f1;--rq-muted:#516783;--rq-fill:#f4f8fd;--rq-ink:#102747;--rq-accent:#075cce;container-type:inline-size;color:var(--rq-ink);font-size:14px;line-height:1.65;text-align:start}
+[data-cms-theme=dark] .rq-card{--rq-line:#354965;--rq-muted:#bcd0e8;--rq-fill:#21334d;--rq-ink:#f5f9ff;--rq-accent:#8ec6ff}
+.rq-card section,.rq-card .rq>details{padding:14px;border:1px solid var(--rq-line);border-radius:16px;margin:0 0 14px;min-width:0}
+.rq-card h4{display:flex;gap:7px;align-items:center;margin:0 0 11px;font-weight:700;color:var(--rq-accent);font-size:15px}
+.rq-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rq-card dl>div{padding:9px 11px;background:var(--rq-fill);border-radius:11px;overflow-wrap:anywhere;min-width:0}
+.rq-card .wide,.rq-card dl>div:last-child:nth-child(odd){grid-column:1/-1}
+.rq-card dt{font-size:12px;font-weight:500;color:var(--rq-muted)}
+.rq-card dd{font-size:14px;font-weight:650;margin:2px 0 0;white-space:pre-wrap}
+.rq-card .rq-links{display:flex;flex-wrap:wrap;gap:8px}
+.rq-card .rq a{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--rq-accent);font-weight:600;font-size:13px;margin-top:9px}
+.rq-card .rq-links a{flex:1;min-width:115px;padding:9px;border:1px solid var(--rq-line);border-radius:11px}
+.rq-card .rq-links a:first-child{background:#075cce;color:white}
+.rq-card summary{font-weight:600;cursor:pointer}
+.rq-card .rq p{white-space:pre-wrap;overflow-wrap:anywhere;margin-block-start:10px}
+.rq-card .rq-files button{display:flex;width:100%;align-items:center;gap:9px;margin:6px 0;padding:12px;text-align:start;border:1px solid var(--rq-line);background:var(--rq-fill);color:var(--rq-accent)}
+.rq-files bdi{min-width:0;overflow-wrap:anywhere;flex:1}
+.rq-files svg{flex:none}
+.rq-follow label{font-size:13px;font-weight:600}
+.rq-follow label button{width:100%;margin-block:5px 10px}
+.rq-follow>button{width:100%;justify-content:center;padding:11px}
+.rq-follow li{padding:9px;border-bottom:1px solid var(--rq-line)}
+@container (max-width:370px){.rq-card section{padding:10px}.rq-card dl>div{padding:8px}.rq-card dd{font-size:13px}.rq-card .wide{grid-column:1/-1}}
+@container (max-width:290px){.rq-card dl{grid-template-columns:1fr}}
