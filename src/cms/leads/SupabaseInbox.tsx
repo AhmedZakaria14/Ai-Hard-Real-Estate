@@ -237,7 +237,6 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
       </article>;
 
   return <section dir="rtl" data-view={view} className={isAppointments?'space-y-5 text-slate-900':'ops space-y-5 text-slate-900'}>
-    {window.self===window.top&&view==='requests'&&<details><summary>معاينة مؤقتة للجوال</summary><iframe title="عرض الهاتف" width="390" height="780" src="/admin?section=requests"/></details>}
     {!isAppointments && <header className="op-banner"><h2>{sections[view]}</h2>
     {(isIntake||view==='reports'||view==='notifications')&&<button disabled={busy} onClick={()=>setRefresh(v=>v+1)}><RefreshCw size={16}/>تحديث</button>}
     </header>}
