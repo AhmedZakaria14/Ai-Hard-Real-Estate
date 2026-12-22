@@ -337,7 +337,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       >
         {/* Sidebar Top: Branding + Collapse button */}
         <div>
-          <div className={sidebarCollapsed ? "py-6 border-b border-slate-800/80 flex items-center justify-center" : "p-6 border-b border-slate-800/80 flex items-center justify-between"}>
+          <div className={sidebarCollapsed ? "py-2 gap-1 border-b border-slate-800/80 flex flex-col items-center justify-center" : "p-6 border-b border-slate-800/80 flex items-center justify-between"}>
             {!sidebarCollapsed && (
               <div className="flex items-center gap-3">
                 <img src="/logo.svg?v=20261212" alt="HARD" className="w-9 h-9 shrink-0 rounded-lg bg-white p-1 object-contain" />
