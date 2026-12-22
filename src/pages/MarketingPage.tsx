@@ -73,7 +73,11 @@ export function MarketingPage({
         })}
       </div>
 
-      {new URLSearchParams(window.location.search).get('preview')==='hdq722val' && <ValuationWizard language={language} />}
+      <section id="valuation" className="scroll-mt-28 space-y-4">
+        <h2 className="text-2xl font-bold">{language==='ar'?'طلب تقييم عقار':'Request a property valuation'}</h2>
+        <p>{language==='ar'?'القيمة المعروضة تقدير آلي أولي ولا تُعد تقرير تقييم معتمدًا.':'The automated estimate is indicative only and is not a certified valuation.'}</p>
+        <ValuationWizard language={language} />
+      </section>
       {/* Valuation & Listing CTA Box */}
       <div className="bg-hard-gradient text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="relative z-10 max-w-2xl space-y-4">
