@@ -337,7 +337,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       >
         {/* Sidebar Top: Branding + Collapse button */}
         <div>
-          <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
+          <div className={sidebarCollapsed ? "py-6 border-b border-slate-800/80 flex items-center justify-center" : "p-6 border-b border-slate-800/80 flex items-center justify-between"}>
             {!sidebarCollapsed && (
               <div className="flex items-center gap-3">
                 <img src="/logo.svg?v=20261212" alt="HARD" className="w-9 h-9 shrink-0 rounded-lg bg-white p-1 object-contain" />
@@ -353,7 +353,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
             )}
 
             {sidebarCollapsed && (
-              <img src="/logo.svg?v=20261212" alt="HARD" className="w-9 h-9 shrink-0 rounded-lg bg-white p-1 object-contain" />
+              <img src="/logo.svg?v=20261212" alt="HARD" className="w-9 h-9 min-w-9 max-w-none shrink-0 rounded-lg bg-white p-1 object-contain" />
             )}
 
             <button
@@ -367,7 +367,7 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
 
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="hidden lg:flex p-1.5 text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="hidden lg:flex shrink-0 p-1.5 text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
               title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             >
               {sidebarCollapsed ? (
