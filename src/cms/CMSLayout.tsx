@@ -331,8 +331,9 @@ export const CMSLayout: React.FC<CMSLayoutProps> = ({
       {/* SIDEBAR NAVIGATION (Desktop & Mobile Drawer) */}
       <aside
         id="cms-sidebar"
+        data-compact={sidebarCollapsed}
         className={`fixed inset-y-0 start-0 z-40 flex w-72 max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto overscroll-contain border-e border-slate-800/80 bg-slate-950 text-white shadow-2xl transition-[translate,visibility] duration-200 ease-out lg:visible lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:max-w-none lg:shrink-0 lg:overflow-y-auto lg:shadow-none lg:transition-[width] lg:ltr:translate-x-0 lg:rtl:translate-x-0 motion-reduce:transition-none ${
-          sidebarCollapsed ? "lg:w-20" : "lg:w-72"
+          sidebarCollapsed ? "lg:w-[76px]" : "lg:w-72"
         } ${mobileSidebarOpen ? "visible translate-x-0" : "invisible ltr:-translate-x-full rtl:translate-x-full"}`}
       >
         {/* Sidebar Top: Branding + Collapse button */}

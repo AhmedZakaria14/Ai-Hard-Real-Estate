@@ -15,3 +15,40 @@
 #cms-sidebar::-webkit-scrollbar-track,
 #cms-sidebar::-webkit-scrollbar-thumb,
 #cms-sidebar::-webkit-scrollbar-button { background: transparent; }
+
+/* Center the desktop icon rail independently of OS scrollbar width. */
+@media (min-width:1024px) {
+  #cms-sidebar[data-compact=true] {
+    scrollbar-width:none;
+    overflow-x:hidden;
+    scroll-padding-block:12px;
+  }
+  #cms-sidebar[data-compact=true]::-webkit-scrollbar {display:none}
+  #cms-sidebar[data-compact=true] > div:first-child > div:first-child {
+    padding-block:14px 10px;
+    gap:6px;
+  }
+  #cms-sidebar[data-compact=true] > div:first-child > div:first-child > button:last-child {
+    width:36px;height:28px;align-items:center;justify-content:center;
+    border-radius:10px;background-color:rgb(255 255 255 / .065);
+  }
+  #cms-sidebar[data-compact=true] nav,
+  #cms-sidebar[data-compact=true] > div:last-child {
+    display:flex;flex-direction:column;align-items:center;
+    padding:12px 0;gap:8px;
+  }
+  #cms-sidebar[data-compact=true] nav [role=group] {
+    display:flex;flex-direction:column;align-items:center;
+    margin:0;gap:4px;padding-bottom:8px;width:46px;
+  }
+  #cms-sidebar[data-compact=true] nav [role=group]:last-child {
+    border-bottom:0;padding-bottom:0;
+  }
+  #cms-sidebar[data-compact=true] nav button,
+  #cms-sidebar[data-compact=true] > div:last-child button {
+    width:44px;height:44px;flex:none;justify-content:center;
+    margin:0;padding:0;border-radius:13px;
+  }
+  #cms-sidebar[data-compact=true] > div:last-child button svg {width:19px;height:19px}
+  #cms-sidebar[data-compact=true] button:focus-visible {outline:2px solid #7dd3fc;outline-offset:2px}
+}
