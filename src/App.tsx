@@ -1,3 +1,4 @@
+import { useSiteMotion } from './lib/useSiteMotion';
 import { ListingStatusesProvider } from './lib/listingStatuses';
 import { SectorNav } from './components/layout/SectorNav';
 import { SectorQuickActions } from './components/layout/SectorQuickActions';
@@ -278,6 +279,7 @@ function AppContent() {
   const [currentPage, setCurrentPage] = useState<PageId>(initialRoute.page);
   const [attemptedPath, setAttemptedPath] = useState<string>(initialRoute.attemptedPath);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
+  useSiteMotion(currentPage, currentPage === 'property-details' ? selectedProperty?.id : undefined);
   const [propertyFilters, setPropertyFilters] = useState<PropertyFilterParams | null>(initialRoute.filters);
   const { properties } = useData();
   const { getEffectiveSettings } = useSiteSettings();
@@ -425,7 +427,7 @@ function AppContent() {
       // fallback
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleSelectProperty = (property: Property) => {
@@ -440,7 +442,7 @@ function AppContent() {
     } catch {
       // fallback
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOpenBookViewing = (property: Property) => {
