@@ -81,7 +81,7 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
   onViewLive,
   language,
 }) => {
-  const {cityDirectory:{all:SAUDI_CITIES}}=useData();
+  const { cityDirectory: { active: visibleCities, ready: citiesReady } } = useData();
   const propertyTypes = usePropertyTypes();
   const { statuses } = useListingStatuses();
   const isAr = language === 'ar';
@@ -90,6 +90,12 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedStatus, setSelectedStatus] = useState<string>('all');
   const [selectedCity, setSelectedCity] = useState<string>('all');
+  React.useEffect(() => {
+    if (citiesReady && selectedCity !== 'all' &&
+        !visibleCities.some(c => (isAr ? c.ar : c.en) === selectedCity)) {
+      setSelectedCity('all');
+    }
+  }, [citiesReady, visibleCities, selectedCity, isAr]);
   const [onlyFeatured, setOnlyFeatured] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const [propertyForDelete, setPropertyForDelete] = useState<Property | null>(null);
@@ -252,7 +258,7 @@ export const CMSPropertiesList: React.FC<CMSPropertiesListProps> = ({
             className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
           >
             <option value="all">{isAr ? 'جميع المدن' : 'All Cities'}</option>
-            {SAUDI_CITIES.map((c) => {
+            {citiesReady && visibleCities.map((c) => {
               const cityName = isAr ? c.ar : c.en;
               return (
                 <option key={c.en} value={cityName}>
