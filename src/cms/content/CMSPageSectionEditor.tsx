@@ -45,11 +45,12 @@ import { RevisionHistoryModal } from '../components/RevisionHistoryModal';
 import { PublisherUser } from '../../lib/cms/publicationTypes';
 
 interface CMSPageSectionEditorProps {
+  initialPage?: string;
   language: Language;
   adminUser?: PublisherUser;
 }
 
-const PAGES_CATALOG: { id: string; slug: string; nameAr: string; nameEn: string; sector: 'portal' | 'realestate' | 'construction' | 'hvac' }[] = [
+export const PAGES_CATALOG: { id: string; slug: string; nameAr: string; nameEn: string; sector: 'portal' | 'realestate' | 'construction' | 'hvac' }[] = [
   { id: 'page_portal', slug: '/', nameAr: 'بوابة المجموعة (الرئيسية)', nameEn: 'Group Portal Main Page', sector: 'portal' },
   { id: 'page_realestate', slug: '/realestate', nameAr: 'صفحة قطاع العقارات', nameEn: 'Real Estate Landing Page', sector: 'realestate' },
   { id: 'page_realestate_about', slug: '/realestate/about', nameAr: 'صفحة عن هارد والقصة', nameEn: 'About Us & Legacy Page', sector: 'realestate' },
@@ -58,12 +59,12 @@ const PAGES_CATALOG: { id: string; slug: string; nameAr: string; nameEn: string;
 ];
 
 export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
-  language,
+  language,initialPage,
   adminUser = { uid: 'admin-1', email: 'admin@hard.sa', role: 'superadmin' },
 }) => {
   const isAr = language === 'ar';
 
-  const [selectedPageId, setSelectedPageId] = useState<string>('page_portal');
+  const [selectedPageId, setSelectedPageId] = useState<string>(initialPage||'page_portal');
   const [sections, setSections] = useState<PageSection[]>([]);
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
@@ -81,7 +82,7 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
     entityId: selectedPageId,
     sector: currentPageMeta.sector,
     currentData: { sections },
-    userEmail: 'admin@hardgp.com',
+    userEmail: adminUser.email,
     debounceMs: 1500,
     onDraftLoaded: (record) => {
       if (Array.isArray(record.data?.sections)) {
@@ -119,6 +120,8 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
       setSelectedSectionId(defaultSecs[0].id);
   }, [selectedPageId]);
 
+  const [find,lookup]=useState(''),[visibility,scope]=useState('all');
+  const match=(s:PageSection)=>(visibility==='all'||s.isVisible===(visibility==='shown'))&&[s.type,s.title?.ar,s.title?.en].join(' ').toLowerCase().includes(find.trim().toLowerCase());
   const activeSection = sections.find((s) => s.id === selectedSectionId) || sections[0];
 
   const handleAddSectionFromType = (type: RegisteredSectionType) => {
@@ -237,15 +240,18 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Banner */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="hdHero"><Layers/><div><h2>{isAr?currentPageMeta.nameAr:currentPageMeta.nameEn}</h2><p dir="ltr">{currentPageMeta.slug}</p></div></div>
+      <div className="hdBar">
+      <input type="search" placeholder={isAr?'البحث في أقسام المسودة':'Find a section'} value={find} onChange={e=>lookup(e.target.value)}/>
+      {['all','shown','hidden'].map((v,i)=><button key={v} aria-pressed={visibility===v} onClick={()=>scope(v)}>{(isAr?['كل الأقسام','ظاهرة','مخفية']:['All','Visible','Hidden'])[i]} · {sections.filter(s=>i===0||s.isVisible===(i===1)).length}</button>)}</div>
+      <div className="bg-white rounded-3xl border border-slate-200 p-4 shadow-xs flex flex-wrap flex-col xl:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-2xl bg-sky-100 text-sky-700 font-bold">
             <Layers className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-slate-900 font-display-serif">
-              {isAr ? 'مُنشئ ومُحرر أقسام الصفحات العامة (Structured Page Builder)' : 'Structured Page Section Builder'}
+              {isAr ? 'تحرير مسودة الصفحة' : 'Structured Page Section Builder'}
             </h2>
             <p className="text-xs text-slate-500">
               {isAr
@@ -256,7 +262,7 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
         </div>
 
         {/* Page Selector, Preview & Publish Actions */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+        <div className="flex flex-wrap flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
           <DraftStatusBadge
             status={draftState.saveStatus}
             revision={draftState.revision}
@@ -274,7 +280,7 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
             <Globe className="w-4 h-4 text-sky-600 shrink-0 ml-1" />
             <SearchableSelect
               value={selectedPageId}
-              onChange={(e) => setSelectedPageId(e.target.value)}
+              onChange={(e) => {lookup("");scope("all");setSelectedPageId(e.target.value)}}
               className="bg-white font-bold text-xs text-slate-800 rounded-xl px-3 py-2 border border-slate-200 cursor-pointer w-full"
             >
               {PAGES_CATALOG.map((p) => (
@@ -336,13 +342,15 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
             </div>
 
             <div className="space-y-2">
+              {!sections.some(match)&&<p>{isAr?"لا توجد أقسام مطابقة":"No matches"}</p>}
               {sections.map((sec, index) => {
+                if(!match(sec))return null;
                 const isSelected = sec.id === selectedSectionId;
                 return (
                   <div
                     key={sec.id}
                     onClick={() => setSelectedSectionId(sec.id)}
-                    className={`p-3 rounded-2xl border text-xs flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                    className={`p-3 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-sky-50/90 border-sky-300 ring-2 ring-sky-400/30'
                         : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
@@ -357,7 +365,7 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
                           {getLocalizedText(sec.title, language)}
                         </span>
                         <span className="text-[10px] text-sky-700 font-mono block">
-                          {sec.type}
+                          {sec.isVisible?(isAr?'ظاهر':'Visible'):(isAr?'مخفي':'Hidden')} · {sec.type}
                         </span>
                       </div>
                     </div>
@@ -442,7 +450,7 @@ export const CMSPageSectionEditor: React.FC<CMSPageSectionEditorProps> = ({
                 <div className="flex items-center gap-2">
                   <Edit3 className="w-4 h-4 text-sky-600" />
                   <h3 className="text-sm font-bold text-slate-900">
-                    {isAr ? 'مُحرر بيانات القسم المحنوى:' : 'Editing Section:'} <span className="text-sky-600 font-mono">{activeSection.type}</span>
+                    {isAr ? 'محتوى القسم' : 'Editing Section:'} <span className="text-sky-600 font-mono">{activeSection.type}</span>
                   </h3>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-mono text-[10px] font-bold">

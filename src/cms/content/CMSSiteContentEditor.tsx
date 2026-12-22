@@ -2,12 +2,12 @@ import { useState } from 'react';
 import type { Language } from '../../types';
 import SupabaseSectorSections from '../catalog/SupabaseSectorSections';
 import { CMSNavigationManager } from './CMSNavigationManager';
-import { CMSPageSectionEditor } from './CMSPageSectionEditor';
+import {DraftDesk} from './DraftDesk';
 import { CMSSeoLegalEditor } from '../seo/CMSSeoLegalEditor';
 import { CMSSiteText } from './CMSSiteText';
 
-export function CMSSiteContentEditor({ language }: { language: Language }) {
-  const [active, setActive] = useState('sectors');
+export function CMSSiteContentEditor({ language,initialPage }: { language: Language;initialPage?:string }) {
+  const [active, setActive] = useState(initialPage?'pages':'sectors');
   const ar = language === 'ar';
   const tabs = [
     { id: 'sectors', ar: 'نصوص وصور القطاعات', en: 'Sector copy and images' },
@@ -40,13 +40,13 @@ export function CMSSiteContentEditor({ language }: { language: Language }) {
       {tabs.map((tab) => <button key={tab.id} type="button" aria-pressed={active === tab.id} onClick={() => setActive(tab.id)}
         className="rounded-xl px-4 py-2.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-50 aria-pressed:bg-blue-600 aria-pressed:text-white aria-pressed:shadow-sm">{tab[language]}</button>)}
     </nav>
-    <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-slate-700">
+    {active!=='pages'&&<div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-slate-700">
       <strong className="mb-1 block text-blue-900">{ar ? 'ما وظيفة هذا القسم؟' : 'What does this section do?'}</strong>
       <p>{help[active as keyof typeof help]}</p>
-    </div>
+    </div>}
     {active === 'sectors' && <SupabaseSectorSections />}
     {active === 'text' && <CMSSiteText language={language} />}
-    {active === 'pages' && <CMSPageSectionEditor language={language} />}
+    {active === 'pages' && <DraftDesk initial={initialPage} language={language} />}
     {active === 'navigation' && <CMSNavigationManager language={language} />}
     {active === 'seo' && <CMSSeoLegalEditor language={language} />}
   </div>;

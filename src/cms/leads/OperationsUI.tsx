@@ -20,8 +20,8 @@ export function QuickNav({view,go}:{view:OperationsSection;go:(s:OperationsSecti
 }
 const statuses={new:'جديد',contacted:'تم التواصل',closed:'مغلق'};
 const sectors:Record<string,string>={realestate:'العقارات',hvac:'التكييف',construction:'المقاولات',group:'المجموعة',portal:'المجموعة'};
-export function Requests({rows,busy,render,archive,error}:{rows:Submission[];busy:boolean;render:(row:Submission)=>ReactNode;archive:boolean;error:string}){
- const [query,search]=useState(''),[status,filter]=useState(''),[sector,choose]=useState(''),[cards,layout]=useState(false),[key,select]=useState(''),[page,jump]=useState(0);
+export function Requests({focusId,rows,busy,render,archive,error}:{focusId?:string;rows:Submission[];busy:boolean;render:(row:Submission)=>ReactNode;archive:boolean;error:string}){
+ const [query,search]=useState(''),[status,filter]=useState(''),[sector,choose]=useState(''),[cards,layout]=useState(false),[key,select]=useState(focusId||''),[page,jump]=useState(0);
  const active=rows.find(r=>r.id===key);
  const found=rows.filter(r=>(!status||status===r.status)&&(!sector||sector===r.sector)&&[r.tracking_code,r.payload.name,r.payload.phone,r.payload.email,r.payload.message,r.form_type,r.payload.entityTitle].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  const last=Math.max(0,Math.ceil(found.length/25)-1),index=Math.min(last,page);

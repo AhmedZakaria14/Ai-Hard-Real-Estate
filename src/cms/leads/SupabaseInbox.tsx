@@ -73,8 +73,9 @@ export function readOperationsSection(value: string | null): OperationsSection |
   return value && Object.hasOwn(sections, value) ? value as OperationsSection : null;
 }
 
-export default function OperationsWorkspace({ view, switchSection, adminEmail, language, navigate }: {
+export default function OperationsWorkspace({ focusId,view, switchSection, adminEmail, language, navigate }: {
   view: OperationsSection;
+  focusId?:string;
   switchSection: (section: OperationsSection) => void;
   navigate?: (tab: CMSTab) => void;
   adminEmail: string;
@@ -98,6 +99,12 @@ export default function OperationsWorkspace({ view, switchSection, adminEmail, l
       setRefresh(value=>value+1);
     }
   },[view]);
+  useEffect(()=>{
+    if(!isIntake&&view!=='notifications')return;
+    const onNew=()=>setRefresh(v=>v+1);
+    window.addEventListener('hard-incoming',onNew);
+    return ()=>window.removeEventListener('hard-incoming',onNew);
+  },[view,isIntake]);
   function intakeQuery(appointmentsOnly=false) {
     const query = client.from('hard_form_submissions')
       .select('id,tracking_code,sector,form_type,received_at,payload,status,status_history,archived_at,visit_plan')
@@ -293,7 +300,7 @@ export default function OperationsWorkspace({ view, switchSection, adminEmail, l
       <button type="button" disabled={busy || exporting} onClick={() => void exportRequests()} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40">
         {exporting ? 'جارٍ إعداد الملف…' : isAppointments ? 'تصدير المواعيد CSV' : 'تصدير الطلبات CSV'}
       </button>
-      {!isAppointments&&<Requests key={view} archive={isArchive} rows={rows} busy={busy} error={error} render={renderRequest}/>}
+      {!isAppointments&&<Requests focusId={focusId} key={view} archive={isArchive} rows={rows} busy={busy} error={error} render={renderRequest}/>}
       </>}
     {!isAppointments&&<QuickNav view={view} go={switchSection}/>}
   </section>;

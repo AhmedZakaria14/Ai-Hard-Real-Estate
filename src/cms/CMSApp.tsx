@@ -1,3 +1,4 @@
+import {disablePush} from './LiveCenter';
 import { CityManager } from './properties/CityManager';
 import SupabaseSectorSections from './catalog/SupabaseSectorSections';
 import OperationsWorkspace, { readOperationsSection, type OperationsSection } from './leads/SupabaseInbox';
@@ -154,14 +155,17 @@ export const CMSApp: React.FC<CMSAppProps> = ({
     };
   }, []);
 
+  const [target,focusItem]=React.useState(()=>({id:new URLSearchParams(location.search).get('request')||'',page:'',serial:0}));
   const requestedSection = readOperationsSection(new URLSearchParams(window.location.search).get('section'));
   const [activeTab, setActiveTab] = useState<CMSTab>(() => requestedSection === 'appointments' ? 'appointments' : requestedSection ? 'operations' : 'properties');
   const [operationsSection, setOperationsSection] = useState<OperationsSection>(requestedSection ?? 'requests');
   function openOperations(section: OperationsSection) {
+    focusItem(x=>({...x,id:'',page:''}));
     setOperationsSection(section);
     setActiveTab(section === 'appointments' ? 'appointments' : 'operations');
   }
   function selectTab(tab: CMSTab) {
+    focusItem(x=>({...x,id:'',page:''}));
     if (tab === 'operations') openOperations('requests');
     else setActiveTab(tab);
   }
@@ -170,6 +174,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
       : activeTab === 'appointments' ? 'appointments' : activeTab === 'leads' ? 'requests'
       : activeTab === 'construction_projects' || activeTab === 'hvac_services' ? activeTab : null;
     const url = new URL(window.location.href);
+    url.searchParams.delete('request');
     if (section) url.searchParams.set('section', section);
     else url.searchParams.delete('section');
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
@@ -225,6 +230,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
     setSignOutFailed(false);
 
     try {
+      await Promise.race([disablePush().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1800))]);
       const { error } = await hardAdminClient.auth.signOut({ scope: 'local' });
       if (error) throw error;
     } catch {
@@ -548,6 +554,11 @@ export const CMSApp: React.FC<CMSAppProps> = ({
     <CMSLayout
       activeTab={activeTab}
       onSelectTab={selectTab}
+      onJump={({kind,ref})=>{
+        if(kind==='tab'){selectTab(ref as CMSTab);return}
+        if(kind==='draft')setActiveTab('content');else openOperations(kind as OperationsSection);
+        focusItem(x=>({id:kind==='draft'?'':ref,page:kind==='draft'?ref:'',serial:x.serial+1}));
+      }}
       onOpenCatalog={() => openOperations('properties')}
       onLogout={handleLogout}
       isSigningOut={isSigningOut}
@@ -607,7 +618,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
       )}
 
       {/* 3.5. Site Content & Drafts */}
-      {activeTab === "content" && <CMSSiteContentEditor language={language} />}
+      {activeTab === "content" && <CMSSiteContentEditor key={target.serial} initialPage={target.page} language={language} />}
 
       {/* 3.6. Controlled Form Builder & Schemas */}
       {activeTab === "forms" && (
@@ -729,7 +740,7 @@ export const CMSApp: React.FC<CMSAppProps> = ({
 
       {(activeTab === 'operations' || activeTab === 'leads' || activeTab === 'appointments' || activeTab === 'construction_projects' || activeTab === 'hvac_services') && (() => {
         const section = activeTab === 'leads' ? 'requests' : activeTab === 'operations' ? operationsSection : activeTab;
-        return <OperationsWorkspace navigate={selectTab} key={adminUser.email + (section==='archive'?':archive':':active')} view={section} switchSection={openOperations} language={language} adminEmail={adminUser.email} />;
+        return <OperationsWorkspace focusId={target.id} navigate={selectTab} key={adminUser.email + target.serial + (section==='archive'?':archive':':active')} view={section} switchSection={openOperations} language={language} adminEmail={adminUser.email} />;
       })()}
 
       {/* 9. System Settings */}
