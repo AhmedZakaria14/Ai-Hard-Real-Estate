@@ -60,7 +60,7 @@ export function ValuationWizard({ language, onSuccess, isModal = false }: Valuat
   const [selectedPropertyType, setPropertyType] = useState<PropertyType>('villa');
   const propertyType = activePropertyTypes.find(({ id }) => id === selectedPropertyType)?.id
     ?? activePropertyTypes[0].id;
-  const [cityArea, setCityArea] = useState('Al Khobar Corniche');
+  const [cityArea, setCityArea] = useState('');
   const [customAddress, setCustomAddress] = useState('');
   const [bedrooms, setBedrooms] = useState('4');
   const [bathrooms, setBathrooms] = useState('5');
@@ -128,7 +128,7 @@ export function ValuationWizard({ language, onSuccess, isModal = false }: Valuat
     const newErrors: Record<string, string> = {};
 
     if (step === 1) {
-      if (!cityArea.trim() && !customAddress.trim()) {
+      if (!cityArea.trim()) {
         newErrors.location = isAr
           ? 'يرجى إدخال اسم المنطقة أو العنوان'
           : 'Please provide location or neighborhood';
@@ -413,7 +413,7 @@ export function ValuationWizard({ language, onSuccess, isModal = false }: Valuat
                     </label>
                     <CitySearchDropdown
                       value={cityArea}
-                      onChange={(city) => setCityArea(city === 'all' ? (isAr ? 'الرياض' : 'Riyadh') : city)}
+                      onChange={(city) => setCityArea(city === 'all' ? '' : city)}
                       language={language}
                       placeholder={isAr ? 'اختر أو ابحث عن المدينة' : 'Select or search city'}
                       showAllOption={false}
