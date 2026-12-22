@@ -7,6 +7,7 @@ type Dict=Record<string,unknown>;
 const obj=(x:unknown):Dict=>x&&typeof x==='object'&&!Array.isArray(x)?x as Dict:{};
 const text=(x:unknown)=>typeof x==='string'?x.trim():'';
 const titles:Record<string,string>={
+ '1-3months':'من شهر إلى 3 أشهر','3-6months':'من 3 إلى 6 أشهر',exploring:'استكشاف السوق فقط',
  furnished:'مفروش بالكامل',semi:'نصف مفروش',unfurnished:'غير مفروش',sell:'بيع',valuation:'تقييم',call:'اتصال',investor:'مستثمر',
  requestFloorplan:'طلب مخطط العقار',pricingTerms:'السعر وشروط الدفع',highFloor:'طابق مرتفع',maidRoom:'غرفة خادمة أو سائق',cornerPlot:'موقع زاوية',upgradedKitchen:'مطبخ مجهز',investment_unit_request:'طلب حجز وحدة استثمارية',masterplan_floorplan:'طلب المخططات',new:'جديد',good:'جيد',renovation:'يحتاج إلى ترميم',
  scheduleTour:'طلب حجز معاينة',pool:'مسبح',seaView:'إطلالة بحرية',smartHome:'منزل ذكي',garden:'حديقة',parking:'موقف سيارات',elevator:'مصعد',gym:'صالة رياضية',security:'حراسة',balcony:'شرفة',moreInfo:'معلومات إضافية',pricing:'الأسعار',
@@ -50,6 +51,7 @@ export function RequestFields({row,ar}:{row:Submission;ar:boolean}){
    add(t('رسالة العميل','Customer message'),d.clientNote||note||body);
  }
  for(const [key,label] of Object.entries(labels)){
+   if(key==='preferredContact'&&text(p.preferredContactMethod)&&translate(text(d[key]))===translate(text(p.preferredContactMethod)))continue;
    if(key==='projectId'&&d[key]===p.entityId)continue;
    if(key==='selectedFeatures'&&Array.isArray(d[key])){
      add(t(label,'Features'),d[key].map(x=>translate(display(x,ar))));
