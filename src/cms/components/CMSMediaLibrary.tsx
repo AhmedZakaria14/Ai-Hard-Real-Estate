@@ -285,6 +285,7 @@ export const CMSMediaLibrary: React.FC<CMSMediaLibraryProps> = ({
       </div>
 
       {/* Main Asset Grid + Sidebar Details Drawer */}
+      {!isPickerMode&&<div className="op-media-summary"><b>{assets.length} {isAr?'ملفًا':'files'}</b><span>{assets.filter(a=>a.contentType.startsWith('image/')).length} {isAr?'صورة':'images'}</span><bdi>{formatFileSize(assets.reduce((n,a)=>n+(a.fileSizeBytes||0),0))}</bdi></div>}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Assets Grid */}
         <div className={selectedAsset ? 'lg:col-span-8' : 'lg:col-span-12'}>
@@ -306,6 +307,7 @@ export const CMSMediaLibrary: React.FC<CMSMediaLibraryProps> = ({
                     key={asset.id}
                     onClick={() => {
                       setSelectedAsset(asset);
+                      if(!isPickerMode&&window.innerWidth<1024)requestAnimationFrame(()=>document.querySelector('.op-asset')?.scrollIntoView({block:'start'}));
                       if (isPickerMode && onSelectAsset && !asset.isPrivate) {
                         onSelectAsset(asset.downloadUrl, asset);
                       }
@@ -352,7 +354,7 @@ export const CMSMediaLibrary: React.FC<CMSMediaLibraryProps> = ({
 
         {/* Selected Asset Sidebar Drawer */}
         {selectedAsset && (
-          <div className="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-xs sticky top-6">
+          <div className="op-asset lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-xs sticky top-6">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="text-xs font-bold text-slate-900 font-mono">
                 {isAr ? 'تفاصيل وإعدادات الملف' : 'ASSET DETAILS'}

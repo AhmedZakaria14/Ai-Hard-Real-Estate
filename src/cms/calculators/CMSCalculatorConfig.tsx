@@ -265,7 +265,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
   };
 
   return (
-    <div className="space-y-8 text-start">
+    <div className="op-calc space-y-8 text-start">
       {/* Top Header & Sector Selector */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl">
         <div className="flex items-center gap-3">
@@ -372,10 +372,11 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
         </div>
       )}
 
+      <div className="op-groups"><button type="button" onClick={()=>document.getElementById('op-rates')?.scrollIntoView({block:'start'})}>{isAr?'تعديل المعاملات':'Rates'}</button><button type="button" onClick={()=>document.getElementById('op-sandbox')?.scrollIntoView({block:'start'})}>{isAr?'معاينة التكلفة':'Cost preview'}</button></div>
       {/* Main Grid: Left = Form Coefficients Editor, Right = Test Sandbox Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column (7 cols): Coefficients & Descriptive Fields */}
-        <div className="lg:col-span-7 space-y-6">
+        <div id="op-rates" className="lg:col-span-7 space-y-6">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
             <h2 className="text-base font-bold text-white border-b border-slate-800 pb-3 flex items-center gap-2">
               <Calculator className="w-4 h-4 text-white" />
@@ -681,7 +682,7 @@ export const CMSCalculatorConfig: React.FC<CMSCalculatorConfigProps> = ({
         </div>
 
         {/* Right Column (5 cols): Test Sandbox & Side-by-Side Preview */}
-        <div className="lg:col-span-5 space-y-6">
+        <div id="op-sandbox" className="lg:col-span-5 space-y-6">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6 sticky top-6">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">

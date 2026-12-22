@@ -1,3 +1,4 @@
+import {Sheet,Toolbar} from '../leads/OperationsUI';
 import { uploadMediaAsset } from '../../lib/cmsMediaLibrary';
 import { SearchableSelect } from '../../components/ui/SearchableSelect';
 import { usePropertyTypes } from '../../lib/usePropertyTypes';
@@ -26,6 +27,7 @@ export default function SupabaseArticleEditor({ client, collection = 'blog_posts
   const hvac = collection === 'hvac_services';
   const heading = construction ? 'مشاريع الإنشاءات المنشورة' : hvac ? 'خدمات التكييف المنشورة'
     : projects ? 'المشاريع العقارية المنشورة' : properties ? 'العقارات المنشورة' : 'المقالات المنشورة';
+  const [query,search]=useState(''),[cards,layout]=useState(false);
   const [showArchived, setShowArchived] = useState(false);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [creating, setCreating] = useState(false);
@@ -179,10 +181,14 @@ export default function SupabaseArticleEditor({ client, collection = 'blog_posts
 
   const selectedPropertyType = selected && 'price' in selected.content ? selected.content.type : '';
   const inputClass = 'block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 outline-none';
-  return <section className="space-y-4" aria-label={heading}>
+  const titleOf=(item:Entry)=>'titleAr' in item.content?item.content.titleAr:item.content.title.ar;
+  const imageOf=(item:Entry)=>'images' in item.content?item.content.images?.[0]:item.content.image;
+  const filtered=entries.filter(item=>[item.id,titleOf(item),'titleEn' in item.content?item.content.titleEn:item.content.title.en].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  return <section className="op-surface space-y-4" aria-label={heading}>
     <h2 className="text-lg font-extrabold tracking-tight text-slate-900">{heading}</h2>
+    <Toolbar query={query} search={search} cards={cards} layout={layout} placeholder="بحث بالعنوان أو الرمز">
     <label className="block text-sm"><input type="checkbox" checked={showArchived} disabled={saving}
-      onChange={(event) => { setShowArchived(event.target.checked); setCreating(false); setSelected(null); setNotice(''); }} /> عرض السجلات المؤرشفة</label>
+      onChange={(event) => { setShowArchived(event.target.checked); setCreating(false); setSelected(null); setNotice(''); }} /> عرض السجلات المؤرشفة</label></Toolbar>
     {(hvac || construction) && !showArchived && <button type="button" disabled={saving} className="rounded bg-blue-700 px-3 py-2 text-white" onClick={() => {
       const id = (construction ? 'project-' : 'svc-') + crypto.randomUUID();
       const sortOrder = Math.max(0, ...entries.map(({ content }) => 'sortOrder' in content ? Number(content.sortOrder) || 0 : 0)) + 1;
@@ -196,13 +202,15 @@ export default function SupabaseArticleEditor({ client, collection = 'blog_posts
       setNotice('');
     }}>{construction ? 'إضافة مشروع مقاولات' : 'إضافة خدمة تكييف'}</button>}
     {notice && <p role="status">{notice}</p>}
-    <ul className="space-y-2">{entries.map((article) => <li key={article.id} className="flex flex-wrap items-center gap-2">
+    <div className="op-caption">{showArchived?'المؤرشف':'المنشور'} · {filtered.length} / {entries.length}</div>
+    <ul className={'op-catalog '+(cards?'tiles':'')}>{filtered.map((article) => <li key={article.id} className="flex flex-wrap items-center gap-2">
       <button type="button" disabled={saving || showArchived} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40"
-        onClick={() => { setCreating(false); setSelected(article); setNotice(''); }}>{'titleAr' in article.content ? article.content.titleAr : article.content.title.ar}</button>
+        onClick={() => { setCreating(false); setSelected(article); setNotice(''); }}>{imageOf(article)&&<img src={imageOf(article)} alt="" loading="lazy"/>}<span>{titleOf(article)}<small><bdi>{article.id}</bdi> · {new Date(article.updated_at).toLocaleDateString('ar-EG-u-nu-latn')}</small></span></button>
       <button type="button" disabled={saving} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40 text-sm"
         onClick={() => void toggleArchive(article)}>{showArchived ? 'استعادة ونشر' : 'أرشفة'}</button>
     </li>)}</ul>
-    {selected && <form key={selected.id} onSubmit={save} className="grid gap-3 rounded border p-4">
+    {selected && <Sheet title={creating?'إضافة سجل':titleOf(selected)} close={()=>{setSelected(null);setCreating(false)}} busy={saving}>
+    {notice&&<p role="status">{notice}</p>}<form key={selected.id} onSubmit={save} className="grid gap-3 rounded border p-4">
       {(['Ar', 'En'] as const).map((suffix) => {
         const lang = suffix === 'Ar' ? 'ar' : 'en';
         const label = suffix === 'Ar' ? 'العربية' : 'الإنجليزية';
@@ -247,6 +255,6 @@ export default function SupabaseArticleEditor({ client, collection = 'blog_posts
       {('images' in selected.content ? selected.content.images[0] : selected.content.image) && <img src={'images' in selected.content ? selected.content.images[0] : selected.content.image} alt="الصورة الحالية" className="max-h-40 w-fit rounded" />}
       <label>{creating ? 'الصورة الرئيسية' : 'استبدال الصورة المنشورة'}<input className={inputClass} type="file" name="image" accept={Object.keys(imageTypes).join(',')} /></label>
       <button type="submit" disabled={saving} className="w-fit rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors disabled:opacity-40">{saving ? 'جارٍ الحفظ…' : 'حفظ ونشر'}</button>
-    </form>}
+    </form></Sheet>}
   </section>;
 }

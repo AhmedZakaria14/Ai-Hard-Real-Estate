@@ -232,6 +232,7 @@ export default function SupabaseSectorSections({ onlyHvacFaq = false }: { onlyHv
 
   return <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
     <h2 className="text-lg font-extrabold tracking-tight text-slate-900">محتوى قطاعات هارد</h2>
+    {!onlyHvacFaq&&<div className="op-groups">{Array.from(new Set(availableSections.map(x=>x.target.sector))).map(key=><button type="button" disabled={busy} aria-pressed={section.target.sector===key} key={key} onClick={()=>{if(section.target.sector!==key)setActive(availableSections.findIndex(x=>x.target.sector===key))}}>{({realestate:'العقارات',construction:'المقاولات',hvac:'التكييف',portal:'المجموعة'} as Record<string,string>)[key]||key} · {availableSections.filter(x=>x.target.sector===key).length}</button>)}</div>}
     <label className="block">القسم <SearchableSelect disabled={busy} value={active} onChange={(event) => setActive(Number(event.target.value))} className={inputStyle}>
       {availableSections.map((item, index) => <option value={index} key={item.title}>{item.title}</option>)}
     </SearchableSelect></label>

@@ -66,6 +66,8 @@ export default function SupabaseDataExport() {
 
   return <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
     <h2 className="text-lg font-extrabold tracking-tight text-slate-900"><Database className="me-2 inline h-5 w-5 text-blue-600" />تصدير البيانات</h2>
+    <div className="op-export"><div><small>صيغة الملف</small><strong>JSON</strong></div><div><small>الجداول المشمولة</small><strong>{Object.keys(exportTables).length}</strong></div><div><small>المرفقات</small><strong>مراجع فقط</strong></div></div>
+    <details><summary>عرض الجداول المشمولة</summary><div className="op-tables">{Object.keys(exportTables).map(name=><bdi key={name}>{name}</bdi>)}</div></details>
     <p className="max-w-3xl text-sm leading-7 text-slate-500">ينزّل ملف JSON بجداول هارد، بما فيها الطلبات والكتالوج والإعدادات ومسودات المحتوى. يشمل مراجع الملفات فقط.</p>
     <label className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-4 text-sm leading-relaxed text-slate-700"><input type="checkbox" checked={confirmPrivate} disabled={busy} onChange={(event) => setConfirmPrivate(event.target.checked)} /> سأحفظ النسخة التي تتضمن بيانات العملاء في مكان خاص.</label>
     <button type="button" disabled={busy || !confirmPrivate} onClick={() => void download()} className="rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors disabled:opacity-40 disabled:opacity-40">

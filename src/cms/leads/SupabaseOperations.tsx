@@ -11,6 +11,8 @@ const labels: Record<keyof RequestMetrics, string> = {
 };
 
 export default function SupabaseOperations({ section, refresh }: { section: 'reports' | 'notifications'; refresh: number }) {
+  const [unread,onlyUnread]=useState(false);
+  const [revision,reload]=useState(0);
   const [days, setDays] = useState(30);
   const [report, setReport] = useState<RequestMetrics | null>(null);
   const [events, setEvents] = useState<InboxEvent[]>([]);
@@ -30,9 +32,11 @@ export default function SupabaseOperations({ section, refresh }: { section: 'rep
           const data = await readRequestMetrics(days, controller.signal);
           if (!controller.signal.aborted) setReport(data);
         } else {
-          const { data, error: queryError } = await hardAdminClient.from('hard_operation_events')
+          const query = hardAdminClient.from('hard_operation_events')
             .select('submission_id,tracking_code,sector,form_type,occurred_at,seen_at')
-            .order('occurred_at', { ascending: false }).order('submission_id')
+            ;
+          if(unread)query.is('seen_at',null);
+          const {data,error:queryError}=await query.order('occurred_at', { ascending: false }).order('submission_id')
             .range(page * pageSize, (page + 1) * pageSize - 1).abortSignal(controller.signal);
           if (queryError) throw queryError;
           if (!controller.signal.aborted) setEvents(data ?? []);
@@ -45,7 +49,7 @@ export default function SupabaseOperations({ section, refresh }: { section: 'rep
     }
     void load();
     return () => controller.abort();
-  }, [section, days, page, refresh]);
+  }, [section, days, page, refresh, unread, revision]);
 
   async function acknowledge(id: string) {
     setSaving(true);
@@ -54,7 +58,8 @@ export default function SupabaseOperations({ section, refresh }: { section: 'rep
       const { data, error: updateError } = await hardAdminClient.from('hard_operation_events')
         .update({ seen_at: new Date().toISOString() }).eq('submission_id', id).select('seen_at').single();
       if (updateError) throw updateError;
-      setEvents((previous) => previous.map((event) => event.submission_id === id ? { ...event, seen_at: data.seen_at } : event));
+      if(unread){if(events.length===1&&page)setPage(page-1);reload(v=>v+1)}
+      setEvents((previous) => unread?previous.filter(event=>event.submission_id!==id):previous.map((event) => event.submission_id === id ? { ...event, seen_at: data.seen_at } : event));
     } catch {
       setError('تعذر تحديث الإشعار.');
     } finally {
@@ -75,9 +80,11 @@ export default function SupabaseOperations({ section, refresh }: { section: 'rep
           <dt className="text-xs font-semibold text-slate-500">{labels[key]}</dt><dd className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">{report[key]}</dd>
         </div>)}
       </dl>}
+      {report&&!loading&&!error&&<div className="op-bars"><h3>توزيع الطلبات خلال الفترة</h3>{(['unarchived','archived'] as const).map(k=><label key={k}>{labels[k]}<progress max={report.requests||1} value={report[k]}/><b>{report.requests?Math.round(report[k]*100/report.requests):0}%</b></label>)}</div>}
     </> : !loading && <>
+      <div className="op-groups">{[false,true].map(v=><button key={String(v)} disabled={saving} aria-pressed={unread===v} onClick={()=>{setPage(0);onlyUnread(v)}}>{v?'غير المقروءة':'كل الإشعارات'}</button>)}<span>الصفحة {page+1}</span></div>
       {!error && !events.length && <p>لا توجد إشعارات في هذه الصفحة.</p>}
-      <ul className="space-y-3">{events.map((event) => <li className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs" key={event.submission_id}>
+      <ul className="space-y-3">{events.map((event) => <li data-unread={!event.seen_at} className="space-y-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs" key={event.submission_id}>
         <p><bdi>{event.tracking_code} · {event.sector} · {event.form_type}</bdi></p>
         <p>{new Date(event.occurred_at).toLocaleString('ar-SA-u-nu-latn')}</p>
         {event.seen_at ? <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700"><CheckCircle2 className="h-3.5 w-3.5" />تمت القراءة</span> :

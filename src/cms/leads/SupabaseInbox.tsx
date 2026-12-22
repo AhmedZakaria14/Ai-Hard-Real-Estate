@@ -14,7 +14,9 @@ import { CMSMediaLibrary } from '../components/CMSMediaLibrary';
 import SupabaseArticleEditor from '../catalog/SupabaseArticleEditor';
 import { hardAdminClient as client } from '../../lib/db/hardAdminClient';
 
-const pageSize = 25;
+import {Requests,QuickNav} from './OperationsUI';
+import {Newspaper,Building2,House,HardHat,Snowflake,Images,Calculator,PanelsTopLeft,ChartColumn,Bell,Database} from 'lucide-react';
+const icons=[Inbox,CalendarDays,Newspaper,Building2,House,HardHat,Snowflake,Images,Calculator,PanelsTopLeft,Archive,ChartColumn,Bell,Database];
 const statusLabels = { new: 'جديد', contacted: 'تم التواصل', closed: 'مغلق' };
 
 type PrivateAttachment = { id: string; backend: 'supabase'; fileName: string; storagePath: string };
@@ -81,7 +83,10 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
   const [error, setError] = useState('');
   const [rows, setRows] = useState<Submission[]>([]);
   const [view, setView] = useState(initialSection);
-  const [page, setPage] = useState(0);
+  const switchSection=(next: OperationsSection)=>{
+    if(view===next)return;
+    setRows([]);setError('');setView(next);
+  };
   const [refresh, setRefresh] = useState(0);
   const isAppointments = view === 'appointments';
   const isArchive = view === 'archive';
@@ -108,14 +113,14 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
     setRows([]);
     const load = async () => {
       try {
-        const size = isAppointments ? 100 : pageSize;
+        const size = 100;
         const batch: Submission[] = [];
-        for (let offset = page * size; ; offset += size) {
+        for (let offset = 0; ; offset += size) {
           const { data, error } = await intakeQuery().range(offset, offset + size - 1).abortSignal(controller.signal);
           if (controller.signal.aborted) return;
           if (error) throw error;
           batch.push(...(data ?? []));
-          if (!isAppointments || !data || data.length < size) break;
+          if (!data || data.length < size) break;
         }
         setRows(batch);
       } catch {
@@ -126,7 +131,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
     };
     void load();
     return () => controller.abort();
-  }, [isAppointments, isArchive, isIntake, page, refresh]);
+  }, [isAppointments, isArchive, isIntake, refresh]);
 
   async function exportRequests() {
     if (exporting || !isIntake) return;
@@ -231,41 +236,28 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
         </details>}
       </article>;
 
-  return <section dir="rtl" className="space-y-5 text-slate-900">
+  return <section dir="rtl" data-view={view} className={isAppointments?'space-y-5 text-slate-900':'ops space-y-5 text-slate-900'}>
+    {window.self===window.top&&view==='requests'&&<details><summary>معاينة مؤقتة للجوال</summary><iframe title="عرض الهاتف" width="390" height="780" src="/admin?section=requests"/></details>}
+    {!isAppointments && <header className="op-banner"><h2>{sections[view]}</h2>
+    {(isIntake||view==='reports'||view==='notifications')&&<button disabled={busy} onClick={()=>setRefresh(v=>v+1)}><RefreshCw size={16}/>تحديث</button>}
+    </header>}
     {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{error}</p>}
     {isAppointments && <VisitBoard rows={rows} busy={busy} ar={language==='ar'} refresh={()=>setRefresh(v=>v+1)} renderRequest={renderRequest} navigate={navigate} error={error} />}
-    <details key={'operations-nav-' + view} open={!isAppointments}>
+    <details className="op-navigation" key={'operations-nav-' + view} open={!isAppointments&&window.innerWidth>=768}>
       <summary className="cursor-pointer text-sm font-semibold py-2">{language==='ar'?'أقسام العمليات':'Operations'}</summary>
-    {!isAppointments && <div className="flex flex-wrap items-center justify-between gap-4">
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-          {isAppointments ? <CalendarDays className="h-5 w-5" /> : <Inbox className="h-5 w-5" />}
-        </span>
-        <h2 className="text-lg font-extrabold text-slate-900">{sections[view]}</h2>
-      </div>
-    </div>}
-
     <nav aria-label="أقسام العمليات" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs">
-      {(Object.keys(sections) as OperationsSection[]).map((section) => (
+      {(Object.keys(sections) as OperationsSection[]).map((section,i) => { const Icon=icons[i];return (
         <button
           key={section}
           type="button"
           aria-pressed={view === section}
-          onClick={() => {
-            setPage(0);
-            setError('');
-            setView(section);
-          }}
+          onClick={()=>switchSection(section)}
           className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${view === section ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`}
         >
-          {sections[section]}
+          <Icon size={16}/>{sections[section]}
         </button>
-      ))}
+      )})}
     </nav>
-    {!isAppointments && (isIntake || view === 'reports' || view === 'notifications') && (
-      <button type="button" onClick={() => setRefresh((value) => value + 1)} disabled={busy}
-        className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold"><RefreshCw className="me-2 inline h-4 w-4" />تحديث</button>
-    )}
     </details>
       {view === 'backup' ? <SupabaseDataExport /> : view === 'reports' || view === 'notifications' ? <SupabaseOperations key={view} section={view} refresh={refresh} /> : view === 'calculators' ? <CMSCalculatorConfig language={language} adminEmail={adminEmail} /> : view === 'sector_sections' ? <SupabaseSectorSections /> : view === 'media' ? <CMSMediaLibrary language={language} /> : view !== 'requests' && view !== 'appointments' && view !== 'archive' ? <SupabaseArticleEditor key={view} client={client} collection={view === 'articles' ? 'blog_posts' : view} /> : <>
       {view === 'requests' && <details className="rounded-lg border border-blue-200 bg-blue-50/60 p-4 text-sm">
@@ -289,12 +281,8 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
       <button type="button" disabled={busy || exporting} onClick={() => void exportRequests()} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40">
         {exporting ? 'جارٍ إعداد الملف…' : isAppointments ? 'تصدير المواعيد CSV' : 'تصدير الطلبات CSV'}
       </button>
-      {!isAppointments && <>{busy ? <p role="status">جارٍ تحميل الطلبات…</p> : !error && rows.length === 0 && <p className="rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center text-sm text-slate-500">لا توجد طلبات في هذه الصفحة.</p>}
-      {rows.map((row) => renderRequest(row))}
-      <nav aria-label="صفحات الطلبات" className="flex gap-3">
-        <button disabled={busy || page === 0} onClick={() => setPage((value) => value - 1)} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40 disabled:opacity-40">السابق</button>
-        <button disabled={busy || rows.length < pageSize} onClick={() => setPage((value) => value + 1)} className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors disabled:opacity-40 disabled:opacity-40">التالي</button>
-      </nav></>}
+      {!isAppointments&&<Requests key={view} archive={isArchive} rows={rows} busy={busy} error={error} render={renderRequest}/>}
       </>}
+    {!isAppointments&&<QuickNav view={view} go={switchSection}/>}
   </section>;
 }
