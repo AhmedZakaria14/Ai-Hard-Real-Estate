@@ -38,6 +38,7 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  });
  type Visit=typeof visits[number];
  const current=visits.find(v=>v.row.id===selected);
+ useEffect(()=>{if(!busy&&!error&&selected&&selected!=='new'&&!current)open('')},[busy,error,selected,current]);
  const creating=selected==='new';
  function edit(v?:Visit){
    fail('');say('');logs([]);
@@ -84,6 +85,7 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  const stats=[t('مواعيد اليوم','Today'),labels[0],labels[1],labels[3]];
  const exportShown=()=>downloadCsv('HARD_Visits_'+today+'.csv',[[t('المرجع','Reference'),t('العقار أو الخدمة','Property or service'),t('العميل','Client'),t('الهاتف','Phone'),t('المدينة','City'),t('التاريخ','Date'),t('الوقت','Time'),t('الحالة','Status'),t('المسؤول','Agent')],...shown.map(v=>[v.row.tracking_code,v.title,v.name,v.tel,v.city,v.day,slot(v.time),labels[states.indexOf(v.state)],v.agent])]);
  return <div className="vb" dir={ar?'rtl':'ltr'}>
+ {window.self===window.top&&<details><summary>معاينة الهاتف المؤقتة</summary><iframe title="معاينة الهاتف" style={{width:390,height:800}} src="/admin?section=appointments"/></details>}
  <header><h2>{t('المعاينة والمواعيد الميدانية','Field visits & appointments')}</h2><button className="primary" onClick={()=>edit()}><Plus/>{t('موعد جديد','New visit')}</button></header>
  <div className="vb-stats">{[CalendarDays,Clock,CircleCheck,Flag].map((Icon,i)=>{
  const key=['','pending','confirmed','done'][i];
@@ -132,7 +134,7 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  <label>{t('اسم العميل','Client name')}<input required maxLength={120} value={draft.name} onChange={change('name')}/></label>
  <label>{t('رقم الهاتف','Phone number')}<input required type="tel" pattern="[+]?[0-9]{7,15}" value={draft.tel} onChange={change('tel')}/></label></>:<label>{t('حالة الموعد','Visit status')}<select value={draft.state} onChange={change('state')}>{states.map((s,i)=><option value={s} key={s}>{labels[i]}</option>)}</select></label>}
  <label>{t('التاريخ','Date')}<input type="date" required value={draft.date} onChange={change('date')}/></label>
- <label>{t('الوقت بتوقيت الرياض','Riyadh time')}<input type="time" required={creating||!draft.time} value={/^\d\d:\d\d$/.test(draft.time)?draft.time:''} onChange={change('time')}/>{!creating&&<small>{t('الفترة الحالية','Current slot')} · {slot(current?.time||'')}</small>}</label>
+ <label>{t('الوقت بتوقيت الرياض','Riyadh time')}<input aria-label={t('الوقت بتوقيت الرياض','Riyadh time')} type="time" required={creating||!draft.time} value={/^\d\d:\d\d$/.test(draft.time)?draft.time:''} onChange={change('time')}/>{!creating&&<small>{t('الفترة الحالية','Current slot')} · {slot(current?.time||'')}</small>}</label>
  <label>{t('المسؤول','Assigned to')}<input maxLength={120} value={draft.agent} onChange={change('agent')}/></label>
  <label>{t('ملاحظات داخلية','Internal notes')}<textarea maxLength={2000} value={draft.notes} onChange={change('notes')}/></label>
  {!creating&&<label>{t('نتيجة المعاينة واهتمام العميل','Outcome and interest')}<textarea maxLength={1000} value={draft.result} onChange={change('result')}/></label>}
@@ -143,7 +145,9 @@ export default function VisitBoard({rows,ar,busy,refresh,renderRequest,navigate,
  {current&&<><details><summary>{t('سجل تعديلات الموعد','Visit history')}</summary>{!history.length&&<p>{t('لا توجد تعديلات مسجلة','No recorded changes')}</p>}{history.map((h,i)=><div key={i}>{h.failed?t('تعذر تحميل السجل','History unavailable'):<><bdi>{h.actor_email} · {new Date(h.occurred_at).toLocaleString()}</bdi>{['date','time','agent','state','notes','result','status','archived_at'].map(k=>{
  const val=(x:any)=>str(['status','archived_at'].includes(k)?x?.[k]:x?.visit_plan?.[k]);
  const a=val(h.old_value),b=val(h.new_value);
- return a!==b?<p key={k}>{k} · {a||'—'} ← {b||'—'}</p>:null})}</>}</div>)}</details>
+ const field=({date:'التاريخ',time:'الوقت',agent:'المسؤول',state:'حالة الموعد',notes:'الملاحظات',result:'النتيجة',status:'حالة الطلب',archived_at:'الأرشفة'} as Record<string,string>)[k];
+ const display=(value:string)=>k==='state'?labels[states.indexOf(value)]||'—':k==='time'?slot(value):k==='status'&&ar?({new:'جديد',contacted:'تم التواصل',closed:'مغلق'} as Record<string,string>)[value]||'—':value||'—';
+ return a!==b?<p key={k}>{t(field,k)} · <bdi>{display(a)}</bdi> {t('إلى','to')} <bdi>{display(b)}</bdi></p>:null})}</>}</div>)}</details>
  <h3>{t('الطلب الأصلي ومتابعته','Original request and follow-up')}</h3>{renderRequest(current.row)}</>}
  </dialog>}
  </div>
