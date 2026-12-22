@@ -7,6 +7,7 @@ type Dict=Record<string,unknown>;
 const obj=(x:unknown):Dict=>x&&typeof x==='object'&&!Array.isArray(x)?x as Dict:{};
 const text=(x:unknown)=>typeof x==='string'?x.trim():'';
 const titles:Record<string,string>={
+ scheduleTour:'طلب حجز معاينة',pool:'مسبح',seaView:'إطلالة بحرية',smartHome:'منزل ذكي',garden:'حديقة',parking:'موقف سيارات',elevator:'مصعد',gym:'صالة رياضية',security:'حراسة',balcony:'شرفة',moreInfo:'معلومات إضافية',pricing:'الأسعار',
  realestate:'العقارات',construction:'المقاولات',hvac:'صيانة التكييف',group:'المجموعة',portal:'المجموعة',
  list_property:'عرض عقار',property_inquiry:'استفسار أو طلب عقار',book_viewing:'حجز معاينة',project_inquiry:'استفسار عن مشروع',construction_quote:'طلب عرض سعر',general_contact:'تواصل عام',hvac_service:'طلب خدمة تكييف',valuation_request:'تقييم عقار',newsletter_signup:'الاشتراك بالنشرة',
  owner:'مالك العقار',seeker:'باحث عن عقار',broker:'وسيط عقاري',sale:'بيع',buy:'شراء',rent:'إيجار',villa:'فيلا',apartment:'شقة',land:'أرض',other:'أخرى',luxury:'فاخر',whatsapp:'واتساب',phone:'اتصال',email:'بريد إلكتروني',morning:'صباحًا',afternoon:'بعد الظهر',evening:'مساءً','in-person':'حضوري',virtual:'افتراضي',immediate:'فوري',brochure:'طلب كتيّب','commercial-building':'مبنى تجاري',buying:'شراء',renting:'استئجار',investment:'استثمار',consultation:'استشارة',general:'عام',listing:'عرض عقار',payment_plan_pricing:'السعر وخطة الدفع',quote_form:'نموذج عرض السعر','Website Footer':'تذييل الموقع'
@@ -15,7 +16,7 @@ const labels:Record<string,string>={
  userRole:'صفة مقدم الطلب',ownerRole:'صفة مقدم الطلب',ownerOfferType:'نوع العرض',seekerOfferType:'نوع الطلب',propertyType:'نوع العقار',propertyDescription:'وصف العقار',propertyCity:'مدينة العقار',propertyPriceSAR:'سعر العقار (ر.س)',intentLabel:'الغرض من الطلب',mapAddress:'الموقع على الخريطة',shortAddress:'العنوان المختصر',customAddress:'العنوان',city:'المدينة',cityArea:'المدينة أو المنطقة',district:'الحي',areaSqFt:'المساحة بالقدم المربع',bedrooms:'غرف النوم',bathrooms:'دورات المياه',condition:'حالة العقار',estimatedValueSAR:'التقييم التقديري (ر.س)',selectedFeatures:'المزايا',preferredContact:'التواصل المفضل',timeline:'المدة المطلوبة',
  preferredDate:'تاريخ المعاينة المطلوب',preferredTime:'الوقت المفضل',agentAssigned:'المسؤول المعيّن',tourType:'نوع المعاينة',date:'التاريخ المطلوب',slot:'الفترة',isUrgent:'طلب عاجل',service:'الخدمة',notes:'ملاحظات العميل',subject:'الموضوع',inquiryType:'نوع الاستفسار',inquiryTopic:'موضوع الاستفسار',recipientEmail:'البريد المستلم',requestType:'نوع الطلب',projectId:'رمز المشروع',projectType:'نوع المشروع',builtUpArea:'مساحة البناء',budgetRangeSAR:'الميزانية (ر.س)',startingPriceSAR:'السعر الابتدائي (ر.س)',unitsAvailable:'الوحدات المتاحة',unitsTotal:'إجمالي الوحدات',uploadedFileName:'اسم الملف',source:'مصدر الطلب'
 };
-const enums=new Set(['userRole','ownerRole','ownerOfferType','seekerOfferType','propertyType','preferredContact','tourType','preferredTime','slot','condition','timeline','requestType','projectType','inquiryType','source']);
+const enums=new Set(['inquiryTopic','userRole','ownerRole','ownerOfferType','seekerOfferType','propertyType','preferredContact','tourType','preferredTime','slot','condition','timeline','requestType','projectType','inquiryType','source']);
 function display(v:unknown,ar:boolean):string{
  if(typeof v==='boolean')return ar?(v?'نعم':'لا'):(v?'Yes':'No');
  if(typeof v==='number')return v.toLocaleString('en-US',{maximumFractionDigits:8});
@@ -37,7 +38,21 @@ export function RequestFields({row,ar}:{row:Submission;ar:boolean}){
  add(t('العقار أو المشروع','Listing or project'),p.entityTitle||d[ar?'projectTitleAr':'projectTitleEn']||d.projectTitleAr||d.projectTitleEn);
  add(t('الرمز المرجعي','Reference'),p.entityId);
  add(t('المطوّر','Developer'),d[ar?'developerAr':'developerEn']||d.developerAr||d.developerEn);
+ if(row.form_type==='project_inquiry'){
+   add(t('موعد التسليم','Handover'),d[ar?'handoverAr':'handoverEn']||d.handover||message.match(/^Handover:[ \t]*(.+)$/m)?.[1]);
+ }
+ const note=message.match(/^(?:Client Note|Notes):[ \t]*([\s\S]*)$/m)?.[1]?.trim();
+ if(!text(d.notes)&&!text(d.notesLabel)){
+   const body=row.form_type==='general_contact'?message:
+     row.form_type==='property_inquiry'?message.split(/\r?\n\r?\n/).slice(1).join('\n\n'):'';
+   add(t('رسالة العميل','Customer message'),d.clientNote||note||body);
+ }
  for(const [key,label] of Object.entries(labels)){
+   if(key==='projectId'&&d[key]===p.entityId)continue;
+   if(key==='selectedFeatures'&&Array.isArray(d[key])){
+     add(t(label,'Features'),d[key].map(x=>translate(display(x,ar))));
+     continue;
+   }
    const v=display(d[key+'Label'],ar)||display(d[key],ar);
    if(!v)continue;
    if(key==='mapAddress')add(t('طريقة تحديد العنوان','Location method'),t('الخريطة','Map'));
