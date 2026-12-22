@@ -234,7 +234,7 @@ export default function OperationsWorkspace({ initialSection, adminEmail, langua
   return <section dir="rtl" className="space-y-5 text-slate-900">
     {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-red-700">{error}</p>}
     {isAppointments && <VisitBoard rows={rows} busy={busy} ar={language==='ar'} refresh={()=>setRefresh(v=>v+1)} renderRequest={renderRequest} navigate={navigate} error={error} />}
-    <details key={view} open={!isAppointments}>
+    <details key={'operations-nav-' + view} open={!isAppointments}>
       <summary className="cursor-pointer text-sm font-semibold py-2">{language==='ar'?'أقسام العمليات':'Operations'}</summary>
     {!isAppointments && <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-3">
