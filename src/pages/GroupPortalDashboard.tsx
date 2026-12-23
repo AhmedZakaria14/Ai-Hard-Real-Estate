@@ -1,3 +1,4 @@
+import { RegistrationDetails } from '../components/ui/RegistrationDetails';
 import { SectorOffices } from '../components/ui/OfficeDirectory';
 import { LocalizedValue } from '../components/ui/LocalizedValue';
 import { InterfaceText } from '../components/ui/InterfaceText';
@@ -70,8 +71,8 @@ export function GroupPortalDashboard({
   };
 
   const divisions = [
-    { ...defaultGroupPortal.realestate, ...portal.realestate, id: 'realestate', href: '/realestate', onClick: () => onNavigateToRealEstate('home') },
     { ...defaultGroupPortal.construction, ...portal.construction, id: 'construction', href: '/construction', onClick: handleConstructionClick },
+    { ...defaultGroupPortal.realestate, ...portal.realestate, id: 'realestate', href: '/realestate', onClick: () => onNavigateToRealEstate('home') },
     { ...defaultGroupPortal.hvac, ...portal.hvac, id: 'hvac', href: '/hvac', onClick: handleHVACClick },
   ];
 
@@ -130,13 +131,25 @@ export function GroupPortalDashboard({
           </p>
         </div>
 
+        <style>{`
+          @keyframes hard-sector-entry {
+            from { opacity: 0; transform: translateY(30px) scale(.965); }
+            to { opacity: 1; transform: none; }
+          }
+          @media (prefers-reduced-motion: no-preference) {
+            .hard-sector-card {
+              animation: hard-sector-entry 620ms cubic-bezier(.2,.8,.2,1) backwards;
+            }
+          }
+        `}</style>
         {/* 3 Core Division Sections: Main Image + Brief Description with Title as Hyperlink */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {divisions.map((div) => {
+          {divisions.map((div, index) => {
             return (
               <div
                 key={div.id}
-                className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group"
+                style={{ animationDelay: `${index * 130}ms` }}
+                className="hard-sector-card bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group"
               >
                 {/* 1. Main Image (clickable) */}
                 <ManagedA copyScope="portal.GroupPortalDashboard"
@@ -176,12 +189,15 @@ export function GroupPortalDashboard({
         <SectorOffices sector="group" language={language} />
       </main>
 
-      {/* Corporate Group Footer matching Real Estate palette */}
-      <footer className="bg-white border-t border-slate-200/80 px-4 py-8 mt-auto text-center text-xs text-slate-600">
-        <p><LocalizedValue value={isAr ? content.footerAr : content.footerEn} /></p>
-        {brand.footerContent.crNumber && (
-          <p className="mt-2">{isAr ? 'السجل التجاري' : 'Commercial registration'} <bdi>{brand.footerContent.crNumber}</bdi></p>
-        )}
+      <footer className="bg-white border-t border-slate-200/80 mt-auto text-xs text-slate-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4 text-start">
+          <BrandLogo sector="portal" language={language} standardWordmark
+            nameOverride={portalName} taglineOverride={portalSubtitle} />
+          <RegistrationDetails footer={brand.footerContent} isAr={isAr} />
+        </div>
+        <p className="border-t border-slate-100 px-4 py-5 text-center">
+          <LocalizedValue value={isAr ? content.footerAr : content.footerEn} />
+        </p>
       </footer>
 
       {/* Interactive Modals */}
