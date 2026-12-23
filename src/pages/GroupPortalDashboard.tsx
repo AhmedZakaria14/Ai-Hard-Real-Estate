@@ -42,6 +42,14 @@ export function GroupPortalDashboard({
   const content = { ...defaultGroupPortal, ...portal };
   const { getEffectiveSettings } = useSiteSettings();
   const brand = getEffectiveSettings('portal');
+  const registrations = (['construction', 'realestate', 'hvac'] as const)
+    .map(sector => getEffectiveSettings(sector).footerContent);
+  const commonNumber = (key: 'crNumber' | 'taxNumber') => {
+    const value = registrations[0]?.[key]?.trim();
+    return brand.footerContent[key]?.trim() ||
+      (value && registrations.every(item => item[key]?.trim() === value) ? value : undefined);
+  };
+  const registration = { crNumber: commonNumber('crNumber'), taxNumber: commonNumber('taxNumber') };
   const portalName = brand.siteName[language];
   const portalSubtitle = brand.tagline[language];
   const isAr = language === 'ar';
@@ -193,7 +201,7 @@ export function GroupPortalDashboard({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4 text-start">
           <BrandLogo sector="portal" language={language} standardWordmark
             nameOverride={portalName} taglineOverride={portalSubtitle} />
-          <RegistrationDetails footer={brand.footerContent} isAr={isAr} />
+          <RegistrationDetails footer={registration} isAr={isAr} />
         </div>
         <p className="border-t border-slate-100 px-4 py-5 text-center">
           <LocalizedValue value={isAr ? content.footerAr : content.footerEn} />
